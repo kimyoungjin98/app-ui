@@ -6,3 +6,6 @@ export { Badge, type BadgeProps } from './components/badge';
 export { Card, type CardProps } from './components/card';
 export { ListRow, type ListRowProps } from './components/list-row';
 export { Divider, type DividerProps } from './components/divider';
+export { TextField, type TextFieldProps } from './components/text-field';
+export { Checkbox, type CheckboxProps } from './components/checkbox';
+export { Switch, type SwitchProps } from './components/switch';
