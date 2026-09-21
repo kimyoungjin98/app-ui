@@ -59,8 +59,10 @@
 [data-ds-root] :where(*, *::before, *::after) {
   box-sizing: border-box;
 }
-[data-ds-root] :where(button, input) {
-  font: inherit;
+@layer base {
+  [data-ds-root] :where(button, input) {
+    font: inherit;
+  }
 }
 [data-ds-root] :where(button) {
   cursor: pointer;
