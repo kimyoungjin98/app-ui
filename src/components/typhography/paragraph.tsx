@@ -7,7 +7,12 @@ import {
   type ParagraphProps,
 } from './paragraph.types';
 export { textStyle } from './paragraph.types';
-export type { ParagraphOptions, ParagraphProps, ParagraphWeight, Typography } from './paragraph.types';
+export type {
+  ParagraphOptions,
+  ParagraphProps,
+  ParagraphWeight,
+  Typography,
+} from './paragraph.types';
 
 export function Paragraph({
   as: Tag = 'p',
