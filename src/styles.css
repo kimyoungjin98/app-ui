@@ -1,0 +1,31 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme) prefix(ds);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(ds);
+@import './tokens.css';
+@source './';
+@theme inline {
+  --color-primary: var(--ds-primary);
+  --color-primary-hover: var(--ds-primary-hover);
+  --color-on-primary: var(--ds-on-primary);
+  --color-primary-soft: var(--ds-primary-soft);
+  --color-primary-text: var(--ds-primary-text);
+  --color-canvas: var(--ds-canvas);
+  --color-surface: var(--ds-surface);
+  --color-subtle: var(--ds-subtle);
+  --color-content: var(--ds-content);
+  --color-muted: var(--ds-muted);
+  --color-border: var(--ds-border);
+  --color-input-border: var(--ds-input-border);
+  --color-danger: var(--ds-danger);
+  --color-on-danger: var(--ds-on-danger);
+  --color-danger-soft: var(--ds-danger-soft);
+  --color-success: var(--ds-success);
+  --color-success-soft: var(--ds-success-soft);
+  --radius-sm: var(--ds-radius-sm);
+  --radius-md: var(--ds-radius-md);
+  --radius-lg: var(--ds-radius-lg);
+  --radius-xl: var(--ds-radius-xl);
+  --shadow-card: var(--ds-shadow-card);
+  --shadow-overlay: var(--ds-shadow-overlay);
+  --font-sans: var(--ds-font-family);
+}

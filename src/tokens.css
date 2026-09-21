@@ -1,0 +1,63 @@
+/* Public brand tokens. Override on ThemeProvider with style or a scoped selector. */
+[data-ds-root] {
+  --ds-primary: #2563eb;
+  --ds-primary-hover: #1d4ed8;
+  --ds-on-primary: #ffffff;
+  --ds-primary-soft: #eff5ff;
+  --ds-primary-text: #1d4ed8;
+  --ds-canvas: #f7f8fa;
+  --ds-surface: #ffffff;
+  --ds-subtle: #f2f4f6;
+  --ds-content: #191f28;
+  --ds-muted: #566171;
+  --ds-border: #e5e8ed;
+  --ds-input-border: #8894a4;
+  --ds-danger: #b42332;
+  --ds-danger-soft: #fff0f0;
+  --ds-on-danger: #ffffff;
+  --ds-success: #147749;
+  --ds-success-soft: #eaf8f0;
+  --ds-focus: #2563eb;
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 12px;
+  --ds-radius-lg: 20px;
+  --ds-radius-xl: 28px;
+  --ds-space-unit: 4px;
+  --ds-font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ds-shadow-card: 0 2px 8px #19233406;
+  --ds-shadow-overlay: 0 20px 80px #00000026;
+  --ds-duration: 160ms;
+  --ds-ease: cubic-bezier(.2,.8,.2,1);
+  --ds-layer-dialog: 50;
+  --ds-layer-toast: 60;
+  color-scheme: light;
+  font-family: var(--ds-font-family);
+  color: var(--ds-content);
+}
+[data-ds-root][data-theme='dark'] {
+  --ds-primary: #2563eb;
+  --ds-primary-hover: #1d4ed8;
+  --ds-primary-soft: #172b4e;
+  --ds-primary-text: #a6c8ff;
+  --ds-canvas: #101216;
+  --ds-surface: #1b1f26;
+  --ds-subtle: #272d36;
+  --ds-content: #f2f4f6;
+  --ds-muted: #b0bac8;
+  --ds-border: #363d49;
+  --ds-input-border: #7a899b;
+  --ds-danger: #ff9ba7;
+  --ds-danger-soft: #421f2b;
+  --ds-on-danger: #39131c;
+  --ds-success: #86dcaf;
+  --ds-success-soft: #153b2b;
+  --ds-focus: #8ab8ff;
+  color-scheme: dark;
+}
+/* Scoped normalization: importing the library never resets the host page. */
+[data-ds-root] :where(*, *::before, *::after) { box-sizing: border-box; }
+[data-ds-root] :where(button, input) { font: inherit; }
+[data-ds-root] :where(button) { cursor: pointer; }
+[data-ds-root] :where(button:disabled, input:disabled) { cursor: not-allowed; }
+[data-ds-root] :where(button, input, a):focus-visible { outline: 3px solid var(--ds-focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { [data-ds-root] { --ds-duration: 0ms; } }
