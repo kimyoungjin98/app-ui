@@ -1,0 +1,8 @@
+import type { TextFieldProps } from './text-field';
+
+export function getInputValue(
+  value: TextFieldProps['value'],
+  defaultValue: TextFieldProps['defaultValue'],
+) {
+  return String(value ?? defaultValue ?? '');
+}
