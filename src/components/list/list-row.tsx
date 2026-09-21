@@ -28,7 +28,7 @@ export function ListRow({
         </span>
       )}
       <span className="ds:min-w-0 ds:flex-1 ds:text-left">
-        <span className="ds:block ds:text-[15px] ds:font-medium ds:leading-6 ds:break-words">
+        <span className="ds:block ds:text-body ds:font-medium ds:leading-6 ds:break-words">
           {title}
         </span>
         {description && (

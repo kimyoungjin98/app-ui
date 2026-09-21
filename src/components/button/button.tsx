@@ -7,7 +7,7 @@ export type ButtonProps = ComponentPropsWithRef<'button'> & {
 };
 const sizes = {
   sm: 'ds:min-h-11 ds:px-4 ds:text-sm',
-  md: 'ds:min-h-12 ds:px-5 ds:text-[15px]',
+  md: 'ds:min-h-12 ds:px-5 ds:text-body',
   lg: 'ds:min-h-14 ds:px-6 ds:text-base',
 };
 const tones = {
@@ -44,7 +44,7 @@ export function Button({
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={`ds:inline-flex ds:items-center ds:justify-center ds:gap-2 ds:rounded-md ds:border-0 ds:font-semibold ds:leading-6 ds:transition-colors ds:duration-(--ds-duration) ds:disabled:opacity-45 ${sizes[size]} ${tones[tone][variant]} ${className}`}
+      className={`ds:inline-flex ds:items-center ds:justify-center ds:gap-2 ds:rounded-md ds:border-0 ds:font-semibold ds:leading-6 ds:transition-colors ds:duration-theme ds:disabled:opacity-45 ${sizes[size]} ${tones[tone][variant]} ${className}`}
     >
       {loading && (
         <svg

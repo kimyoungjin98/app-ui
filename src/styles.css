@@ -3,6 +3,7 @@
 @import 'tailwindcss/utilities.css' layer(utilities) prefix(ds);
 @import './tokens.css';
 @source './';
+
 @theme inline {
   --color-primary: var(--ds-primary);
   --color-primary-hover: var(--ds-primary-hover);
@@ -28,154 +29,140 @@
   --shadow-card: var(--ds-shadow-card);
   --shadow-overlay: var(--ds-shadow-overlay);
   --font-sans: var(--ds-font-family);
+
+  --color-dimmer: #00000073;
+  --color-toast: #333d4b;
+  --color-focus: var(--ds-focus);
+  --color-field-text: var(--ds-field-text);
+  --color-field-placeholder: var(--ds-field-placeholder);
+  --color-field-background: var(--ds-field-background);
+  --color-field-border: var(--ds-field-border);
+  --color-field-rule: var(--ds-field-line);
+  --color-field-error: var(--ds-field-error);
+  --color-field-focus: var(--ds-field-focus);
+  --text-body: 15px;
+  --text-field-input: 17px;
+  --text-field-line: 22px;
+  --text-caption: 13px;
+  --leading-field-input: 25.5px;
+  --leading-field-line: 31px;
+  --leading-caption: 19.5px;
+  --leading-description: 1.6;
+  --radius-field: 14px;
+  --radius-dialog: 24px;
+  --container-dialog: 360px;
+  --shadow-dialog: 0 12px 40px #0000001f;
+  --shadow-toast: 0 4px 16px #0000001a;
+  --spacing-dialog-safe-top: max(24px, env(safe-area-inset-top));
+  --spacing-dialog-safe-bottom: max(24px, env(safe-area-inset-bottom));
+  --spacing-toast-width: min(440px, calc(100vw - 32px));
+  --spacing-toast-height: 85vh;
+  --spacing-toast-top: max(16px, env(safe-area-inset-top));
+  --spacing-toast-bottom: max(16px, env(safe-area-inset-bottom));
+  --spacing-toast-above-cta: calc(
+    max(16px, env(safe-area-inset-bottom)) + var(--ds-bottom-cta-height, 80px)
+  );
+
+  --animate-dialog-fade-in: ds-dialog-fade-in var(--ds-duration, 160ms) ease-out;
+  --animate-dialog-fade-out: ds-dialog-fade-out var(--ds-duration, 160ms) ease-in forwards;
+  --animate-dialog-in: ds-dialog-in var(--ds-duration, 160ms) ease-out;
+  --animate-dialog-out: ds-dialog-out var(--ds-duration, 160ms) ease-in forwards;
+  --animate-dialog-wiggle: ds-dialog-wiggle var(--ds-duration, 160ms) ease-in-out;
+  --animate-toast-in: ds-toast-in var(--ds-duration) var(--ds-ease);
+  --animate-toast-out: ds-toast-out var(--ds-duration) var(--ds-ease) forwards;
+
+  @keyframes ds-dialog-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes ds-dialog-fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes ds-dialog-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes ds-dialog-out {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  @keyframes ds-dialog-wiggle {
+    25%,
+    75% {
+      transform: translateX(-4px);
+    }
+    50% {
+      transform: translateX(4px);
+    }
+  }
+  @keyframes ds-toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes ds-toast-out {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
 }
 
-/* TextField geometry follows the TDS mobile variants. */
-.ds-text-field {
-  --field-text: #333d4b;
-  --field-placeholder: #8b95a1;
-  --field-background: rgba(0, 23, 51, 0.02);
-  --field-border: rgba(2, 32, 71, 0.05);
-  --field-line: #f2f4f6;
-  --field-error: #f04452;
-  min-width: 0;
-  padding: 16px 0;
-  color: var(--field-text);
+@custom-variant theme-dark (&:where([data-ds-root][data-theme='dark'] *));
+@custom-variant closed (&[data-state='closed']);
+@custom-variant strong (&&);
+@custom-variant direct-svg (& > svg);
+@custom-variant direct-span (& > span);
+
+@utility z-dialog {
+  z-index: var(--ds-layer-dialog, 50);
 }
-[data-ds-root][data-theme='dark'] .ds-text-field {
-  --field-text: var(--ds-content);
-  --field-placeholder: var(--ds-muted);
-  --field-background: var(--ds-subtle);
-  --field-border: var(--ds-border);
-  --field-line: var(--ds-border);
-  --field-error: var(--ds-danger);
+@utility z-toast {
+  z-index: var(--ds-layer-toast);
 }
-.ds-text-field__label,
-.ds-text-field__help {
-  display: block;
-  margin: 0;
-  padding: 0 24px 6px;
-  font-size: 13px;
-  line-height: 19.5px;
-  font-weight: 400;
+@utility duration-theme {
+  transition-duration: var(--ds-duration);
 }
-.ds-text-field__help {
-  padding: 6px 24px 0;
-  color: var(--ds-muted);
-}
-.ds-text-field__body {
-  padding: 0 24px;
-}
-.ds-text-field[data-variant='box'] .ds-text-field__body {
-  padding: 0 20px;
-}
-.ds-text-field__control {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  width: 100%;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: inherit;
-  font-size: 30px;
-  line-height: 40px;
-  font-weight: 600;
-  padding: 0;
-  transition:
-    background-color 160ms,
-    border-color 160ms;
-}
-.ds-text-field[data-variant='box'] .ds-text-field__control {
-  border: 1px solid var(--field-border);
-  border-radius: 14px;
-  padding: 14px 16px;
-  background: var(--field-background);
-  font-size: 17px;
-  line-height: 25.5px;
-  font-weight: 400;
-}
-.ds-text-field[data-variant='line'] .ds-text-field__control {
-  font-size: 22px;
-  line-height: 31px;
-}
-.ds-text-field[data-variant='line'] .ds-text-field__control,
-.ds-text-field[data-variant='big'] .ds-text-field__control {
-  border-bottom: 2px solid var(--field-line);
-  padding-bottom: 4px;
-}
-.ds-text-field__input {
-  width: 100%;
-  min-width: 0;
-  flex: 1;
-  margin: 0;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  background: transparent;
-  color: inherit;
+@utility font-inherit {
   font: inherit;
 }
-[data-ds-root] .ds-text-field__input:focus-visible {
-  outline: none;
-}
-.ds-text-field__input::placeholder,
-.ds-text-field__placeholder {
-  color: var(--field-placeholder);
-  opacity: 1;
-}
-.ds-text-field__affix,
-.ds-text-field__right {
-  flex-shrink: 0;
-}
-.ds-text-field__right {
-  display: flex;
-  align-items: center;
-  font-size: 14px;
-  line-height: 20px;
-}
-.ds-text-field__control:focus-within {
-  border-color: var(--ds-primary);
-}
-.ds-text-field:focus-within .ds-text-field__label {
-  color: var(--ds-primary);
-}
-.ds-text-field[data-variant='box'] .ds-text-field__control:focus-within {
-  background: color-mix(in srgb, var(--ds-primary) 5%, var(--field-background));
-  border-color: var(--field-border);
-}
-.ds-text-field[data-error] .ds-text-field__label,
-.ds-text-field[data-error] .ds-text-field__help {
-  color: var(--field-error);
-}
-.ds-text-field[data-error] .ds-text-field__control {
-  border-color: var(--field-error);
-}
-.ds-text-field[data-disabled] {
-  --field-text: #b0b8c1;
-  --field-placeholder: #b0b8c1;
-}
-.ds-text-field[data-disabled][data-variant='box'] .ds-text-field__control {
-  background: var(--ds-border);
-}
-.ds-text-field__action {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--field-placeholder);
-}
-.ds-text-field__button {
-  justify-content: space-between;
-  text-align: left;
+@utility font-family-inherit {
   font-family: inherit;
 }
-.ds-text-field__button > svg {
-  flex-shrink: 0;
-  color: var(--field-placeholder);
+@utility transition-field {
+  transition-property: background-color, border-color;
+}
+@utility field-disabled {
+  --ds-field-text: var(--ds-field-disabled);
+  --ds-field-placeholder: var(--ds-field-disabled);
 }

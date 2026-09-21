@@ -11,7 +11,7 @@ function Trigger() {
     </>
   );
 }
-test('queues notifications, preserves the theme and allows dismissing each message', async () => {
+test('replaces repeated notifications with the latest message and preserves the theme', async () => {
   const { unmount } = render(
     <ThemeProvider theme="dark">
       <ToastProvider>
@@ -20,15 +20,17 @@ test('queues notifications, preserves the theme and allows dismissing each messa
     </ThemeProvider>,
   );
   await userEvent.click(screen.getByText('저장'));
-  await userEvent.click(screen.getByText('실패'));
+  await userEvent.click(screen.getByText('저장'));
   const viewport = screen.getByRole('region', { name: /알림/ });
-  expect(within(viewport).getByText('저장했어요')).toBeVisible();
-  expect(within(viewport).getByText('저장 실패')).toBeVisible();
-  expect(viewport.closest('[data-theme]')).toHaveAttribute('data-theme', 'dark');
-  expect(document.querySelector('[aria-live="polite"]')).toBeTruthy();
+  expect(within(viewport).getAllByText('저장했어요')).toHaveLength(1);
+  await userEvent.click(screen.getByText('실패'));
+  const latestViewport = screen.getByRole('region', { name: /알림/ });
+  expect(within(latestViewport).queryByText('저장했어요')).not.toBeInTheDocument();
+  expect(within(latestViewport).getByText('저장 실패')).toBeVisible();
+  expect(latestViewport.closest('[data-theme]')).toHaveAttribute('data-theme', 'dark');
   expect(document.querySelector('[aria-live="assertive"]')).toBeTruthy();
-  await userEvent.click(within(viewport).getAllByRole('button', { name: '알림 닫기' })[0]);
-  expect(within(viewport).queryByText('저장했어요')).not.toBeInTheDocument();
+  await userEvent.keyboard('{F8}{Escape}');
+  expect(within(latestViewport).queryByText('저장 실패')).not.toBeInTheDocument();
   unmount();
   expect(screen.queryByRole('region', { name: /알림/ })).not.toBeInTheDocument();
 });

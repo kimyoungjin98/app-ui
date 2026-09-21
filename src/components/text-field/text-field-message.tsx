@@ -1,3 +1,4 @@
+import { textFieldParts } from './text-field.styles';
 import type { ReactNode } from 'react';
 
 export function FieldMessage({
@@ -11,7 +12,11 @@ export function FieldMessage({
 }) {
   if (!children) return null;
   return (
-    <p id={id} className="ds-text-field__help" data-error={hasError || undefined}>
+    <p
+      id={id}
+      className={`${textFieldParts.help} ${hasError ? 'ds:text-field-error' : 'ds:text-muted'}`}
+      data-error={hasError || undefined}
+    >
       {children}
     </p>
   );

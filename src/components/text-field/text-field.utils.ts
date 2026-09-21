@@ -1,4 +1,4 @@
-import type { TextFieldProps } from './text-field';
+import type { TextFieldProps } from './text-field.types';
 
 export function getInputValue(
   value: TextFieldProps['value'],

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { TextField, type TextFieldProps } from './text-field';
+import { TextField } from './text-field';
+import type { TextFieldProps } from './text-field.types';
 
 export type TextFieldPasswordProps = Omit<TextFieldProps, 'right'> & {
   onVisibilityChange?: (visible: boolean) => void;

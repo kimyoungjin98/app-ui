@@ -1,6 +1,8 @@
+import { textFieldStyles, textFieldParts } from './text-field.styles';
 import { useId, type ComponentPropsWithRef, type ReactNode } from 'react';
-import type { TextFieldVariant } from './text-field';
 import { FieldMessage } from './text-field-message';
+import type { TextFieldVariant } from './text-field.types';
+import Icon from '../icon/icon';
 
 export type TextFieldButtonProps = Omit<ComponentPropsWithRef<'button'>, 'children'> & {
   label?: string;
@@ -26,22 +28,19 @@ export function TextFieldButton({
   const generated = useId();
   const buttonId = id ?? generated;
   const hasValue = value !== undefined && String(value).length > 0;
+  const styles = textFieldStyles(variant, props.disabled);
   return (
-    <div
-      className="ds-text-field"
-      data-variant={variant}
-      data-disabled={props.disabled || undefined}
-    >
+    <div className={styles.root} data-variant={variant} data-disabled={props.disabled || undefined}>
       {label && (
         <label
           htmlFor={buttonId}
-          className="ds-text-field__label"
+          className={styles.label}
           style={{ visibility: labelOption === 'sustain' || hasValue ? 'visible' : 'hidden' }}
         >
           {label}
         </label>
       )}
-      <div className="ds-text-field__body">
+      <div className={styles.body}>
         <button
           {...props}
           id={buttonId}
@@ -53,22 +52,12 @@ export function TextFieldButton({
               .join(' ') || undefined
           }
           type={props.type ?? 'button'}
-          className={`ds-text-field__control ds-text-field__button ${className}`}
+          className={`${styles.control} ${textFieldParts.button} ${className}`}
         >
-          <span className={hasValue ? undefined : 'ds-text-field__placeholder'}>
+          <span className={hasValue ? undefined : textFieldParts.placeholder}>
             {hasValue ? value : placeholder}
           </span>
-          {right ?? (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path
-                d="m6 9 6 6 6-6"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          )}
+          {right ?? <Icon name="chevron-down" className="size-6" aria-hidden />}
         </button>
       </div>
       <FieldMessage id={`${buttonId}-hint`} hasError={false}>

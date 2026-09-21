@@ -1,6 +1,8 @@
+import { textFieldParts } from './text-field.styles';
 import { useState } from 'react';
-import { TextField, type TextFieldProps } from './text-field';
+import { TextField } from './text-field';
 import { getInputValue } from './text-field.utils';
+import type { TextFieldProps } from './text-field.types';
 
 export type TextFieldClearableProps = Omit<TextFieldProps, 'right'> & { onClear?: () => void };
 
@@ -11,7 +13,7 @@ function ClearButton({ onClick, disabled }: { onClick: () => void; disabled?: bo
       aria-label="입력 내용 지우기"
       disabled={disabled}
       onClick={onClick}
-      className="ds-text-field__action"
+      className={textFieldParts.action}
     >
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
         <circle cx="10" cy="10" r="9" fill="currentColor" />

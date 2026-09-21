@@ -1,3 +1,4 @@
+import { dialogStyles } from './dialog.styles';
 import type { ReactElement, ReactNode } from 'react';
 import * as Primitive from '@radix-ui/react-dialog';
 import { useThemePortal } from '../../theme/theme-context';
@@ -18,9 +19,9 @@ export function Dialog({ trigger, title, description, children, ...props }: Dial
       <Primitive.Trigger asChild>{trigger}</Primitive.Trigger>
       {portal && (
         <Primitive.Portal container={portal}>
-          <Primitive.Overlay className="ds:fixed ds:inset-0 ds:z-(--ds-layer-dialog) ds:overflow-y-auto ds:bg-black/45 ds:p-4">
+          <Primitive.Overlay className={dialogStyles.overlay}>
             <Primitive.Content
-              className="ds:relative ds:mx-auto ds:my-[8vh] ds:w-full ds:max-w-md ds:rounded-xl ds:bg-surface ds:p-6 ds:text-content ds:shadow-overlay ds:sm:p-8"
+              className={`${dialogStyles.content} ${dialogStyles.custom}`}
               {...(description ? {} : { 'aria-describedby': undefined })}
             >
               <div className="ds:mb-4 ds:flex ds:items-start ds:justify-between ds:gap-3">

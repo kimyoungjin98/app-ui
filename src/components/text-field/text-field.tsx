@@ -1,27 +1,11 @@
-import { useId, useState, type ComponentPropsWithRef, type ReactNode } from 'react';
-import { getInputValue } from './text-field.utils';
-import { TextFieldClearable } from './text-field-clearable';
-import { TextFieldPassword } from './text-field-password';
+import { textFieldStyles, textFieldParts } from './text-field.styles';
+import { useId, useState } from 'react';
 import { TextFieldButton } from './text-field-button';
+import { TextFieldClearable } from './text-field-clearable';
 import { FieldMessage } from './text-field-message';
-
-export type TextFieldVariant = 'box' | 'line' | 'big' | 'hero';
-
-export type TextFieldProps = ComponentPropsWithRef<'input'> & {
-  label?: string;
-  variant?: TextFieldVariant;
-  labelOption?: 'appear' | 'sustain';
-  help?: ReactNode;
-  hasError?: boolean;
-  prefix?: string;
-  suffix?: string;
-  right?: ReactNode;
-  paddingTop?: string | number;
-  paddingBottom?: string | number;
-  format?: { transform: (value: string) => string; reset?: (formattedValue: string) => string };
-  description?: ReactNode;
-  error?: string;
-};
+import { TextFieldPassword } from './text-field-password';
+import type { TextFieldProps } from './text-field.types';
+import { getInputValue } from './text-field.utils';
 
 export function TextField({
   label,
@@ -35,7 +19,6 @@ export function TextField({
   paddingTop,
   paddingBottom,
   format,
-  description,
   error,
   id,
   className = '',
@@ -47,7 +30,7 @@ export function TextField({
 }: TextFieldProps) {
   const generated = useId();
   const inputId = id ?? generated;
-  const hint = error || help || description;
+  const hint = error || help;
   const invalid = hasError || Boolean(error);
   const [inputValue, setInputValue] = useState(getInputValue(value, defaultValue));
   const hasValue = String(value ?? inputValue).length > 0;
@@ -55,9 +38,11 @@ export function TextField({
   const describedByIds =
     [describedBy, hint ? hintId : undefined].filter(Boolean).join(' ') || undefined;
 
+  const styles = textFieldStyles(variant, props.disabled, invalid);
+
   return (
     <div
-      className="ds-text-field"
+      className={styles.root}
       data-variant={variant}
       data-error={invalid || undefined}
       data-disabled={props.disabled || undefined}
@@ -66,15 +51,15 @@ export function TextField({
       {label && (
         <label
           htmlFor={inputId}
-          className="ds-text-field__label"
+          className={styles.label}
           style={{ visibility: labelOption === 'sustain' || hasValue ? 'visible' : 'hidden' }}
         >
           {label}
         </label>
       )}
-      <div className="ds-text-field__body">
-        <div className="ds-text-field__control">
-          {prefix && <span className="ds-text-field__affix">{prefix}</span>}
+      <div className={styles.body}>
+        <div className={styles.control}>
+          {prefix && <span className={textFieldParts.affix}>{prefix}</span>}
           <input
             {...props}
             id={inputId}
@@ -83,7 +68,7 @@ export function TextField({
             {...(value === undefined ? { defaultValue } : {})}
             aria-invalid={invalid || props['aria-invalid'] || undefined}
             aria-describedby={describedByIds}
-            className={`ds-text-field__input ${className}`}
+            className={`${textFieldParts.input} ${className}`}
             onChange={(event) => {
               const nextValue = format ? format.transform(event.target.value) : event.target.value;
               if (value === undefined) setInputValue(nextValue);
@@ -91,8 +76,8 @@ export function TextField({
               onChange?.(event);
             }}
           />
-          {suffix && <span className="ds-text-field__affix">{suffix}</span>}
-          {right && <span className="ds-text-field__right">{right}</span>}
+          {suffix && <span className={textFieldParts.affix}>{suffix}</span>}
+          {right && <span className={textFieldParts.right}>{right}</span>}
         </div>
       </div>
       <FieldMessage id={hintId} hasError={invalid}>

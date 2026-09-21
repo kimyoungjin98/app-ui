@@ -31,11 +31,25 @@
   --ds-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ds-layer-dialog: 50;
   --ds-layer-toast: 60;
+  --ds-field-text: #333d4b;
+  --ds-field-placeholder: #8b95a1;
+  --ds-field-background: rgba(0, 23, 51, 0.02);
+  --ds-field-border: rgba(2, 32, 71, 0.05);
+  --ds-field-line: #f2f4f6;
+  --ds-field-error: #f04452;
+  --ds-field-disabled: #b0b8c1;
+  --ds-field-focus: color-mix(in srgb, var(--ds-primary) 5%, var(--ds-field-background));
   color-scheme: light;
   font-family: var(--ds-font-family);
   color: var(--ds-content);
 }
 [data-ds-root][data-theme='dark'] {
+  --ds-field-text: var(--ds-content);
+  --ds-field-placeholder: var(--ds-muted);
+  --ds-field-background: var(--ds-subtle);
+  --ds-field-border: var(--ds-border);
+  --ds-field-line: var(--ds-border);
+  --ds-field-error: var(--ds-danger);
   --ds-primary: #2563eb;
   --ds-primary-hover: #1d4ed8;
   --ds-primary-soft: #172b4e;
