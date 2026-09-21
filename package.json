@@ -18,7 +18,7 @@
   },
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json && tailwindcss -i src/styles.css -o dist/styles.css --minify",
-    "test": "vitest run --config ../../vitest.config.ts"
+    "test": "pnpm --dir ../.. test"
   },
   "peerDependencies": {
     "react": "^19.0.0",

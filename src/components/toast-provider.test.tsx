@@ -4,10 +4,21 @@ import { ThemeProvider } from '../theme/theme-provider';
 import { ToastProvider, useToast } from './toast-provider';
 function Trigger() {
   const { notify } = useToast();
-  return <><button onClick={() => notify('저장했어요', { tone: 'success' })}>저장</button><button onClick={() => notify('저장 실패', { tone: 'error' })}>실패</button></>;
+  return (
+    <>
+      <button onClick={() => notify('저장했어요', { tone: 'success' })}>저장</button>
+      <button onClick={() => notify('저장 실패', { tone: 'error' })}>실패</button>
+    </>
+  );
 }
 test('queues notifications, preserves the theme and allows dismissing each message', async () => {
-  const { unmount } = render(<ThemeProvider theme="dark"><ToastProvider><Trigger /></ToastProvider></ThemeProvider>);
+  const { unmount } = render(
+    <ThemeProvider theme="dark">
+      <ToastProvider>
+        <Trigger />
+      </ToastProvider>
+    </ThemeProvider>,
+  );
   await userEvent.click(screen.getByText('저장'));
   await userEvent.click(screen.getByText('실패'));
   const viewport = screen.getByRole('region', { name: /알림/ });

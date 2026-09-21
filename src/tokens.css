@@ -23,11 +23,12 @@
   --ds-radius-lg: 20px;
   --ds-radius-xl: 28px;
   --ds-space-unit: 4px;
-  --ds-font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ds-font-family:
+    'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --ds-shadow-card: 0 2px 8px #19233406;
   --ds-shadow-overlay: 0 20px 80px #00000026;
   --ds-duration: 160ms;
-  --ds-ease: cubic-bezier(.2,.8,.2,1);
+  --ds-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ds-layer-dialog: 50;
   --ds-layer-toast: 60;
   color-scheme: light;
@@ -55,9 +56,24 @@
   color-scheme: dark;
 }
 /* Scoped normalization: importing the library never resets the host page. */
-[data-ds-root] :where(*, *::before, *::after) { box-sizing: border-box; }
-[data-ds-root] :where(button, input) { font: inherit; }
-[data-ds-root] :where(button) { cursor: pointer; }
-[data-ds-root] :where(button:disabled, input:disabled) { cursor: not-allowed; }
-[data-ds-root] :where(button, input, a):focus-visible { outline: 3px solid var(--ds-focus); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { [data-ds-root] { --ds-duration: 0ms; } }
+[data-ds-root] :where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+[data-ds-root] :where(button, input) {
+  font: inherit;
+}
+[data-ds-root] :where(button) {
+  cursor: pointer;
+}
+[data-ds-root] :where(button:disabled, input:disabled) {
+  cursor: not-allowed;
+}
+[data-ds-root] :where(button, input, a):focus-visible {
+  outline: 3px solid var(--ds-focus);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-ds-root] {
+    --ds-duration: 0ms;
+  }
+}
