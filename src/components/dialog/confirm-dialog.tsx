@@ -1,6 +1,6 @@
 import { Description, Title } from '@radix-ui/react-dialog';
 import { MessageDialog, type ConfirmDialogProps } from './message-dialog';
-import { Button, type ButtonProps } from '../button/button';
+import { Button, type NativeButtonProps } from '../button/button';
 
 export function ConfirmDialog({ cancelButton, confirmButton, ...props }: ConfirmDialogProps) {
   return (
@@ -11,10 +11,10 @@ export function ConfirmDialog({ cancelButton, confirmButton, ...props }: Confirm
   );
 }
 
-function CancelButton(props: ButtonProps) {
+function CancelButton(props: NativeButtonProps) {
   return <Button tone="neutral" variant="soft" {...props} />;
 }
-function ConfirmButton(props: ButtonProps) {
+function ConfirmButton(props: NativeButtonProps) {
   return <Button {...props} />;
 }
 

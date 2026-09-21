@@ -1,58 +1,54 @@
-import type { ComponentPropsWithRef } from 'react';
-export type ButtonProps = ComponentPropsWithRef<'button'> & {
-  variant?: 'solid' | 'soft' | 'ghost';
-  tone?: 'primary' | 'neutral' | 'danger';
-  size?: 'sm' | 'md' | 'lg';
+import type { ComponentPropsWithRef, CSSProperties } from 'react';
+import { buttonParts, buttonStyles } from './button.styles';
+
+type ButtonOptions = {
+  color?: 'primary' | 'dark' | 'danger' | 'light';
+  variant?: 'fill' | 'weak' | 'solid' | 'soft' | 'ghost';
+  display?: 'inline' | 'block' | 'full';
+  size?: 'small' | 'medium' | 'large' | 'xlarge' | 'sm' | 'md' | 'lg';
   loading?: boolean;
+  disabled?: boolean;
+  htmlStyle?: CSSProperties;
+  /** Kept for existing callers; color takes precedence when both are supplied. */
+  tone?: 'primary' | 'neutral' | 'danger';
 };
-const sizes = {
-  sm: 'ds:min-h-11 ds:px-4 ds:text-sm',
-  md: 'ds:min-h-12 ds:px-5 ds:text-body',
-  lg: 'ds:min-h-14 ds:px-6 ds:text-base',
-};
-const tones = {
-  primary: {
-    solid: 'ds:bg-primary ds:text-on-primary ds:hover:bg-primary-hover',
-    soft: 'ds:bg-primary-soft ds:text-primary-text',
-    ghost: 'ds:bg-transparent ds:text-primary-text ds:hover:bg-primary-soft',
-  },
-  neutral: {
-    solid: 'ds:bg-content ds:text-surface',
-    soft: 'ds:bg-subtle ds:text-content',
-    ghost: 'ds:bg-transparent ds:text-muted ds:hover:bg-subtle',
-  },
-  danger: {
-    solid: 'ds:bg-danger ds:text-on-danger',
-    soft: 'ds:bg-danger-soft ds:text-danger',
-    ghost: 'ds:bg-transparent ds:text-danger ds:hover:bg-danger-soft',
-  },
-};
+
+export type NativeButtonProps = Omit<
+  ComponentPropsWithRef<'button'>,
+  keyof ButtonOptions | 'color'
+> &
+  ButtonOptions & { as?: 'button' };
+
+type AnchorButtonProps = Omit<
+  ComponentPropsWithRef<'a'>,
+  keyof ButtonOptions | 'color' | 'type' | 'href'
+> &
+  ButtonOptions & { as: 'a'; href: string; type?: never };
+
+export type ButtonProps = NativeButtonProps | AnchorButtonProps;
+
 export function Button({
-  variant = 'solid',
+  as = 'button',
+  color,
+  variant = 'fill',
+  display = 'inline',
+  size = 'xlarge',
   tone = 'primary',
-  size = 'md',
   loading = false,
-  disabled,
-  type = 'button',
+  disabled = false,
+  htmlStyle,
+  style,
   className = '',
   children,
   ...props
 }: ButtonProps) {
-  return (
-    <button
-      {...props}
-      type={type}
-      disabled={disabled || loading}
-      aria-busy={loading || undefined}
-      className={`ds:inline-flex ds:items-center ds:justify-center ds:gap-2 ds:rounded-md ds:border-0 ds:font-semibold ds:leading-6 ds:transition-colors ds:duration-theme ds:disabled:opacity-45 ${sizes[size]} ${tones[tone][variant]} ${className}`}
-    >
+  const resolvedColor = color ?? (tone === 'neutral' ? 'dark' : tone);
+  const inactive = disabled || loading;
+  const buttonClass = buttonStyles(size, resolvedColor, variant, display, className);
+  const content = (
+    <>
       {loading && (
-        <svg
-          aria-hidden="true"
-          className="ds:size-4 ds:animate-spin ds:motion-reduce:animate-none"
-          viewBox="0 0 24 24"
-          fill="none"
-        >
+        <svg aria-hidden="true" className={buttonParts.spinner} viewBox="0 0 24 24" fill="none">
           <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="3" opacity=".3" />
           <path
             d="M12 3a9 9 0 0 1 9 9"
@@ -63,6 +59,38 @@ export function Button({
         </svg>
       )}
       {children}
+    </>
+  );
+
+  if (as === 'a') {
+    const { href, onClick, tabIndex, ...anchorProps } = props as ComponentPropsWithRef<'a'>;
+    return (
+      <a
+        {...anchorProps}
+        href={inactive ? undefined : href}
+        onClick={inactive ? (event) => event.preventDefault() : onClick}
+        tabIndex={inactive ? -1 : tabIndex}
+        aria-disabled={inactive || undefined}
+        aria-busy={loading || undefined}
+        style={htmlStyle ?? style}
+        className={buttonClass}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  const buttonProps = props as ComponentPropsWithRef<'button'>;
+  return (
+    <button
+      {...buttonProps}
+      type={buttonProps.type ?? 'button'}
+      disabled={inactive}
+      aria-busy={loading || undefined}
+      style={htmlStyle ?? style}
+      className={buttonClass}
+    >
+      {content}
     </button>
   );
 }

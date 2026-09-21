@@ -1,5 +1,9 @@
-import { Button, type ButtonProps } from './button';
-export type IconButtonProps = Omit<ButtonProps, 'aria-label'> & { 'aria-label': string };
+import { Button, type NativeButtonProps } from './button';
+import { buttonParts } from './button.styles';
+import { cn } from '../../utils/cn';
+
+export type IconButtonProps = Omit<NativeButtonProps, 'aria-label'> & { 'aria-label': string };
+
 export function IconButton({
   className = '',
   variant = 'ghost',
@@ -11,7 +15,7 @@ export function IconButton({
       {...props}
       variant={variant}
       tone={tone}
-      className={`ds:w-11 ds:shrink-0 ds:px-0! ${className}`}
+      className={cn(buttonParts.icon, className, 'ds:aspect-square')}
     />
   );
 }

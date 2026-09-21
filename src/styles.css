@@ -2,24 +2,38 @@
 @import 'tailwindcss/theme.css' layer(theme) prefix(ds);
 @import 'tailwindcss/utilities.css' layer(utilities) prefix(ds);
 @import './tokens.css';
+@import './components/skeleton/skeleton.css';
 @source './';
 
 @theme inline {
   --color-primary: var(--ds-primary);
   --color-primary-hover: var(--ds-primary-hover);
+  --color-primary-pressed: var(--ds-primary-pressed);
   --color-on-primary: var(--ds-on-primary);
   --color-primary-soft: var(--ds-primary-soft);
+  --color-primary-soft-pressed: var(--ds-primary-soft-pressed);
   --color-primary-text: var(--ds-primary-text);
+  --color-button-light: var(--ds-button-light);
+  --color-button-light-text: var(--ds-button-light-text);
+  --color-button-light-hover: var(--ds-button-light-hover);
+  --color-button-light-pressed: var(--ds-button-light-pressed);
+  --color-button-light-soft: var(--ds-button-light-soft);
+  --color-button-light-soft-hover: var(--ds-button-light-soft-hover);
+  --color-button-light-soft-pressed: var(--ds-button-light-soft-pressed);
   --color-canvas: var(--ds-canvas);
   --color-surface: var(--ds-surface);
   --color-subtle: var(--ds-subtle);
+  --color-subtle-pressed: var(--ds-subtle-pressed);
   --color-content: var(--ds-content);
+  --color-content-pressed: var(--ds-content-pressed);
   --color-muted: var(--ds-muted);
   --color-border: var(--ds-border);
   --color-input-border: var(--ds-input-border);
   --color-danger: var(--ds-danger);
+  --color-danger-pressed: var(--ds-danger-pressed);
   --color-on-danger: var(--ds-on-danger);
   --color-danger-soft: var(--ds-danger-soft);
+  --color-danger-soft-pressed: var(--ds-danger-soft-pressed);
   --color-success: var(--ds-success);
   --color-success-soft: var(--ds-success-soft);
   --radius-sm: var(--ds-radius-sm);

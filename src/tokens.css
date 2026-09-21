@@ -1,19 +1,32 @@
 /* Public brand tokens. Override on ThemeProvider with style or a scoped selector. */
 [data-ds-root] {
-  --ds-primary: #2563eb;
-  --ds-primary-hover: #1d4ed8;
+  --ds-primary: #356feb;
+  --ds-primary-hover: #3966e2;
+  --ds-primary-pressed: color-mix(in srgb, var(--ds-primary-hover) 85%, black);
   --ds-on-primary: #ffffff;
   --ds-primary-soft: #eff5ff;
+  --ds-primary-soft-pressed: color-mix(in srgb, var(--ds-primary-soft) 90%, black);
   --ds-primary-text: #1d4ed8;
+  --ds-button-light: #ffffff;
+  --ds-button-light-text: #333d4b;
+  --ds-button-light-hover: #f2f4f6;
+  --ds-button-light-pressed: #e5e8ed;
+  --ds-button-light-soft: #ffffff3d;
+  --ds-button-light-soft-hover: #ffffff52;
+  --ds-button-light-soft-pressed: #ffffff29;
   --ds-canvas: #f7f8fa;
   --ds-surface: #ffffff;
   --ds-subtle: #f2f4f6;
+  --ds-subtle-pressed: color-mix(in srgb, var(--ds-subtle) 90%, black);
   --ds-content: #191f28;
+  --ds-content-pressed: color-mix(in srgb, var(--ds-content) 85%, black);
   --ds-muted: #566171;
   --ds-border: #e5e8ed;
   --ds-input-border: #8894a4;
   --ds-danger: #b42332;
+  --ds-danger-pressed: color-mix(in srgb, var(--ds-danger) 85%, black);
   --ds-danger-soft: #fff0f0;
+  --ds-danger-soft-pressed: color-mix(in srgb, var(--ds-danger-soft) 90%, black);
   --ds-on-danger: #ffffff;
   --ds-success: #147749;
   --ds-success-soft: #eaf8f0;

@@ -45,3 +45,47 @@ test('supports explicit submit and disabled state', async () => {
   await userEvent.click(screen.getByRole('button'));
   expect(submit).toHaveBeenCalledTimes(1);
 });
+test('renders an anchor with anchor props and blocks activation while disabled', async () => {
+  const click = vi.fn();
+  const ref = createRef<HTMLAnchorElement>();
+  const { rerender } = render(
+    <Button
+      as="a"
+      href="/next"
+      ref={ref}
+      onClick={(event) => {
+        event.preventDefault();
+        click();
+      }}
+      htmlStyle={{ color: 'red' }}
+    >
+      자세히 보기
+    </Button>,
+  );
+  const link = screen.getByRole('link', { name: '자세히 보기' });
+  expect(ref.current).toBe(link);
+  expect(link).toHaveAttribute('href', '/next');
+  expect(link).toHaveStyle({ color: 'rgb(255, 0, 0)' });
+  await userEvent.click(link);
+  expect(click).toHaveBeenCalledTimes(1);
+
+  rerender(
+    <Button as="a" href="/next" disabled onClick={click}>
+      자세히 보기
+    </Button>,
+  );
+  const disabledLink = screen.getByText('자세히 보기');
+  expect(disabledLink).toHaveAttribute('aria-disabled', 'true');
+  expect(disabledLink).not.toHaveAttribute('href');
+  expect(disabledLink).toHaveAttribute('tabindex', '-1');
+  await userEvent.click(disabledLink);
+  expect(click).toHaveBeenCalledTimes(1);
+
+  rerender(
+    <Button as="a" href="/next" loading onClick={click}>
+      자세히 보기
+    </Button>,
+  );
+  expect(screen.getByText('자세히 보기').closest('a')).toHaveAttribute('aria-busy', 'true');
+  expect(screen.getByText('자세히 보기').closest('a')).not.toHaveAttribute('href');
+});
