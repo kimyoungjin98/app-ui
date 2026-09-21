@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from 'react';
 import * as Primitive from '@radix-ui/react-dialog';
-import { useThemePortal } from '../theme/theme-context';
-import { IconButton } from './icon-button';
+import { useThemePortal } from '../../theme/theme-context';
+import { IconButton } from '../button/icon-button';
 export type DialogProps = {
   trigger: ReactElement;
   title: string;

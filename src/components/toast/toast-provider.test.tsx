@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { ThemeProvider } from '../theme/theme-provider';
+import { ThemeProvider } from '../../theme/theme-provider';
 import { ToastProvider, useToast } from './toast-provider';
 function Trigger() {
   const { notify } = useToast();

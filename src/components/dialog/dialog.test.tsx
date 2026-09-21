@@ -1,8 +1,8 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { ThemeProvider } from '../theme/theme-provider';
+import { ThemeProvider } from '../../theme/theme-provider';
 import { Button } from './button';
-import { TextField } from './text-field';
+import { TextField } from '../text-field/text-field';
 import { Dialog } from './dialog';
 test('inherits the theme through its portal and returns focus after Escape', async () => {
   render(

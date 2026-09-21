@@ -9,25 +9,36 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import * as Primitive from '@radix-ui/react-toast';
-import { useThemePortal } from '../theme/theme-context';
+import { useThemePortal } from '../../theme/theme-context';
+
 export type ToastOptions = { tone?: 'info' | 'success' | 'error' };
+
 type Notice = { id: number; message: string; tone: NonNullable<ToastOptions['tone']> };
+
 type ToastContextValue = { notify: (message: string, options?: ToastOptions) => void };
+
 const ToastContext = createContext<ToastContextValue | null>(null);
+
 export function useToast() {
   const context = useContext(ToastContext);
   if (!context) throw new Error('useToast requires a ToastProvider.');
   return context;
 }
+
 export function ToastProvider({ children }: { children: ReactNode }) {
   const portal = useThemePortal();
+
   const nextId = useRef(0);
+
   const [notices, setNotices] = useState<Notice[]>([]);
+
   const notify = useCallback((message: string, options?: ToastOptions) => {
     const id = nextId.current++;
     setNotices((current) => [...current, { id, message, tone: options?.tone ?? 'info' }]);
   }, []);
+
   const value = useMemo(() => ({ notify }), [notify]);
+
   return (
     <ToastContext.Provider value={value}>
       <Primitive.Provider label="알림" duration={5000} swipeDirection="right">

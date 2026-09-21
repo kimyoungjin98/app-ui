@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { ListRow } from './list-row';
+import { ListRow } from '../list-row';
 test('exposes actionable rows to keyboard users', async () => {
   const click = vi.fn();
   render(

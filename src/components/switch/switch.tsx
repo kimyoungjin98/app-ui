@@ -1,4 +1,4 @@
-import type { CheckboxProps } from './checkbox';
+import type { CheckboxProps } from '../checkbox/checkbox';
 export type SwitchProps = CheckboxProps;
 export function Switch({
   label,
