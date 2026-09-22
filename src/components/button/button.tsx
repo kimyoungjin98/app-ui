@@ -1,55 +1,73 @@
-import type { ComponentPropsWithRef, CSSProperties } from 'react';
-import { buttonParts, buttonStyles } from './button.styles';
+import type { ComponentPropsWithRef, CSSProperties } from "react";
+import { buttonParts, buttonStyles } from "./button.styles";
 
 type ButtonOptions = {
-  color?: 'primary' | 'dark' | 'danger' | 'light';
-  variant?: 'fill' | 'weak' | 'solid' | 'soft' | 'ghost';
-  display?: 'inline' | 'block' | 'full';
-  size?: 'small' | 'medium' | 'large' | 'xlarge' | 'sm' | 'md' | 'lg';
+  color?: "primary" | "dark" | "danger" | "light";
+  variant?: "fill" | "weak" | "solid" | "soft" | "ghost";
+  display?: "inline" | "block" | "full";
+  size?: "small" | "medium" | "large" | "xlarge";
   loading?: boolean;
   disabled?: boolean;
   htmlStyle?: CSSProperties;
   /** Kept for existing callers; color takes precedence when both are supplied. */
-  tone?: 'primary' | 'neutral' | 'danger';
+  tone?: "primary" | "neutral" | "danger";
 };
 
 export type NativeButtonProps = Omit<
-  ComponentPropsWithRef<'button'>,
-  keyof ButtonOptions | 'color'
+  ComponentPropsWithRef<"button">,
+  keyof ButtonOptions | "color"
 > &
-  ButtonOptions & { as?: 'button' };
+  ButtonOptions & { as?: "button" };
 
 type AnchorButtonProps = Omit<
-  ComponentPropsWithRef<'a'>,
-  keyof ButtonOptions | 'color' | 'type' | 'href'
+  ComponentPropsWithRef<"a">,
+  keyof ButtonOptions | "color" | "type" | "href"
 > &
-  ButtonOptions & { as: 'a'; href: string; type?: never };
+  ButtonOptions & { as: "a"; href: string; type?: never };
 
 export type ButtonProps = NativeButtonProps | AnchorButtonProps;
 
 export function Button({
-  as = 'button',
+  as = "button",
   color,
-  variant = 'fill',
-  display = 'inline',
-  size = 'xlarge',
-  tone = 'primary',
+  variant = "fill",
+  display = "inline",
+  size = "xlarge",
+  tone = "primary",
   loading = false,
   disabled = false,
   htmlStyle,
   style,
-  className = '',
+  className = "",
   children,
   ...props
 }: ButtonProps) {
-  const resolvedColor = color ?? (tone === 'neutral' ? 'dark' : tone);
+  const resolvedColor = color ?? (tone === "neutral" ? "dark" : tone);
   const inactive = disabled || loading;
-  const buttonClass = buttonStyles(size, resolvedColor, variant, display, className);
+  const buttonClass = buttonStyles(
+    size,
+    resolvedColor,
+    variant,
+    display,
+    className,
+  );
   const content = (
     <>
       {loading && (
-        <svg aria-hidden="true" className={buttonParts.spinner} viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="3" opacity=".3" />
+        <svg
+          aria-hidden="true"
+          className={buttonParts.spinner}
+          viewBox="0 0 24 24"
+          fill="none"
+        >
+          <circle
+            cx="12"
+            cy="12"
+            r="9"
+            stroke="currentColor"
+            strokeWidth="3"
+            opacity=".3"
+          />
           <path
             d="M12 3a9 9 0 0 1 9 9"
             stroke="currentColor"
@@ -62,8 +80,9 @@ export function Button({
     </>
   );
 
-  if (as === 'a') {
-    const { href, onClick, tabIndex, ...anchorProps } = props as ComponentPropsWithRef<'a'>;
+  if (as === "a") {
+    const { href, onClick, tabIndex, ...anchorProps } =
+      props as ComponentPropsWithRef<"a">;
     return (
       <a
         {...anchorProps}
@@ -80,11 +99,11 @@ export function Button({
     );
   }
 
-  const buttonProps = props as ComponentPropsWithRef<'button'>;
+  const buttonProps = props as ComponentPropsWithRef<"button">;
   return (
     <button
       {...buttonProps}
-      type={buttonProps.type ?? 'button'}
+      type={buttonProps.type ?? "button"}
       disabled={inactive}
       aria-busy={loading || undefined}
       style={htmlStyle ?? style}
