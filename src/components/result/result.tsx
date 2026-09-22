@@ -1,21 +1,28 @@
-import type { ComponentPropsWithRef, ReactNode } from 'react';
-import { cn } from '../../utils/cn';
-import { Button, type ButtonProps } from '../button/button';
-import { Paragraph } from '../typhography/paragraph';
+import type { ComponentPropsWithRef, ReactNode } from "react";
+import { cn } from "../../utils/cn";
+import { Button, type ButtonProps } from "../button/button";
+import { Paragraph } from "../typhography/paragraph";
 
-export type ResultProps = Omit<ComponentPropsWithRef<'section'>, 'title'> & {
+export type ResultProps = Omit<ComponentPropsWithRef<"section">, "title"> & {
   figure?: ReactNode;
   title: ReactNode;
   description?: ReactNode;
   button?: ReactNode;
 };
 
-function ResultRoot({ figure, title, description, button, className, ...props }: ResultProps) {
+function ResultRoot({
+  figure,
+  title,
+  description,
+  button,
+  className,
+  ...props
+}: ResultProps) {
   return (
     <section
       {...props}
       className={cn(
-        'ds-result ds:flex ds:min-h-80 ds:w-full ds:flex-col ds:items-center ds:justify-center ds:px-6 ds:py-12 ds:text-center',
+        "ds-result ds:flex ds:min-h-80 ds:w-full ds:flex-col ds:items-center ds:justify-center ds:px-6 ds:py-12 ds:text-center",
         className,
       )}
     >
@@ -24,13 +31,13 @@ function ResultRoot({ figure, title, description, button, className, ...props }:
           {figure}
         </div>
       )}
-      <Paragraph as="h2" typography="st2" fontWeight="bold">
+      <Paragraph typography="t5" fontWeight="semibold">
         {title}
       </Paragraph>
       {description != null && (
         <Paragraph
           data-result-description=""
-          typography="t5"
+          typography="t6"
           color="var(--ds-muted)"
           className="ds:mt-3"
         >
@@ -47,7 +54,7 @@ function ResultRoot({ figure, title, description, button, className, ...props }:
 }
 
 function ResultButton(props: ButtonProps) {
-  return <Button display="full" {...props} />;
+  return <Button size="medium" {...props} />;
 }
 
 export const Result = Object.assign(ResultRoot, { Button: ResultButton });

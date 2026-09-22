@@ -1,13 +1,13 @@
 /* Public brand tokens. Override on ThemeProvider with style or a scoped selector. */
 [data-ds-root] {
-  --ds-primary: #191f28;
-  --ds-primary-hover: #000000;
-  --ds-primary-pressed: color-mix(in srgb, var(--ds-primary-hover) 85%, black);
+  --ds-primary: #3182f6;
+  --ds-primary-hover: #2272eb;
+  --ds-primary-pressed: #1b64da;
   --ds-on-primary: #ffffff;
-  --ds-primary-soft: #f2f4f6;
+  --ds-primary-soft: #e8f3ff;
   --ds-primary-soft-hover: color-mix(in srgb, var(--ds-primary-soft) 95%, black);
   --ds-primary-soft-pressed: color-mix(in srgb, var(--ds-primary-soft) 90%, black);
-  --ds-primary-text: #191f28;
+  --ds-primary-text: #1b64da;
   --ds-button-light: #ffffff;
   --ds-button-light-text: #333d4b;
   --ds-button-light-hover: color-mix(in srgb, var(--ds-button-light) 92%, black);
@@ -71,7 +71,7 @@
   --ds-field-border: var(--ds-border);
   --ds-field-line: var(--ds-border);
   --ds-field-error: var(--ds-danger);
-  --ds-primary: #191f28;
+  --ds-primary: #3182f6;
   --ds-on-primary: #ffffff;
   --ds-primary-soft: #2d333b;
   --ds-primary-text: #f2f4f6;

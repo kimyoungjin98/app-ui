@@ -1,16 +1,16 @@
-import { textFieldStyles, textFieldParts } from './text-field.styles';
-import { useId, useState } from 'react';
-import { TextFieldButton } from './text-field-button';
-import { TextFieldClearable } from './text-field-clearable';
-import { FieldMessage } from './text-field-message';
-import { TextFieldPassword } from './text-field-password';
-import type { TextFieldProps } from './text-field.types';
-import { getInputValue } from './text-field.utils';
+import { textFieldStyles, textFieldParts } from "./text-field.styles";
+import { useId, useState } from "react";
+import { TextFieldButton } from "./text-field-button";
+import { TextFieldClearable } from "./text-field-clearable";
+import { FieldMessage } from "./text-field-message";
+import { TextFieldPassword } from "./text-field-password";
+import type { TextFieldProps } from "./text-field.types";
+import { getInputValue } from "./text-field.utils";
 
 export function TextField({
   label,
-  variant = 'box',
-  labelOption = 'appear',
+  variant = "box",
+  labelOption = "appear",
   help,
   hasError = false,
   prefix,
@@ -21,22 +21,25 @@ export function TextField({
   format,
   error,
   id,
-  className = '',
+  className = "",
   value,
   defaultValue,
   onChange,
-  'aria-describedby': describedBy,
+  "aria-describedby": describedBy,
   ...props
 }: TextFieldProps) {
   const generated = useId();
   const inputId = id ?? generated;
   const hint = error || help;
   const invalid = hasError || Boolean(error);
-  const [inputValue, setInputValue] = useState(getInputValue(value, defaultValue));
+  const [inputValue, setInputValue] = useState(
+    getInputValue(value, defaultValue),
+  );
   const hasValue = String(value ?? inputValue).length > 0;
   const hintId = `${inputId}-hint`;
   const describedByIds =
-    [describedBy, hint ? hintId : undefined].filter(Boolean).join(' ') || undefined;
+    [describedBy, hint ? hintId : undefined].filter(Boolean).join(" ") ||
+    undefined;
 
   const styles = textFieldStyles(variant, props.disabled, invalid);
 
@@ -52,7 +55,10 @@ export function TextField({
         <label
           htmlFor={inputId}
           className={styles.label}
-          style={{ visibility: labelOption === 'sustain' || hasValue ? 'visible' : 'hidden' }}
+          style={{
+            visibility:
+              labelOption === "sustain" || hasValue ? "visible" : "hidden",
+          }}
         >
           {label}
         </label>
@@ -63,16 +69,19 @@ export function TextField({
           <input
             {...props}
             id={inputId}
-            aria-label={props['aria-label'] ?? label}
+            aria-label={props["aria-label"] ?? label}
             value={value}
             {...(value === undefined ? { defaultValue } : {})}
-            aria-invalid={invalid || props['aria-invalid'] || undefined}
+            aria-invalid={invalid || props["aria-invalid"] || undefined}
             aria-describedby={describedByIds}
             className={`${textFieldParts.input} ${className}`}
             onChange={(event) => {
-              const nextValue = format ? format.transform(event.target.value) : event.target.value;
+              const nextValue = format
+                ? format.transform(event.target.value)
+                : event.target.value;
               if (value === undefined) setInputValue(nextValue);
-              if (format && nextValue !== event.target.value) event.target.value = nextValue;
+              if (format && nextValue !== event.target.value)
+                event.target.value = nextValue;
               onChange?.(event);
             }}
           />

@@ -7,22 +7,22 @@ type Variant = NonNullable<ButtonProps["variant"]>;
 type Display = NonNullable<ButtonProps["display"]>;
 
 const base = cn(
-  "ds:inline-flex ds:items-center ds:justify-center ds:gap-2 ds:rounded-md ds:border-0",
-  "ds:font-semibold ds:leading-6 ds:transition-all ds:duration-theme",
-  "ds:disabled:opacity-45 ds:disabled:pointer-events-none ds:aria-disabled:opacity-45 ds:aria-disabled:pointer-events-none ds:active:scale-95",
+  "ds:inline-flex ds:items-center ds:justify-center ds:gap-2 ds:border-0",
+  "ds:font-semibold ds:leading-[1.5] ds:transition-colors ds:duration-theme",
+  "ds:disabled:opacity-45 ds:disabled:pointer-events-none ds:aria-disabled:opacity-45 ds:aria-disabled:pointer-events-none",
 );
 
 const sizes = {
-  small: "ds:min-h-9 ds:px-3 ds:text-sm",
-  medium: "ds:min-h-11 ds:px-4 ds:text-sm",
-  large: "ds:min-h-12 ds:px-5 ds:text-body",
-  xlarge: "ds:min-h-14 ds:px-6 ds:text-base",
+  small: "ds:h-8 ds:rounded-[8px] ds:px-3 ds:text-[13px]",
+  medium: "ds:h-[38px] ds:rounded-[10px] ds:px-3.5 ds:text-sm",
+  large: "ds:h-12 ds:rounded-[14px] ds:px-[18px] ds:text-base",
+  xlarge: "ds:h-14 ds:rounded-[16px] ds:px-5 ds:text-[17px]",
 } satisfies Record<Size, string>;
 
 const displays = {
   inline: "",
   block: "ds:flex ds:w-full",
-  full: "ds:flex ds:w-full ds:rounded-none",
+  full: "ds:flex ds:w-full",
 } satisfies Record<Display, string>;
 
 const colors = {

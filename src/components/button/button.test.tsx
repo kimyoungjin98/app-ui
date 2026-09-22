@@ -2,6 +2,29 @@ import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Button } from './button';
+
+test.each([
+  ['small', 'ds:h-8', 'ds:rounded-[8px]', 'ds:px-3', 'ds:text-[13px]'],
+  ['medium', 'ds:h-[38px]', 'ds:rounded-[10px]', 'ds:px-3.5', 'ds:text-sm'],
+  ['large', 'ds:h-12', 'ds:rounded-[14px]', 'ds:px-[18px]', 'ds:text-base'],
+  ['xlarge', 'ds:h-14', 'ds:rounded-[16px]', 'ds:px-5', 'ds:text-[17px]'],
+] as const)('uses TDS geometry for %s buttons', (size, height, radius, padding, fontSize) => {
+  render(<Button size={size}>계속</Button>);
+
+  expect(screen.getByRole('button', { name: '계속' })).toHaveClass(
+    height,
+    radius,
+    padding,
+    fontSize,
+  );
+});
+
+test('full width keeps the selected size radius', () => {
+  render(<Button display="full">계속</Button>);
+
+  expect(screen.getByRole('button', { name: '계속' })).toHaveClass('ds:w-full', 'ds:rounded-[16px]');
+  expect(screen.getByRole('button', { name: '계속' })).not.toHaveClass('ds:rounded-none');
+});
 test('does not submit a form by default and blocks loading clicks', async () => {
   const submit = vi.fn((e) => e.preventDefault());
   const click = vi.fn();

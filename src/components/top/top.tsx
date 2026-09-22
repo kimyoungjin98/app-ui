@@ -49,7 +49,9 @@ function TopRoot({
       <div className="ds:flex ds:gap-4">
         <div className="ds:min-w-0 ds:flex-1 ds:flex ds:flex-col ds:gap-2">
           {subtitleTop}
-          <Text>{title}</Text>
+          <Text typography="t2" fontWeight="semibold">
+            {title}
+          </Text>
           {subtitleBottom}
         </div>
         {right != null && (
