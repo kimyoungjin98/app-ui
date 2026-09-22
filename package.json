@@ -4,8 +4,7 @@
   "description": "React UI components and design tokens for Forma",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kimyoungjin98/app-ui.git",
-    "directory": "packages/ui"
+    "url": "git+https://github.com/kimyoungjin98/app-ui.git"
   },
   "homepage": "https://github.com/kimyoungjin98/app-ui#readme",
   "keywords": [
@@ -14,13 +13,7 @@
     "design-system",
     "components"
   ],
-  "publishConfig": {
-    "access": "public"
-  },
   "type": "module",
-  "files": [
-    "dist"
-  ],
   "sideEffects": [
     "**/*.css"
   ],
@@ -33,8 +26,8 @@
   },
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json && tailwindcss -i src/styles.css -o dist/styles.css --minify",
-    "prepack": "pnpm build",
-    "test": "pnpm --dir ../.. test"
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -43,5 +36,22 @@
   "dependencies": {
     "@radix-ui/react-dialog": "1.1.23",
     "@radix-ui/react-toast": "1.2.23"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.3",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.7",
+    "@types/node": "26.6.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.1",
+    "jsdom": "30.1.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "7.0.2",
+    "vite": "8.3.0",
+    "vitest": "5.0.1"
   }
 }

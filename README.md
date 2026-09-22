@@ -2,8 +2,12 @@
 
 Forma의 React UI 컴포넌트와 디자인 토큰 패키지입니다. React 19 및 React DOM 19가 필요합니다.
 
+이 저장소는 npm으로 배포하지 않습니다. UI 소스를 사용할 프로젝트에 Git submodule로 추가한 뒤, 같은 pnpm workspace에서 `@yds/ui: workspace:*`로 연결하세요.
+
 ```bash
-pnpm add @yds/ui
+git submodule add git@github.com:kimyoungjin98/app-ui.git packages/ui
+git submodule update --init --recursive
+pnpm install
 ```
 
 ## 테마 설정
@@ -64,6 +68,6 @@ export function App() {
 }
 ```
 
-`--ds-muted`, `--ds-border`, `--ds-danger`, `--ds-success`, `--ds-focus`로 나머지 색상을 조정합니다. 입력 필드는 `--ds-field-*`, 밝은 버튼은 `--ds-button-light-*`를 사용합니다. 글꼴·모서리·그림자 외에 `--ds-duration`, `--ds-ease`, `--ds-layer-dialog`, `--ds-layer-toast`도 설정할 수 있습니다. 전체 토큰과 기본값은 [토큰 파일](https://github.com/kimyoungjin98/app-ui/blob/main/packages/ui/src/tokens.css), 적용 예제는 [테마와 브랜드 안내](https://github.com/kimyoungjin98/app-ui#테마와-브랜드)를 참고하세요.
+`--ds-muted`, `--ds-border`, `--ds-danger`, `--ds-success`, `--ds-focus`로 나머지 색상을 조정합니다. 입력 필드는 `--ds-field-*`, 밝은 버튼은 `--ds-button-light-*`를 사용합니다. 글꼴·모서리·그림자 외에 `--ds-duration`, `--ds-ease`, `--ds-layer-dialog`, `--ds-layer-toast`도 설정할 수 있습니다. 전체 토큰과 기본값은 [토큰 파일](./src/tokens.css), 적용 예제는 [테마와 브랜드 안내](https://github.com/kimyoungjin98/app-ui-docs#테마와-브랜드)를 참고하세요.
 
-전체 컴포넌트 API와 예제는 [저장소 README](https://github.com/kimyoungjin98/app-ui#readme)를 참고하세요.
+전체 컴포넌트 API와 예제는 [문서 저장소 README](https://github.com/kimyoungjin98/app-ui-docs#readme)를 참고하세요.
