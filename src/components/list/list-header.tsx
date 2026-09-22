@@ -1,15 +1,5 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import { cn } from '../../utils/cn';
-import { Chevron, Selector, TextButton } from '../controls/text-controls';
-import { Paragraph, textStyle } from '../typhography/paragraph';
-import type {
-  ListHeaderDescriptionParagraphProps,
-  ListHeaderRightArrowProps,
-  ListHeaderRightTextProps,
-  ListHeaderTitleParagraphProps,
-  ListHeaderTitleSelectorProps,
-  ListHeaderTitleTextButtonProps,
-} from './list-header.types';
 
 export type ListHeaderProps = Omit<ComponentPropsWithRef<'div'>, 'title' | 'children'> & {
   title: ReactNode;
@@ -20,7 +10,7 @@ export type ListHeaderProps = Omit<ComponentPropsWithRef<'div'>, 'title' | 'chil
   rightAlignment?: 'center' | 'bottom';
 };
 
-function ListHeaderRoot({
+export function ListHeader({
   title,
   titleWidthRatio = 0.66,
   description,
@@ -61,56 +51,3 @@ function ListHeaderRoot({
     </div>
   );
 }
-
-function TitleParagraph(props: ListHeaderTitleParagraphProps) {
-  return <Paragraph {...props} />;
-}
-
-function DescriptionParagraph(props: ListHeaderDescriptionParagraphProps) {
-  return <Paragraph typography="t6" color="var(--ds-muted)" {...props} />;
-}
-
-function TitleSelector(props: ListHeaderTitleSelectorProps) {
-  return <Selector fontWeight="bold" {...props} />;
-}
-
-function TitleTextButton(props: ListHeaderTitleTextButtonProps) {
-  return <TextButton variant="underline" {...props} />;
-}
-
-function RightText(props: ListHeaderRightTextProps) {
-  return <Paragraph color="var(--ds-muted)" {...props} />;
-}
-function RightArrow({
-  typography,
-  color = 'var(--ds-muted)',
-  textColor = 'var(--ds-muted)',
-  type = 'button',
-  children,
-  className,
-  style,
-  ...props
-}: ListHeaderRightArrowProps) {
-  return (
-    <button
-      {...props}
-      type={type}
-      className={cn(
-        'ds:inline-flex ds:min-h-11 ds:max-w-full ds:items-center ds:justify-end ds:gap-1 ds:border-0 ds:bg-transparent ds:p-0 ds:text-right ds:disabled:opacity-45',
-        className,
-      )}
-      style={{ ...textStyle({ typography, color: textColor }), ...style }}
-    >
-      <span className="ds:min-w-0 ds:break-words">{children}</span>
-      <Chevron color={color} className="ds:shrink-0" />
-    </button>
-  );
-}
-export const ListHeader = Object.assign(ListHeaderRoot, {
-  TitleParagraph,
-  TitleSelector,
-  TitleTextButton,
-  DescriptionParagraph,
-  RightText,
-  RightArrow,
-});

@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import { Skeleton } from './skeleton';
-import { ListRow } from '../list/list-row';
+import { ListRowLoader } from '../list/list-row-loader';
 
 test.each([
   ['topList', ['title', 'list']],
@@ -73,13 +73,13 @@ test('play hide retains geometry but hides the loading announcement', () => {
   expect(document.querySelectorAll('[data-kind]')).toHaveLength(1);
 });
 
-test('ListRow.Loader uses Skeleton patterns and retains its public options', () => {
-  const { rerender } = render(<ListRow.Loader type="circle" verticalPadding="extraSmall" />);
+test('ListRowLoader uses Skeleton patterns and retains its public options', () => {
+  const { rerender } = render(<ListRowLoader type="circle" verticalPadding="extraSmall" />);
   expect(screen.getByRole('status')).toHaveAttribute('data-pattern', 'listWithIconOnly');
   expect(screen.getByRole('status').closest('[data-loader-shape]')).toHaveAttribute(
     'data-loader-shape',
     'circle',
   );
-  rerender(<ListRow.Loader type="bar" verticalPadding="large" />);
+  rerender(<ListRowLoader type="bar" verticalPadding="large" />);
   expect(screen.getByRole('status')).toHaveAttribute('data-pattern', 'listOnly');
 });

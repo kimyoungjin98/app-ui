@@ -17,9 +17,9 @@ export {
   type SkeletonPattern,
   type SkeletonModule,
 } from './components/skeleton/skeleton';
-export * from './components/list/list-row';
+export { ListRow, type ListRowProps } from './components/list/list-row';
+export { ListRowLoader, type ListRowLoaderProps } from './components/list/list-row-loader';
 export { ListHeader, type ListHeaderProps } from './components/list/list-header';
-export * from './components/list/list-header.types';
 export * from './components/top/top';
 export { Divider, type DividerProps } from './components/divider/divider';
 export {
