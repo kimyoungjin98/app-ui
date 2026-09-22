@@ -1,6 +1,7 @@
 {
   "name": "@yds/ui",
   "version": "0.1.0",
+  "packageManager": "pnpm@11.0.9",
   "description": "React UI components and design tokens for Forma",
   "repository": {
     "type": "git",
