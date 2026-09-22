@@ -2,7 +2,7 @@ import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 export type TextFieldVariant = 'box' | 'line' | 'big' | 'hero';
 
-export type TextFieldProps = ComponentPropsWithRef<'input'> & {
+export type TextFieldProps = Omit<ComponentPropsWithRef<'input'>, 'prefix'> & {
   /**
    * 텍스트 필드 라벨
    */
@@ -37,7 +37,7 @@ export type TextFieldProps = ComponentPropsWithRef<'input'> & {
   /**
    * 텍스트 필드의 접두사 텍스트를 지정합니다.
    */
-  prefix?: string;
+  prefix?: ReactNode;
 
   /**
    * 텍스트 필드의 접미사 텍스트를 지정합니다.

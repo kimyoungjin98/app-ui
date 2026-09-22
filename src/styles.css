@@ -3,6 +3,7 @@
 @import 'tailwindcss/utilities.css' layer(utilities) prefix(ds);
 @import './tokens.css';
 @import './components/skeleton/skeleton.css';
+@import './components/search-field/search-field.css';
 @source './';
 
 @theme inline {

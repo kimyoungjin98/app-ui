@@ -33,6 +33,7 @@ export {
   type TextFieldPasswordProps,
   type TextFieldProps,
 } from './components/text-field';
+export { SearchField, type SearchFieldProps } from './components/search-field/search-field';
 export { Checkbox, type CheckboxProps } from './components/checkbox/checkbox';
 export { Switch, type SwitchProps } from './components/switch/switch';
 export { Dialog, type DialogProps } from './components/dialog/dialog';
