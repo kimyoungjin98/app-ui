@@ -63,7 +63,7 @@ function SkeletonItem({ module }: { module: SkeletonModule }) {
     <div data-kind={module} className="ds-skeleton__item ds-skeleton__row" aria-hidden="true">
       {module === 'listWithIcon' && <span className="ds-skeleton__shape ds-skeleton__icon" />}
       <span className="ds-skeleton__lines">
-        <span className="ds-skeleton__shape ds-skeleton__line ds-skeleton__line--primary" />
+        <span className="ds-skeleton__shape ds-skeleton__line ds-skeleton__line--main" />
         <span className="ds-skeleton__shape ds-skeleton__line ds-skeleton__line--secondary" />
       </span>
     </div>

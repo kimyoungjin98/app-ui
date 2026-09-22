@@ -11,6 +11,7 @@
   --color-primary-pressed: var(--ds-primary-pressed);
   --color-on-primary: var(--ds-on-primary);
   --color-primary-soft: var(--ds-primary-soft);
+  --color-primary-soft-hover: var(--ds-primary-soft-hover);
   --color-primary-soft-pressed: var(--ds-primary-soft-pressed);
   --color-primary-text: var(--ds-primary-text);
   --color-button-light: var(--ds-button-light);
@@ -23,16 +24,20 @@
   --color-canvas: var(--ds-canvas);
   --color-surface: var(--ds-surface);
   --color-subtle: var(--ds-subtle);
+  --color-subtle-hover: var(--ds-subtle-hover);
   --color-subtle-pressed: var(--ds-subtle-pressed);
   --color-content: var(--ds-content);
+  --color-content-hover: var(--ds-content-hover);
   --color-content-pressed: var(--ds-content-pressed);
   --color-muted: var(--ds-muted);
   --color-border: var(--ds-border);
   --color-input-border: var(--ds-input-border);
   --color-danger: var(--ds-danger);
+  --color-danger-hover: var(--ds-danger-hover);
   --color-danger-pressed: var(--ds-danger-pressed);
   --color-on-danger: var(--ds-on-danger);
   --color-danger-soft: var(--ds-danger-soft);
+  --color-danger-soft-hover: var(--ds-danger-soft-hover);
   --color-danger-soft-pressed: var(--ds-danger-soft-pressed);
   --color-success: var(--ds-success);
   --color-success-soft: var(--ds-success-soft);

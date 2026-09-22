@@ -29,9 +29,9 @@ export function App() {
 }
 ```
 
-`ThemeProvider`의 기본 테마는 `light`입니다. 다크 테마에는 `theme="dark"`를 사용하고, 실행 중 전환하려면 상태값을 `theme`에 전달하세요. 기본 주요 색상은 라이트 `#255fce`, 다크 `#82b1ff`입니다. 브랜드 색상은 `style`의 `--ds-*` CSS 변수로 설정할 수 있습니다.
+`ThemeProvider`의 기본 테마는 `light`입니다. 다크 테마에는 `theme="dark"`를 사용하고, 실행 중 전환하려면 상태값을 `theme`에 전달하세요. 기본 primary는 검정 계열 `#191f28`이고 hover에서는 `#000000`으로 어두워집니다. 브랜드 색상은 `style`의 `--ds-*` CSS 변수로 설정할 수 있습니다.
 
-`theme.css`에서 라이트·다크 팔레트를 각각 지정할 수 있습니다. 앱 CSS는 `@yds/ui/styles.css` 다음에 import하세요.
+`theme.css`에서 라이트·다크 팔레트를 각각 지정할 수 있습니다. 아래 보라색 팔레트는 사용자 지정 예제입니다. 앱 CSS는 `@yds/ui/styles.css` 다음에 import하세요.
 
 ```css
 [data-ds-root].brand-theme[data-theme='light'] {

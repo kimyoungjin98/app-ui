@@ -38,11 +38,11 @@ const variants = {
 
 const states = {
   invalidLabel: 'ds:text-field-error',
-  focusLabel: 'ds:group-focus-within/field:text-primary',
+  focusLabel: 'ds:group-focus-within/field:text-focus',
   invalidControl: 'ds:bg-field-error/10 ds:focus-within:bg-field-error/10',
   invalidUnderline: 'ds:border-field-error ds:focus-within:border-field-error',
   focusBox: 'ds:focus-within:bg-field-focus',
-  focusUnderline: 'ds:border-field-rule ds:focus-within:border-primary',
+  focusUnderline: 'ds:border-field-rule ds:focus-within:border-focus',
   disabledRoot: 'ds:field-disabled',
   disabledBox: 'ds:bg-border!',
 };

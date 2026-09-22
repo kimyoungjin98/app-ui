@@ -30,36 +30,44 @@ const displays = {
 
 const colors = {
   primary: {
-    solid:
-      'ds:bg-primary ds:text-on-primary ds:hover:bg-primary-hover ds:active:bg-primary-pressed',
-    soft: 'ds:bg-primary-soft ds:text-primary-text ds:active:bg-primary-soft-pressed',
-    ghost:
-      'ds:bg-transparent ds:text-primary-text ds:hover:bg-primary-soft ds:active:bg-primary-soft-pressed',
+    solid: 'ds:bg-primary ds:text-white ds:hover:bg-primary-hover ds:active:bg-primary-pressed',
+    soft: 'ds:bg-primary-soft ds:text-primary-text ds:hover:bg-primary-soft-hover ds:active:bg-primary-soft-pressed',
+    ghost: 'ds:bg-transparent ds:text-primary-text ds:hover:bg-black/8 ds:active:bg-black/16',
   },
   dark: {
-    solid: 'ds:bg-content ds:text-surface ds:active:bg-content-pressed',
-    soft: 'ds:bg-subtle ds:text-content ds:active:bg-subtle-pressed',
-    ghost: 'ds:bg-transparent ds:text-muted ds:hover:bg-subtle ds:active:bg-subtle-pressed',
+    solid: 'ds:bg-content ds:text-surface ds:hover:bg-content-hover ds:active:bg-content-pressed',
+    soft: 'ds:bg-subtle ds:text-content ds:hover:bg-subtle-hover ds:active:bg-subtle-pressed',
+    ghost: 'ds:bg-transparent ds:text-muted ds:hover:bg-black/8 ds:active:bg-black/16',
   },
   danger: {
-    solid: 'ds:bg-danger ds:text-on-danger ds:active:bg-danger-pressed',
-    soft: 'ds:bg-danger-soft ds:text-danger ds:active:bg-danger-soft-pressed',
-    ghost:
-      'ds:bg-transparent ds:text-danger ds:hover:bg-danger-soft ds:active:bg-danger-soft-pressed',
+    solid: 'ds:bg-danger ds:text-white ds:hover:bg-danger-hover ds:active:bg-danger-pressed',
+    soft: 'ds:bg-danger-soft ds:text-danger ds:hover:bg-danger-soft-hover ds:active:bg-danger-soft-pressed',
+    ghost: 'ds:bg-transparent ds:text-danger ds:hover:bg-black/8 ds:active:bg-black/16',
   },
   light: {
     solid:
       'ds:bg-button-light ds:text-button-light-text ds:hover:bg-button-light-hover ds:active:bg-button-light-pressed',
     soft: 'ds:bg-button-light-soft ds:text-button-light ds:hover:bg-button-light-soft-hover ds:active:bg-button-light-soft-pressed',
-    ghost:
-      'ds:bg-transparent ds:text-button-light ds:hover:bg-button-light-soft ds:active:bg-button-light-soft-pressed',
+    ghost: 'ds:bg-transparent ds:text-button-light ds:hover:bg-black/8 ds:active:bg-black/16',
   },
 } satisfies Record<Color, Record<Exclude<Variant, 'fill' | 'weak'>, string>>;
 
+const weakInteraction =
+  'ds:hover:bg-[color-mix(in_srgb,color-mix(in_srgb,var(--ds-button-weak-color)_10%,transparent)_90%,black)] ds:active:bg-[color-mix(in_srgb,color-mix(in_srgb,var(--ds-button-weak-color)_10%,transparent)_80%,black)]';
+
 const weakColors = {
-  primary: 'ds:bg-primary/10 ds:text-primary-text ds:hover:bg-primary/20 ds:active:bg-primary/30',
-  dark: 'ds:bg-content/10 ds:text-content ds:hover:bg-content/20 ds:active:bg-content/30',
-  danger: 'ds:bg-danger/10 ds:text-danger ds:hover:bg-danger/20 ds:active:bg-danger/30',
+  primary: cn(
+    'ds:bg-primary/10 ds:text-primary-text ds:[--ds-button-weak-color:var(--ds-primary)]',
+    weakInteraction,
+  ),
+  dark: cn(
+    'ds:bg-content/10 ds:text-content ds:[--ds-button-weak-color:var(--ds-content)]',
+    weakInteraction,
+  ),
+  danger: cn(
+    'ds:bg-danger/10 ds:text-danger ds:[--ds-button-weak-color:var(--ds-danger)]',
+    weakInteraction,
+  ),
   light:
     'ds:bg-button-light-soft ds:text-button-light ds:hover:bg-button-light-soft-hover ds:active:bg-button-light-soft-pressed',
 } satisfies Record<Color, string>;

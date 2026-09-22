@@ -34,7 +34,7 @@ const parts = {
     'ds:*:flex-auto ds:*:min-w-0 ds:*:max-w-full ds:*:wrap-anywhere ds:*:whitespace-normal',
   ),
   alertButton: cn(
-    'ds-dialog__alert-button ds:min-h-12 ds:border-0 ds:strong:rounded-md',
+    'ds-dialog__alert-button ds:border-0 ds:strong:rounded-md',
     'ds:strong:bg-transparent ds:strong:text-primary-text ds:strong:font-inherit',
     'ds:text-field-input! ds:font-bold! ds:disabled:opacity-45',
   ),
