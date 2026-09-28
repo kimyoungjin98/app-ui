@@ -3,9 +3,16 @@ export * from './components/dialog';
 export {
   Paragraph,
   type ParagraphProps,
-  type Typography,
-  type ParagraphWeight,
+  type ParagraphTextProps,
+  type ParagraphIconProps,
+  type ParagraphTypography,
+  type ParagraphFontWeight,
 } from './components/typhography/paragraph';
+export type {
+  ParagraphTypography as Typography,
+  ParagraphFontWeight as ParagraphWeight,
+} from './components/typhography/paragraph.types';
+export type { ColorToken } from './themes/color-token';
 export { Text, type TextProps } from './components/typhography/text';
 export { Button, type ButtonProps } from './components/button/button';
 export { IconButton, type IconButtonProps } from './components/button/icon-button';

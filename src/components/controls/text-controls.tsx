@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef } from 'react';
 import { cn } from '../../utils/cn';
-import { textStyle, type ParagraphOptions } from '../typhography/paragraph';
+import { textStyle, type ParagraphOptions } from '../typhography/text-style';
 
 export function Chevron({
   direction = 'right',

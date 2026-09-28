@@ -1,5 +1,13 @@
 /* Public brand tokens. Override on ThemeProvider with style or a scoped selector. */
 [data-ds-root] {
+  --primary: var(--ds-primary-text);
+  --secondary: var(--ds-muted);
+  --neutral: var(--ds-content);
+  --destructive: var(--ds-danger);
+  --success: var(--ds-success);
+  --info: var(--ds-primary-text);
+  --warning: #946200;
+  --white: #ffffff;
   --ds-primary: #3182f6;
   --ds-primary-hover: #2272eb;
   --ds-primary-pressed: #1b64da;
@@ -65,6 +73,7 @@
   color: var(--ds-content);
 }
 [data-ds-root][data-theme='dark'] {
+  --warning: #ffd166;
   --ds-field-text: var(--ds-content);
   --ds-field-placeholder: var(--ds-muted);
   --ds-field-background: var(--ds-subtle);

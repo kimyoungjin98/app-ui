@@ -1,5 +1,5 @@
 import type { ComponentPropsWithRef, CSSProperties } from 'react';
-import { textStyle, type ParagraphOptions, type ParagraphWeight } from './paragraph.types';
+import { textStyle, type ParagraphOptions, type ParagraphWeight } from './text-style';
 
 export type TextProps = Omit<ComponentPropsWithRef<'span'>, 'color'> & ParagraphOptions;
 

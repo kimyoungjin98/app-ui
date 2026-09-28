@@ -1,28 +1,21 @@
-import type { ComponentPropsWithRef, ReactNode } from "react";
-import { cn } from "../../utils/cn";
-import { Button, type ButtonProps } from "../button/button";
-import { Paragraph } from "../typhography/paragraph";
+import type { ComponentPropsWithRef, ReactNode } from 'react';
+import { cn } from '../../utils/cn';
+import { Button, type ButtonProps } from '../button/button';
+import { Paragraph } from '../typhography/paragraph';
 
-export type ResultProps = Omit<ComponentPropsWithRef<"section">, "title"> & {
+export type ResultProps = Omit<ComponentPropsWithRef<'section'>, 'title'> & {
   figure?: ReactNode;
   title: ReactNode;
   description?: ReactNode;
   button?: ReactNode;
 };
 
-function ResultRoot({
-  figure,
-  title,
-  description,
-  button,
-  className,
-  ...props
-}: ResultProps) {
+function ResultRoot({ figure, title, description, button, className, ...props }: ResultProps) {
   return (
     <section
       {...props}
       className={cn(
-        "ds-result ds:flex ds:min-h-80 ds:w-full ds:flex-col ds:items-center ds:justify-center ds:px-6 ds:py-12 ds:text-center",
+        'ds-result ds:flex ds:min-h-80 ds:w-full ds:flex-col ds:items-center ds:justify-center ds:px-6 ds:py-12 ds:text-center',
         className,
       )}
     >
@@ -38,7 +31,7 @@ function ResultRoot({
         <Paragraph
           data-result-description=""
           typography="t6"
-          color="var(--ds-muted)"
+          color="secondary"
           style={{ marginTop: 12 }}
         >
           {description}

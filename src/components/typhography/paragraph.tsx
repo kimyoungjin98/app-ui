@@ -1,46 +1,49 @@
-import { cn } from '../../utils/cn';
+import type { ComponentPropsWithRef } from 'react';
+import { ParagraphIcon } from './icon/paragraph-icon';
 import {
-  ParagraphSizes,
-  ParagraphTones,
-  ParagraphWeights,
-  textStyle,
-  type ParagraphProps,
-} from './paragraph.types';
-export { textStyle } from './paragraph.types';
-export type {
-  ParagraphOptions,
-  ParagraphProps,
-  ParagraphWeight,
-  Typography,
-} from './paragraph.types';
+  ParagraphColor,
+  ParagraphDisplay,
+  ParagraphFontWeight,
+  ParagraphTextAlign,
+  ParagraphTypography,
+} from './paragraph.styles';
+import type { ParagraphProps as ParagraphOptions } from './paragraph.types';
 
-export function Paragraph({
-  as: Tag = 'p',
-  typography,
-  fontWeight,
-  color,
-  size = 'md',
-  weight = 'regular',
-  tone = 'default',
-  className,
-  style,
-  ...props
-}: ParagraphProps) {
-  const typed = typography !== undefined;
+export type ParagraphProps = ParagraphOptions & Omit<ComponentPropsWithRef<'p'>, 'color'>;
+export type { ParagraphTypography, ParagraphFontWeight } from './paragraph.types';
+export type { ParagraphTextProps } from './text/paragraph-text.types';
+import { ParagraphText } from './text/paragraph-text';
+
+export type { ParagraphIconProps } from './icon/paragraph-icon.types';
+
+function ParagraphRoot(props: ParagraphProps) {
+  const { ellipsisAfterLines, typography, fontWeight, color, display, textAlign, ...rest } = props;
+
   return (
-    <Tag
-      {...props}
-      className={cn(
-        'ds:m-0 ds:min-w-0 ds:whitespace-pre-wrap ds:break-words',
-        typed ? undefined : ParagraphSizes[size],
-        typed ? undefined : ParagraphWeights[weight],
-        typed ? undefined : ParagraphTones[tone],
-        className,
-      )}
+    <p
+      {...rest}
       style={{
-        ...(typed ? textStyle({ typography, fontWeight, color }) : color ? { color } : {}),
-        ...style,
+        ...(typography ? ParagraphTypography[typography] : {}),
+        ...(fontWeight ? ParagraphFontWeight[fontWeight] : {}),
+        ...(color ? ParagraphColor[color] : {}),
+        ...(display ? ParagraphDisplay[display] : {}),
+        ...(textAlign ? ParagraphTextAlign[textAlign] : {}),
+        ...(ellipsisAfterLines && ellipsisAfterLines > 0
+          ? {
+              display: '-webkit-box',
+              WebkitBoxOrient: 'vertical',
+              WebkitLineClamp: Math.floor(ellipsisAfterLines),
+              overflow: 'hidden',
+            }
+          : {}),
       }}
-    />
+    >
+      {props.children}
+    </p>
   );
 }
+
+export const Paragraph = Object.assign(ParagraphRoot, {
+  Text: ParagraphText,
+  Icon: ParagraphIcon,
+});
