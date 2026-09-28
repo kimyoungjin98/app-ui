@@ -14,7 +14,11 @@ export function FieldMessage({
   return (
     <p
       id={id}
-      className={`${textFieldParts.help} ${hasError ? 'ds:text-field-error' : 'ds:text-muted'}`}
+      className="ds-text-field__help"
+      style={{
+        ...textFieldParts.help,
+        color: hasError ? 'var(--ds-field-error)' : 'var(--ds-muted)',
+      }}
       data-error={hasError || undefined}
     >
       {children}

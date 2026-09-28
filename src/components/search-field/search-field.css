@@ -3,21 +3,6 @@
   min-width: 0;
 }
 
-.ds-search-field .ds-text-field {
-  padding-block: 10px;
-}
-
-.ds-search-field .ds-text-field__control {
-  height: 54px;
-  padding-block: 0;
-}
-
-.ds-search-field .ds-text-field__affix {
-  color: var(--ds-field-placeholder);
-  display: flex;
-  align-items: center;
-}
-
 .ds-search-field input[type='search']::-webkit-search-cancel-button {
   display: none;
 }

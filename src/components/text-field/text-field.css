@@ -1,0 +1,5 @@
+/* Pseudo-elements cannot be expressed by React's style prop. */
+.ds-text-field__input::placeholder {
+  color: var(--ds-field-placeholder);
+  opacity: 1;
+}

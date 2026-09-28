@@ -4,6 +4,7 @@
 @import './tokens.css';
 @import './components/skeleton/skeleton.css';
 @import './components/search-field/search-field.css';
+@import './components/text-field/text-field.css';
 @source './';
 
 @theme inline {

@@ -39,7 +39,7 @@ function ResultRoot({
           data-result-description=""
           typography="t6"
           color="var(--ds-muted)"
-          className="ds:mt-3"
+          style={{ marginTop: 12 }}
         >
           {description}
         </Paragraph>

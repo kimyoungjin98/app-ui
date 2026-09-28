@@ -8,8 +8,8 @@ type Display = NonNullable<ButtonProps["display"]>;
 
 const base = cn(
   "ds:inline-flex ds:items-center ds:justify-center ds:gap-2 ds:border-0",
-  "ds:font-semibold ds:leading-[1.5] ds:transition-colors ds:duration-theme",
-  "ds:disabled:opacity-45 ds:disabled:pointer-events-none ds:aria-disabled:opacity-45 ds:aria-disabled:pointer-events-none",
+  "ds:font-semibold ds:leading-[1.5] ds:transition-all ds:duration-theme",
+  "ds:disabled:opacity-45 ds:disabled:pointer-events-none ds:aria-disabled:opacity-45 ds:aria-disabled:pointer-events-none ds:active:scale-95",
 );
 
 const sizes = {

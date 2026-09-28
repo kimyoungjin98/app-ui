@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { textFieldParts } from './text-field.styles';
 import { TextField } from './text-field';
 import type { TextFieldProps } from './text-field.types';
 
@@ -26,7 +27,7 @@ export function TextFieldPassword({
             setVisible(nextVisible);
             onVisibilityChange?.(nextVisible);
           }}
-          className="ds:border-0 ds:bg-transparent ds:px-1 ds:text-sm ds:text-muted"
+          style={textFieldParts.passwordAction}
         >
           {visible ? '숨기기' : '보기'}
         </button>

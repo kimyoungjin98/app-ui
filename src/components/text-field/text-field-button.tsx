@@ -1,5 +1,5 @@
 import { textFieldStyles, textFieldParts } from './text-field.styles';
-import { useId, type ComponentPropsWithRef, type ReactNode } from 'react';
+import { useId, useState, type ComponentPropsWithRef, type ReactNode } from 'react';
 import { FieldMessage } from './text-field-message';
 import type { TextFieldVariant } from './text-field.types';
 import Icon from '../icon/icon';
@@ -23,24 +23,38 @@ export function TextFieldButton({
   labelOption = 'appear',
   value,
   id,
+  style,
   ...props
 }: TextFieldButtonProps) {
   const generated = useId();
   const buttonId = id ?? generated;
   const hasValue = value !== undefined && String(value).length > 0;
-  const styles = textFieldStyles(variant, props.disabled);
+  const [focused, setFocused] = useState(false);
+  const styles = textFieldStyles(variant, props.disabled, false, focused);
   return (
-    <div className={styles.root} data-variant={variant} data-disabled={props.disabled || undefined}>
+    <div
+      className="ds-text-field"
+      style={styles.root}
+      data-variant={variant}
+      data-disabled={props.disabled || undefined}
+      onFocus={() => setFocused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+      }}
+    >
       {label && (
         <label
           htmlFor={buttonId}
-          className={styles.label}
-          style={{ visibility: labelOption === 'sustain' || hasValue ? 'visible' : 'hidden' }}
+          className="ds-text-field__label"
+          style={{
+            ...styles.label,
+            visibility: labelOption === 'sustain' || hasValue ? 'visible' : 'hidden',
+          }}
         >
           {label}
         </label>
       )}
-      <div className={styles.body}>
+      <div className="ds-text-field__body" style={styles.body}>
         <button
           {...props}
           id={buttonId}
@@ -52,12 +66,22 @@ export function TextFieldButton({
               .join(' ') || undefined
           }
           type={props.type ?? 'button'}
-          className={`${styles.control} ${textFieldParts.button} ${className}`}
+          className={`ds-text-field__control ds-text-field__button ${className}`}
+          style={{ ...styles.control, ...textFieldParts.button, ...style }}
         >
-          <span className={hasValue ? undefined : textFieldParts.placeholder}>
+          <span
+            className={hasValue ? undefined : 'ds-text-field__placeholder'}
+            style={hasValue ? undefined : textFieldParts.placeholder}
+          >
             {hasValue ? value : placeholder}
           </span>
-          {right ?? <Icon name="chevron-down" className="size-6" aria-hidden />}
+          {right ?? (
+            <span
+              style={{ width: 24, height: 24, flexShrink: 0, color: 'var(--ds-field-placeholder)' }}
+            >
+              <Icon name="chevron-down" className="size-6" aria-hidden />
+            </span>
+          )}
         </button>
       </div>
       <FieldMessage id={`${buttonId}-hint`} hasError={false}>
