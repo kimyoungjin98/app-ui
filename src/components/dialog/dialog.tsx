@@ -1,8 +1,8 @@
-import { dialogStyles } from './dialog.styles';
-import type { ReactElement, ReactNode } from 'react';
-import * as Primitive from '@radix-ui/react-dialog';
-import { useThemePortal } from '../../theme/theme-context';
-import { IconButton } from '../button/icon-button';
+import { dialogStyles } from "./dialog.styles";
+import type { ReactElement, ReactNode } from "react";
+import * as Primitive from "@radix-ui/react-dialog";
+import { useThemePortal } from "../../theme/theme-context";
+import { IconButton } from "../button/icon-button";
 export type DialogProps = {
   trigger: ReactElement;
   title: string;
@@ -12,7 +12,13 @@ export type DialogProps = {
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
 };
-export function Dialog({ trigger, title, description, children, ...props }: DialogProps) {
+export function Dialog({
+  trigger,
+  title,
+  description,
+  children,
+  ...props
+}: DialogProps) {
   const portal = useThemePortal();
   return (
     <Primitive.Root {...props}>
@@ -22,7 +28,7 @@ export function Dialog({ trigger, title, description, children, ...props }: Dial
           <Primitive.Overlay className={dialogStyles.overlay}>
             <Primitive.Content
               className={`${dialogStyles.content} ${dialogStyles.custom}`}
-              {...(description ? {} : { 'aria-describedby': undefined })}
+              {...(description ? {} : { "aria-describedby": undefined })}
             >
               <div className="ds:mb-4 ds:flex ds:items-start ds:justify-between ds:gap-3">
                 <div>
@@ -36,7 +42,7 @@ export function Dialog({ trigger, title, description, children, ...props }: Dial
                   )}
                 </div>
                 <Primitive.Close asChild>
-                  <IconButton aria-label="닫기">
+                  <IconButton aria-label="닫기" size="small">
                     <svg
                       aria-hidden="true"
                       width="20"
