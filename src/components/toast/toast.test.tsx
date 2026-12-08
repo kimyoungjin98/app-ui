@@ -120,3 +120,35 @@ test('waits for the configured exit duration before onExited', () => {
     vi.useRealTimers();
   }
 });
+
+test('closes immediately when the toast is clicked, but not when its button is clicked', () => {
+  vi.useFakeTimers();
+  try {
+    const action = vi.fn();
+    function Example() {
+      const [open, setOpen] = useState(true);
+      return (
+        <ThemeProvider>
+          <Toast
+            open={open}
+            position="bottom"
+            text="할 일을 추가했어요"
+            button={<Toast.Button onClick={action}>되돌리기</Toast.Button>}
+            onClose={() => setOpen(false)}
+          />
+        </ThemeProvider>
+      );
+    }
+
+    render(<Example />);
+    fireEvent.click(screen.getByRole('button', { name: '되돌리기' }));
+    expect(action).toHaveBeenCalledOnce();
+    expect(screen.getByText('할 일을 추가했어요')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText('할 일을 추가했어요'));
+    act(() => vi.advanceTimersByTime(160));
+    expect(screen.queryByText('할 일을 추가했어요')).not.toBeInTheDocument();
+  } finally {
+    vi.useRealTimers();
+  }
+});

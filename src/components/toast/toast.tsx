@@ -61,6 +61,12 @@ export function Toast({
     wasOpen.current = open;
   }, [open, onClose, onExited, portal]);
 
+  function notifyClose() {
+    if (closeNotified.current) return;
+    closeNotified.current = true;
+    onClose?.();
+  }
+
   return (
     <Primitive.Provider swipeDirection={position === 'top' ? 'up' : 'down'}>
       <Primitive.Root
@@ -72,10 +78,11 @@ export function Toast({
         data-higher-than-cta={position === 'bottom' && higherThanCTA ? '' : undefined}
         className={toastStyles.content}
         onOpenChange={(nextOpen) => {
-          if (!nextOpen && !closeNotified.current) {
-            closeNotified.current = true;
-            onClose?.();
-          }
+          if (!nextOpen) notifyClose();
+        }}
+        // 토스트를 누르면 바로 닫는다. 액션 버튼은 자기 동작만 실행한다
+        onClick={(event) => {
+          if (!(event.target as Element).closest('button')) notifyClose();
         }}
       >
         {leftAddon && <span className={toastStyles.addon}>{leftAddon}</span>}

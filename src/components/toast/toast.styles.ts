@@ -6,7 +6,7 @@ const base = {
     'ds:w-toast-width ds:max-h-toast-height ds:m-0 ds:p-0 ds:list-none ds:-translate-x-1/2',
   ),
   content: cn(
-    'ds-toast ds:flex ds:items-center ds:gap-2.5 ds:min-h-12 ds:py-3 ds:px-4',
+    'ds-toast ds:flex ds:items-center ds:gap-2.5 ds:min-h-12 ds:py-3 ds:px-4 ds:cursor-pointer',
     'ds:rounded-md ds:bg-toast ds:text-white ds:shadow-toast ds:text-sm ds:leading-5',
     'ds:animate-toast-in ds:closed:animate-toast-out',
   ),
