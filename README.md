@@ -85,11 +85,12 @@ export function App() {
 **형태**
 
 - 떠 있는 요소는 알약(`rounded-full`)이나 원형으로 만들고 화면 가장자리에서 여백을 둡니다. 탭바는 좌우 16px, 아래 `max(12px, safe-area)`, 상단 바는 좌우 12px, 위 `max(8px, safe-area)`입니다.
-- 아이콘만 있는 떠 있는 버튼은 지름 44px 원형 글래스(`IconButton variant="glass"`)입니다.
+- 아이콘만 있는 떠 있는 버튼은 지름 44px 원형 글래스(`IconButton variant="glass"`, `size`를 빼거나 `size="large"`)입니다. 링크면 `render`로 링크 요소를 넘깁니다.
+- 하단 탭은 아이콘만으로 뜻이 분명할 때만 라벨을 숨깁니다(`labelVisibility="hidden"`). 라벨은 화면에서만 숨고 접근 이름으로 남으므로 항상 넘깁니다. 선택한 탭은 더 진한 렌즈와 채운 아이콘(`activeIcon`)으로 구분합니다.
 
 **색**
 
-- 글래스 자체에 브랜드 색을 칠하지 않습니다. 선택·강조는 렌즈의 밝기, 글자 굵기, `content`/`muted` 색 차이로 표현합니다.
+- 글래스 자체에 브랜드 색을 칠하지 않습니다. 선택·강조는 렌즈의 밝기, 글자 굵기, `content`/`muted` 색 차이로 표현합니다. 라벨 없는 탭바는 비선택 아이콘도 `content` 색이고, 렌즈와 채운 아이콘으로만 선택을 구분합니다.
 - `glass-prominent`(primary 틴트 글래스)는 **화면당 주요 동작 1개**에만 씁니다. 예: 떠 있는 상단 바의 "완료", 시트의 "저장".
 - 화면 아래 고정 CTA처럼 콘텐츠 흐름 안의 주요 버튼은 글래스로 만들지 않고 기존 `fill` 버튼을 씁니다.
 
@@ -137,6 +138,7 @@ export function App() {
 | `--ds-glass-highlight` | `inset 0 1px 0 #ffffff99` | `inset 0 1px 0 #ffffff14` | 위쪽 반사광 |
 | `--ds-glass-shadow` | `0 8px 32px #00000014` | `0 8px 32px #00000052` | 그림자 |
 | `--ds-glass-indicator` | `#191f2814` | `#ffffff24` | 탭바 선택 렌즈 |
+| `--ds-glass-indicator-strong` | `#191f281a` | `#ffffff33` | 라벨 없는 탭바(`labelVisibility="hidden"`)의 선택 렌즈 |
 | `--ds-glass-indicator-highlight` | `inset 0 1px 0 #ffffff80` | `inset 0 1px 0 #ffffff29` | 선택 렌즈 반사광 |
 | `--ds-glass-indicator-fallback` | `var(--ds-subtle)` | `var(--ds-subtle)` | 폴백일 때 선택 렌즈 |
 | `--ds-glass-prominent-tint` | `#1550b8d9` | 같음 | `glass-prominent` 버튼 배경 |
@@ -212,26 +214,44 @@ export function AppTabBar() {
 | `position` | `'fixed'` | `'fixed'`: 화면 아래에 띄웁니다. `'static'`: 배치를 앱이 정합니다 |
 | `maxWidth` | `480` | 알약의 최대 너비(`number`는 px) |
 | `barClassName` | | 글래스 알약(`.ds-tab-bar__bar`)에 붙일 클래스 |
+| `labelVisibility` | `'visible'` | `'hidden'`: 아이콘만 보입니다. 라벨은 화면에서만 숨기고(sr-only) 링크의 접근 이름으로 남습니다. 아이콘 26px, 바 높이 60px, 렌즈는 `--ds-glass-indicator-strong`, 비선택 아이콘은 `content` 색입니다 |
 | `className`, `style`, `ref` 등 | | `<nav>`에 전달합니다 |
 
 | `TabBar.Item` prop | 기본값 | 설명 |
 |---|---|---|
-| `icon` | 필수 | 24px 아이콘. 스크린 리더에서는 숨깁니다 |
-| `label` | 필수 | 아이콘 아래 작은 라벨. 번역된 문자열을 넘기세요 |
+| `icon` | 필수 | 아이콘(라벨이 보이면 24px, 숨기면 26px 칸). 스크린 리더에서는 숨깁니다 |
+| `activeIcon` | | 선택했을 때 `icon` 대신 보일 아이콘. 예: 채운 아이콘 |
+| `label` | 필수 | 아이콘 아래 작은 라벨이자 접근 이름. `labelVisibility="hidden"`이어도 꼭 넘기세요. 번역된 문자열을 넘기세요 |
 | `active` | `false` | 선택 여부. `aria-current="page"`가 붙습니다(`aria-current`로 값 변경 가능) |
 | `render` | `<a>` | 대신 렌더할 요소. 예: `render={<Link href="/today" />}`, `render={<button type="button" onClick={…} />}` |
 | `href` 등 `<a>` 속성 | | `<a>` 또는 `render` 요소에 전달합니다 |
 
 - `TabBar.Item`은 정적 하위 컴포넌트입니다. 이 패키지는 `'use client'`를 선언하지 않으므로 `TabBar`는 **client component 안에서만** 쓰세요. 서버 컴포넌트에서는 `TabBar.Item` 속성에 접근할 수 없습니다. `TabBarItem`으로도 export합니다.
 - 렌즈 위치는 활성 탭의 크기를 재서 정합니다. 서버 렌더링이나 측정 전에는 활성 탭 자체에 같은 렌즈 배경을 그려 깜빡임이 없고, 처음 위치는 애니메이션 없이 놓습니다.
-- 활성 탭은 `content` 색, 나머지는 `muted` 색입니다. 탭 하나의 높이는 52px입니다.
-- **콘텐츠 하단 여백**: 탭바가 콘텐츠를 가리지 않도록 스크롤 영역 아래에 `padding-bottom: calc(78px + max(12px, env(safe-area-inset-bottom)))`를 주세요. 탭바 높이 62px + 아래 여백 + 16px 숨 쉴 공간입니다.
+- 활성 탭은 `content` 색, 나머지는 `muted` 색입니다(`labelVisibility="hidden"`이면 모두 `content`). 탭 하나의 높이는 52px(라벨을 숨기면 50px)입니다.
+- **콘텐츠 하단 여백**: 탭바가 콘텐츠를 가리지 않도록 스크롤 영역 아래에 `padding-bottom: calc(78px + max(12px, env(safe-area-inset-bottom)))`를 주세요. 탭바 높이 62px + 아래 여백 + 16px 숨 쉴 공간입니다. 라벨을 숨기면 탭바가 60px이라 `76px`입니다.
+
+아이콘만 쓰는 탭바:
+
+```tsx
+<TabBar aria-label="주요 메뉴" labelVisibility="hidden">
+  <TabBar.Item
+    icon={<HomeIcon />}
+    activeIcon={<HomeIcon fill="currentColor" />}  // 선택하면 채운 아이콘
+    label="오늘"                                     // 보이지 않지만 접근 이름으로 남는다
+    active
+    render={<Link href="/" />}
+  />
+</TabBar>
+```
+
+아이콘만으로 뜻이 분명하고(홈·검색·캘린더처럼 널리 쓰는 모양) 탭이 5개 이하일 때만 라벨을 숨기세요.
 
 덮어쓸 수 있는 클래스와 변수:
 
 | 이름 | 대상 |
 |---|---|
-| `.ds-tab-bar` | `<nav>`. `--ds-tab-bar-inset`(좌우 여백 16px), `--ds-tab-bar-bottom`(아래 여백), `--ds-tab-bar-max-width` |
+| `.ds-tab-bar` | `<nav>`. `--ds-tab-bar-inset`(좌우 여백 16px), `--ds-tab-bar-bottom`(아래 여백), `--ds-tab-bar-max-width`, `--ds-tab-bar-item-color`(비선택 탭 색), `--ds-tab-bar-item-active-color`(선택 탭 색), `--ds-tab-bar-indicator`(렌즈 색) |
 | `.ds-tab-bar__bar` | 글래스 알약 |
 | `.ds-tab-bar__item` | 탭 링크·버튼 |
 | `.ds-tab-bar__icon`, `.ds-tab-bar__label` | 아이콘·라벨 |
@@ -249,25 +269,51 @@ export function AppTabBar() {
   trailing={<IconButton aria-label="할 일 추가" variant="glass"><PlusIcon /></IconButton>}
 />
 
-<NavigationBar variant="floating" title="캘린더" trailing={…} />
+<NavigationBar
+  variant="floating"
+  leading={<BrandMark />}
+  title="딸깍 일정 관리"            // 글래스 제목 카드
+  subtitle="오늘 할 일 3개"          // 선택. 카드 안 두 번째 줄
+  trailing={
+    <>
+      <IconButton aria-label="알림" variant="glass" size="large"><BellIcon /></IconButton>
+      <IconButton aria-label="설정" variant="glass" size="large" render={<Link href="/settings" />}>
+        <SettingsIcon />
+      </IconButton>
+    </>
+  }
+/>
 ```
 
 | prop | 기본값 | 설명 |
 |---|---|---|
-| `variant` | `'bar'` | `'bar'`: 슬롯 전체를 글래스 알약 하나에 담습니다. `'floating'`: 바 없이 글래스 버튼만 떠 있고, 스크롤하면 위쪽 가장자리가 배경색으로 페이드됩니다 |
+| `variant` | `'bar'` | `'bar'`: 슬롯 전체를 글래스 알약 하나에 담습니다. `'floating'`: 바 배경 없이 제목은 글래스 카드, 버튼은 각각 글래스로 떠 있고, 스크롤하면 그 뒤로 지나가는 콘텐츠가 흐려지며 배경색으로 페이드됩니다 |
 | `position` | `'sticky'` | `'sticky'`, `'fixed'`, `'static'` |
 | `leading`, `title`, `trailing` | | 왼쪽·제목·오른쪽 슬롯. 문자열은 번역된 값을 넘기세요 |
+| `subtitle` | | `floating` 제목 카드의 두 번째 줄(`muted` 색). `bar`에서는 보이지 않습니다 |
 | `scrolled` | 창 스크롤 | 스크롤 여부. 창이 아닌 요소가 스크롤되면 앱이 넘기세요 |
 
-`bar` 안에는 글래스 버튼을 넣지 말고 `variant="ghost"` 버튼을 쓰세요(글래스 위 글래스 금지). `floating`에서는 버튼마다 `variant="glass"`를 씁니다. 덮어쓸 수 있는 클래스: `.ds-navigation-bar`(`--ds-navigation-bar-inset`, `--ds-navigation-bar-top`, `--ds-navigation-bar-max-width`, `--ds-navigation-bar-fade`), `.ds-navigation-bar__bar`, `__leading`, `__title`, `__trailing`.
+`bar` 안에는 글래스 버튼을 넣지 말고 `variant="ghost"` 버튼을 쓰세요(글래스 위 글래스 금지). `floating`에서는 버튼마다 `variant="glass"`를 씁니다. 덮어쓸 수 있는 클래스: `.ds-navigation-bar`(`--ds-navigation-bar-inset`, `--ds-navigation-bar-top`, `--ds-navigation-bar-max-width`, `--ds-navigation-bar-fade`, `--ds-navigation-bar-edge-blur`), `.ds-navigation-bar__bar`, `__leading`, `__title`, `__title-card`, `__title-text`, `__subtitle`, `__trailing`.
+
+`floating` 동작:
+
+- 제목 카드는 글자 길이만큼만 넓고, 자리가 모자라면 줄어들며 말줄임(…)됩니다. 오른쪽 버튼이 많아 제목 칸이 64px 이하가 되면 카드를 숨기고 `leading`(브랜드)만 남깁니다. 버튼은 숨기지 않습니다.
+- 스크롤 가장자리는 바 뒤의 형제 레이어(`::before`)에 `backdrop-filter: blur()`와 아래로 투명해지는 `mask-image`를 줍니다. 조상 요소에 `backdrop-filter`·`mask`·`opacity < 1`가 있으면 안쪽 글래스가 뒤 페이지를 비추지 못하므로, 바나 그 조상에는 이런 속성을 주지 마세요. 블러를 쓸 수 없거나 투명도 줄이기·대비 높이기를 켜면 예전처럼 배경색 그라데이션만 남습니다.
 
 ### 버튼
 
 ```tsx
-<IconButton aria-label="검색" variant="glass"><SearchIcon /></IconButton>  // 44px 원형 글래스
+<IconButton aria-label="검색" variant="glass" size="large"><SearchIcon /></IconButton>  // 44px 원형 글래스
+<IconButton aria-label="설정" variant="glass" size="large" render={<Link href="/settings" />}>  // 링크
+  <SettingsIcon />
+</IconButton>
 <Button variant="glass" size="medium">편집</Button>
 <Button variant="glass-prominent" size="medium">완료</Button>             // 화면당 1개
 ```
+
+글래스 `IconButton`은 항상 원형이고 `size`가 지름을 정합니다: `small` 32px, `medium` 38px, `large` 44px(떠 있는 버튼 표준, `size`를 빼도 같음), `xlarge` 56px. 글래스 `large`는 일반 `Button` large(48px)와 다릅니다.
+
+`render`에 `<Link href />`나 `<a href />`를 넘기면 `<button>` 대신 그 요소로 그리고, 클래스·속성·children을 합칩니다(`TabBar.Item`의 `render`와 같은 방식). `disabled`·`loading`이면 `aria-disabled`와 `tabIndex={-1}`을 붙이고 클릭을 막습니다. 글래스 버튼은 `position: relative`라 안 읽은 수 같은 배지를 children에 `absolute`로 넣어 모서리에 얹을 수 있습니다(앱의 `fixed`·`absolute` 클래스가 우선합니다).
 
 `glass`는 `content` 색 글자, `glass-prominent`는 primary 틴트 위 흰 글자입니다. 두 variant는 `color`를 무시합니다. 누르면 줄어드는 대신 스프링으로 살짝 커집니다. 기존 variant의 기본값과 모양은 그대로입니다.
 
