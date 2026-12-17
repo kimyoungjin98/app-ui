@@ -20,6 +20,12 @@ export { Badge, type BadgeProps } from './components/badge/badge';
 export { Card, type CardProps } from './components/card/card';
 export { Glass, type GlassProps } from './components/glass/glass';
 export {
+  TabBar,
+  TabBarItem,
+  type TabBarProps,
+  type TabBarItemProps,
+} from './components/tab-bar/tab-bar';
+export {
   Skeleton,
   type SkeletonProps,
   type SkeletonPattern,

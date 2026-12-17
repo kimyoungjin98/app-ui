@@ -1,0 +1,154 @@
+/*
+ * Floating liquid glass tab bar. Plain classes so host apps can override them without the ds:
+ * Tailwind prefix. Lives in the components layer: host utilities (lg:hidden, bottom-*, px-*)
+ * and unlayered host CSS win without !important.
+ */
+@layer components {
+  .ds-tab-bar {
+    --ds-tab-bar-inset: 16px;
+    --ds-tab-bar-bottom: max(12px, env(safe-area-inset-bottom));
+    --ds-tab-bar-max-width: 480px;
+  }
+
+  .ds-tab-bar[data-position='fixed'] {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: var(--ds-layer-tab-bar);
+    padding: 0 var(--ds-tab-bar-inset) var(--ds-tab-bar-bottom);
+    /* Only the pill takes taps; the gutters around it pass through to the page. */
+    pointer-events: none;
+  }
+
+  .ds-tab-bar__bar {
+    position: relative;
+    max-width: var(--ds-tab-bar-max-width);
+    margin-inline: auto;
+    padding: 4px;
+    border-radius: 9999px;
+    pointer-events: auto;
+  }
+
+  .ds-tab-bar__list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ds-tab-bar__cell {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .ds-tab-bar__item {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 44px;
+    min-height: 52px;
+    padding: 6px 4px;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--ds-muted);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 14px;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      color var(--ds-duration) var(--ds-ease),
+      scale var(--ds-duration) var(--ds-ease);
+  }
+
+  .ds-tab-bar__item[data-active] {
+    color: var(--ds-content);
+    font-weight: 600;
+  }
+
+  .ds-tab-bar__item:active {
+    scale: 1.06;
+  }
+
+  .ds-tab-bar__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+  }
+
+  .ds-tab-bar__label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* One lens slides under the active item. Hidden until TabBar has measured it. */
+  .ds-tab-bar__indicator {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: 0;
+    border-radius: 9999px;
+    background: var(--ds-glass-indicator);
+    box-shadow: var(--ds-glass-indicator-highlight);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ds-tab-bar[data-ready] .ds-tab-bar__indicator {
+    opacity: 1;
+  }
+
+  .ds-tab-bar[data-animate] .ds-tab-bar__indicator {
+    transition:
+      transform var(--ds-duration-slide) var(--ds-ease-spring),
+      width var(--ds-duration-slide) var(--ds-ease-spring),
+      scale var(--ds-duration) var(--ds-ease);
+  }
+
+  .ds-tab-bar__bar:has(.ds-tab-bar__item[data-active]:active) .ds-tab-bar__indicator {
+    scale: 1.06;
+  }
+
+  /* Server render, before measurement or without JS: the active item carries the lens itself. */
+  .ds-tab-bar:not([data-ready]) .ds-tab-bar__item[data-active] {
+    background: var(--ds-glass-indicator);
+    box-shadow: var(--ds-glass-indicator-highlight);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-tab-bar__item:active,
+    .ds-tab-bar__bar:has(.ds-tab-bar__item[data-active]:active) .ds-tab-bar__indicator {
+      scale: none;
+    }
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .ds-tab-bar__indicator,
+    .ds-tab-bar:not([data-ready]) .ds-tab-bar__item[data-active] {
+      background: var(--ds-glass-indicator-fallback);
+      box-shadow: none;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .ds-tab-bar__indicator,
+    .ds-tab-bar:not([data-ready]) .ds-tab-bar__item[data-active] {
+      background: var(--ds-glass-indicator-fallback);
+      box-shadow: none;
+    }
+  }
+}

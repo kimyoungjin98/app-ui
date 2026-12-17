@@ -58,8 +58,12 @@
   --ds-shadow-overlay: 0 20px 80px #00000026;
   --ds-duration: 150ms;
   --ds-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Shape moves (tab bar indicator): slight overshoot like a spring. */
+  --ds-ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --ds-duration-slide: 380ms;
   --ds-layer-dialog: 50;
   --ds-layer-toast: 60;
+  --ds-layer-tab-bar: 40;
   --ds-field-text: #333d4b;
   --ds-field-placeholder: #8b95a1;
   --ds-field-background: rgba(0, 23, 51, 0.02);
@@ -76,6 +80,10 @@
   --ds-glass-border: #ffffff80;
   --ds-glass-highlight: inset 0 1px 0 #ffffff99;
   --ds-glass-shadow: 0 8px 32px #00000014;
+  /* Lens under the active tab: a step brighter (dark) or deeper (light) than the bar. */
+  --ds-glass-indicator: #191f2814;
+  --ds-glass-indicator-highlight: inset 0 1px 0 #ffffff80;
+  --ds-glass-indicator-fallback: var(--ds-subtle);
   color-scheme: light;
   font-family: var(--ds-font-family);
   color: var(--ds-content);
@@ -113,6 +121,8 @@
   --ds-glass-border: #ffffff1f;
   --ds-glass-highlight: inset 0 1px 0 #ffffff14;
   --ds-glass-shadow: 0 8px 32px #00000052;
+  --ds-glass-indicator: #ffffff24;
+  --ds-glass-indicator-highlight: inset 0 1px 0 #ffffff29;
   color-scheme: dark;
 }
 /* Scoped normalization: importing the library never resets the host page. */
@@ -137,5 +147,6 @@
 @media (prefers-reduced-motion: reduce) {
   [data-ds-root] {
     --ds-duration: 0ms;
+    --ds-duration-slide: 0ms;
   }
 }
