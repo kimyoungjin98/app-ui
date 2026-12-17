@@ -73,7 +73,8 @@
   /*
    * Floating title: the slot takes the free space, the glass card inside hugs its text and
    * shrinks with ellipsis. The slot is a size container so the card can step aside entirely
-   * when the trailing buttons leave it too little room (the leading brand mark stays).
+   * when the trailing buttons leave too little room for even a few characters (the leading
+   * brand mark stays).
    */
   .ds-navigation-bar[data-variant='floating'] .ds-navigation-bar__title {
     display: flex;
@@ -116,7 +117,7 @@
     line-height: 18px;
   }
 
-  @container (max-width: 64px) {
+  @container (max-width: 96px) {
     .ds-navigation-bar__title-card {
       display: none;
     }
