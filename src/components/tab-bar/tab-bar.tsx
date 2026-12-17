@@ -154,6 +154,10 @@ function TabBarRoot({
       cancelAnimationFrame(frame);
       mutations.disconnect();
       resizes?.disconnect();
+      // The pending frame that would set data-animate is cancelled above, so forget the first placement too.
+      // Otherwise a re-run (React StrictMode mounts effects twice) sees data-ready and never turns animation on.
+      nav.removeAttribute('data-ready');
+      nav.removeAttribute('data-animate');
     };
   }, []);
 

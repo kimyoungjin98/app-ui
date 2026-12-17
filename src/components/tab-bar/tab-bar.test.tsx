@@ -1,6 +1,6 @@
 /// <reference types="node" />
 import { act, render, screen } from '@testing-library/react';
-import { forwardRef, type ComponentPropsWithRef } from 'react';
+import { forwardRef, StrictMode, type ComponentPropsWithRef } from 'react';
 import { TabBar } from './tab-bar';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -78,6 +78,21 @@ test('renders one hidden indicator and keeps the CSS fallback until it can measu
   expect(indicators[0]).toHaveAttribute('aria-hidden', 'true');
   // jsdom reports zero width, so the bar is not ready and the item draws the lens itself.
   expect(nav).not.toHaveAttribute('data-ready');
+});
+
+test('still turns on the slide animation after a StrictMode effect re-run', async () => {
+  const restore = stubLayout();
+  render(
+    <StrictMode>
+      <Bar active={0} />
+    </StrictMode>,
+  );
+  const nav = screen.getByRole('navigation');
+  expect(nav).toHaveAttribute('data-ready');
+
+  await act(() => new Promise((resolve) => requestAnimationFrame(resolve)));
+  expect(nav).toHaveAttribute('data-animate');
+  restore();
 });
 
 test('places the indicator without animation first, then slides to the new active item', async () => {
