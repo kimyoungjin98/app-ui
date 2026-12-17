@@ -95,5 +95,5 @@ test('floating scroll edge blurs on a sibling layer with a mask and keeps fallba
   expect(css).toMatch(/prefers-reduced-transparency: reduce\), \(prefers-contrast: more\)/);
   // The bar itself never gets a backdrop-filter, so the glass card and buttons can see the page.
   expect(css).not.toMatch(/\.ds-navigation-bar__bar \{[^}]*backdrop-filter/);
-  expect(css).toMatch(/@container \(max-width: 64px\)/);
+  expect(css).toMatch(/@container \(max-width: 96px\)/);
 });
