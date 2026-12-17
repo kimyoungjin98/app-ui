@@ -18,6 +18,8 @@ export type SearchFieldProps = Omit<
 > & {
   fixed?: boolean;
   takeSpace?: boolean;
+  /** Floating pill on liquid glass, for a search field placed over content (e.g. with `fixed`). */
+  glass?: boolean;
   onDeleteClick?: () => void;
 };
 
@@ -31,12 +33,16 @@ const searchIcon = (
 export function SearchField({
   fixed = false,
   takeSpace = true,
+  glass = false,
   onDeleteClick,
   ...props
 }: SearchFieldProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const field = (
-    <div ref={containerRef} className="ds-search-field">
+    <div
+      ref={containerRef}
+      className={glass ? 'ds-search-field ds-search-field--glass' : 'ds-search-field'}
+    >
       <TextFieldClearable
         {...props}
         aria-label={props['aria-label'] ?? props.placeholder ?? '검색'}
@@ -62,7 +68,10 @@ export function SearchField({
   return (
     <>
       {takeSpace && <div data-search-field-spacer="" className="ds-search-field__spacer" aria-hidden="true" />}
-      <div data-search-field-fixed="" className="ds-search-field__fixed">
+      <div
+        data-search-field-fixed=""
+        className={glass ? 'ds-search-field__fixed ds-search-field__fixed--glass' : 'ds-search-field__fixed'}
+      >
         {field}
       </div>
     </>

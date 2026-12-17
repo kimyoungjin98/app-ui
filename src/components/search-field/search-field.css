@@ -19,3 +19,36 @@
 .ds-search-field__spacer {
   height: calc(74px + env(safe-area-inset-top));
 }
+
+/*
+ * Glass search pill. The field control sets its background inline, so the glass surface needs
+ * !important here. Mirrors .ds-glass, including its fallbacks.
+ */
+.ds-search-field--glass .ds-text-field__control {
+  border: 1px solid var(--ds-glass-border) !important;
+  border-radius: 9999px !important;
+  background: var(--ds-glass-tint) !important;
+  box-shadow: var(--ds-glass-highlight), var(--ds-glass-shadow);
+  -webkit-backdrop-filter: blur(var(--ds-glass-blur)) saturate(var(--ds-glass-saturate));
+  backdrop-filter: blur(var(--ds-glass-blur)) saturate(var(--ds-glass-saturate));
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ds-search-field--glass .ds-text-field__control {
+    background: var(--ds-glass-fallback) !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .ds-search-field--glass .ds-text-field__control {
+    background: var(--ds-glass-fallback) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* A fixed glass search floats over content instead of sitting on a solid strip. */
+.ds-search-field__fixed--glass {
+  padding-inline: 16px;
+  background: transparent;
+}

@@ -50,3 +50,14 @@ test('reserves space only when fixed and takeSpace is enabled', () => {
   rerender(<SearchField />);
   expect(container.querySelector('[data-search-field-fixed]')).toBeNull();
 });
+
+test('glass renders a floating glass pill and a transparent fixed strip', () => {
+  const { container, rerender } = render(<SearchField glass fixed />);
+  expect(container.querySelector('.ds-search-field')).toHaveClass('ds-search-field--glass');
+  expect(container.querySelector('[data-search-field-fixed]')).toHaveClass(
+    'ds-search-field__fixed--glass',
+  );
+
+  rerender(<SearchField />);
+  expect(container.querySelector('.ds-search-field')).not.toHaveClass('ds-search-field--glass');
+});
