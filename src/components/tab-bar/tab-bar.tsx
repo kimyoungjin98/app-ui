@@ -105,6 +105,21 @@ function lensMap(width: number, height: number) {
   return canvas.toDataURL();
 }
 
+/**
+ * `element`'s left edge inside `container`, ignoring transforms.
+ * While the lens moves the list has `will-change: transform`, which makes it the items' offsetParent,
+ * so a plain `offsetLeft` would then be measured from the list (4px short) instead of the bar.
+ */
+function leftIn(element: HTMLElement, container: HTMLElement) {
+  let left = 0;
+  let node: HTMLElement | null = element;
+  while (node && node !== container) {
+    left += node.offsetLeft;
+    node = node.offsetParent as HTMLElement | null;
+  }
+  return left;
+}
+
 const ITEM_SELECTOR = '.ds-tab-bar__item';
 const ACTIVE_SELECTOR = '.ds-tab-bar__item[data-active]';
 
@@ -184,7 +199,9 @@ function TabBarRoot({
     const lensGlass = lensGlassRef.current;
     const lensContent = lensContentRef.current;
     const filter = filterRef.current;
-    if (!nav || !list || !indicator || !lens || !lensGlass || !lensContent || !filter) {
+    // The glass pill: the indicator and lens are positioned inside it.
+    const bar = list?.parentElement;
+    if (!nav || !list || !bar || !indicator || !lens || !lensGlass || !lensContent || !filter) {
       return;
     }
     let frame = 0;
@@ -339,11 +356,12 @@ function TabBarRoot({
       }
       // `translate`, not `transform`: the scale property applies after transform and would scale the
       // offset too, pushing the lens sideways while it swells.
+      const activeLeft = leftIn(active, bar);
       const width = `${active.offsetWidth}px`;
       indicator.style.width = width;
-      indicator.style.translate = `${active.offsetLeft}px 0`;
+      indicator.style.translate = `${activeLeft}px 0`;
       lens.style.width = width;
-      target = active.offsetLeft;
+      target = activeLeft;
 
       const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
       // Only a different tab lifts the lens; resizes and font loads just move it.

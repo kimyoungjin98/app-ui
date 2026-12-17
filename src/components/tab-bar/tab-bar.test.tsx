@@ -171,6 +171,37 @@ test('the lens filter strength is fixed in the markup, not animated per frame', 
   expect(Array.from(maps, (map) => map.getAttribute('scale'))).toEqual(['16', '19', '22']);
 });
 
+test('measures the active item from the bar even when the list becomes its offsetParent', async () => {
+  const restore = stubLayout();
+  // While the lens moves the list has will-change: transform and becomes the items' offsetParent.
+  // Items then report offsets from the list (4px less), and the list reports its 4px from the bar.
+  const parent = vi.spyOn(HTMLElement.prototype, 'offsetParent', 'get').mockImplementation(function (this: HTMLElement) {
+    if (this.classList.contains('ds-tab-bar__item')) {
+      return this.closest('ul');
+    }
+    if (this.classList.contains('ds-tab-bar__list')) {
+      return this.parentElement;
+    }
+    return null;
+  });
+  const left = vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockImplementation(function (this: HTMLElement) {
+    if (this.classList.contains('ds-tab-bar__list')) {
+      return 4;
+    }
+    const cell = this.closest('li');
+    return cell ? Array.from(cell.parentElement!.children).indexOf(cell) * 80 : 0;
+  });
+  const { rerender } = render(<Bar active={0} />);
+  const indicator = document.querySelector<HTMLElement>('.ds-tab-bar__indicator')!;
+  expect(indicator.style.translate).toBe('4px 0');
+  rerender(<Bar active={2} />);
+  await act(() => Promise.resolve());
+  expect(indicator.style.translate).toBe('164px 0');
+  parent.mockRestore();
+  left.mockRestore();
+  restore();
+});
+
 test('static position and maxWidth leave placement to the host', () => {
   render(
     <TabBar aria-label="탭" position="static" maxWidth={360} className="lg:hidden">
