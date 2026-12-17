@@ -26,6 +26,10 @@ export {
   type TabBarItemProps,
 } from './components/tab-bar/tab-bar';
 export {
+  NavigationBar,
+  type NavigationBarProps,
+} from './components/navigation-bar/navigation-bar';
+export {
   Skeleton,
   type SkeletonProps,
   type SkeletonPattern,

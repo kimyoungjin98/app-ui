@@ -1,0 +1,97 @@
+/*
+ * Top navigation on liquid glass. Plain classes so host apps can override them (lg:hidden,
+ * top-*, px-*) without the ds: prefix and without !important.
+ */
+@layer components {
+  .ds-navigation-bar {
+    --ds-navigation-bar-inset: 12px;
+    --ds-navigation-bar-top: max(8px, env(safe-area-inset-top));
+    z-index: var(--ds-layer-navigation-bar);
+    padding: var(--ds-navigation-bar-top) var(--ds-navigation-bar-inset) 8px;
+    pointer-events: none;
+  }
+
+  .ds-navigation-bar[data-position='sticky'] {
+    position: sticky;
+    top: 0;
+  }
+
+  .ds-navigation-bar[data-position='fixed'] {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+  }
+
+  .ds-navigation-bar[data-position='static'] {
+    position: relative;
+  }
+
+  .ds-navigation-bar__bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    max-width: var(--ds-navigation-bar-max-width, none);
+    margin-inline: auto;
+  }
+
+  .ds-navigation-bar[data-variant='bar'] .ds-navigation-bar__bar {
+    min-height: 52px;
+    padding: 4px;
+    border-radius: 9999px;
+    pointer-events: auto;
+  }
+
+  /* Floating: only the controls take taps; the gaps between them pass through to the page. */
+  .ds-navigation-bar[data-variant='floating'] .ds-navigation-bar__bar > * {
+    pointer-events: auto;
+  }
+
+  .ds-navigation-bar__leading,
+  .ds-navigation-bar__trailing {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ds-navigation-bar__title {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 12px;
+    overflow: hidden;
+    color: var(--ds-content);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 24px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ds-navigation-bar[data-variant='floating'] .ds-navigation-bar__title {
+    padding-inline: 4px;
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  /* Scroll edge: content fades out under floating controls instead of a hard bar edge. */
+  .ds-navigation-bar[data-variant='floating']::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -16px;
+    background: linear-gradient(
+      to bottom,
+      var(--ds-navigation-bar-fade, var(--ds-canvas)) 40%,
+      transparent
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--ds-duration) var(--ds-ease);
+  }
+
+  .ds-navigation-bar[data-variant='floating'][data-scrolled]::before {
+    opacity: 1;
+  }
+}
