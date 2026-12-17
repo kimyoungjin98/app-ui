@@ -165,6 +165,12 @@ test('reduced motion moves the selection without lifting the lens', async () => 
   restore();
 });
 
+test('the lens filter strength is fixed in the markup, not animated per frame', () => {
+  render(<Bar active={0} />);
+  const maps = document.querySelectorAll('.ds-tab-bar__filters feDisplacementMap');
+  expect(Array.from(maps, (map) => map.getAttribute('scale'))).toEqual(['16', '19', '22']);
+});
+
 test('static position and maxWidth leave placement to the host', () => {
   render(
     <TabBar aria-label="탭" position="static" maxWidth={360} className="lg:hidden">

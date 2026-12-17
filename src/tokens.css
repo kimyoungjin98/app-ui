@@ -102,6 +102,12 @@
   font-family: var(--ds-font-family);
   color: var(--ds-content);
 }
+/* Low-end devices (ThemeProvider sets data-glass="lite"): a smaller blur costs less to redraw on scroll. */
+[data-ds-root][data-glass='lite'] {
+  --ds-glass-blur: 12px;
+  --ds-glass-saturate: 140%;
+  --ds-navigation-bar-edge-blur: 8px;
+}
 [data-ds-root][data-theme='dark'] {
   --warning: #ffd166;
   --ds-field-text: var(--ds-content);

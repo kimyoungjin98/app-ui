@@ -87,10 +87,13 @@ test('bar variant ignores subtitle and keeps its single glass pill', () => {
   expect(header).not.toHaveTextContent('부제');
 });
 
-test('floating scroll edge blurs on a sibling layer with a mask and keeps fallbacks', () => {
+test('floating scroll edge blurs on a sibling layer only while scrolled, with a mask and fallbacks', () => {
   const css = readFileSync(resolve(__dirname, 'navigation-bar.css'), 'utf8');
   const edge = css.match(/\[data-variant='floating'\]::before \{[^}]*\}/)?.[0] ?? '';
-  expect(edge).toMatch(/backdrop-filter: blur\(/);
+  const scrolled = css.match(/\[data-variant='floating'\]\[data-scrolled\]::before \{[^}]*\}/)?.[0] ?? '';
+  // The blur only runs while scrolled; at the top the edge is invisible and would still be redrawn.
+  expect(edge).not.toMatch(/backdrop-filter/);
+  expect(scrolled).toMatch(/backdrop-filter: blur\(/);
   expect(edge).toMatch(/mask-image: linear-gradient\(/);
   expect(css).toMatch(/prefers-reduced-transparency: reduce\), \(prefers-contrast: more\)/);
   // The bar itself never gets a backdrop-filter, so the glass card and buttons can see the page.

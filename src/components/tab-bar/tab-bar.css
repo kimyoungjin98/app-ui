@@ -176,8 +176,12 @@
     pointer-events: none;
   }
 
-  /* Hide the real items where the lens is, so only its magnified copy shows there. */
+  /*
+   * Hide the real items where the lens is, so only its magnified copy shows there. The list gets its
+   * own layer while the lens moves, so the mask repaint stays inside it instead of the glass bar.
+   */
   .ds-tab-bar[data-moving] .ds-tab-bar__list {
+    will-change: transform;
     -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
     mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
     -webkit-mask-repeat: no-repeat;

@@ -109,6 +109,8 @@ export function App() {
 **성능**
 
 - 한 화면에 보이는 글래스 요소는 2~3개(예: 상단 바, 탭바, 토스트)로 제한합니다. `backdrop-filter`는 스크롤할 때마다 뒤 영역을 다시 그립니다.
+- 저사양 기기(`navigator.deviceMemory`가 4GB 이하, Chromium만 제공)에서는 `ThemeProvider`가 `data-glass="lite"`를 붙여 블러를 20px에서 12px로, 채도를 낮추고 탭바 렌즈의 굴절을 끕니다. Safari·iOS는 이 값을 제공하지 않아 항상 일반 글래스입니다.
+- `NavigationBar variant="floating"`의 스크롤 가장자리 블러는 스크롤했을 때(`data-scrolled`)만 켭니다. 맨 위에서는 보이지 않는데도 화면 폭 전체의 `backdrop-filter`가 스크롤마다 다시 그려지기 때문입니다.
 - 화면 대부분을 덮는 큰 글래스는 만들지 않습니다. 다이얼로그는 예외이고, 그래서 dimmer에는 블러를 넣지 않았습니다.
 
 ### 어디에 쓰고 어디에 안 쓰는가

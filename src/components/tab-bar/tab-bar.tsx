@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cn } from '../../utils/cn';
+import { prefersLiteGlass } from '../../utils/glass-quality';
 
 // useLayoutEffect warns during server rendering; the indicator only needs it in the browser.
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -51,6 +52,9 @@ type UADataNavigator = Navigator & { userAgentData?: { brands?: { brand: string 
 // The lens bends its content with feImage + feDisplacementMap. Only Chromium is verified to render
 // that inside a CSS filter, so other engines keep the lens without the bend.
 function supportsLensRefraction() {
+  if (prefersLiteGlass()) {
+    return false;
+  }
   const brands = (navigator as UADataNavigator).userAgentData?.brands ?? [];
   return brands.some(({ brand }) => brand === 'Chromium');
 }
@@ -195,7 +199,6 @@ function TabBarRoot({
      * small wobble instead of a hard stop.
      */
     const refracts = supportsLensRefraction();
-    const maps = filter.querySelectorAll('feDisplacementMap');
     const mapImage = filter.querySelector('feImage');
     let mapSize = '';
     let motion = 0;
@@ -206,6 +209,11 @@ function TabBarRoot({
     let lift = 0;
     let liftVelocity = 0;
     let target = 0;
+    // Measured once when the lens lifts. They do not change while it moves, and reading them inside
+    // draw(), right after writing styles, would force a style recalculation every frame.
+    let box = { width: 0, height: 0, top: 0, listLeft: 0, listTop: 0 };
+    // Last mask hole written, so the real items are repainted only when the hole moves visibly.
+    let hole = '';
 
     const draw = () => {
       const stretch = Math.min(Math.abs(velocity) / 10000, 0.08);
@@ -214,10 +222,9 @@ function TabBarRoot({
       const sy = size * (1 - stretch * 0.45);
       const scale = `${sx} ${sy}`;
       const shown = clamp(lift / 0.15, 0, 1);
-      const width = lens.offsetWidth;
-      const height = lens.offsetHeight;
-      const dx = list.offsetLeft - x;
-      const dy = list.offsetTop - lens.offsetTop;
+      const { width, height, top, listLeft, listTop } = box;
+      const dx = listLeft - x;
+      const dy = listTop - top;
       lens.style.translate = `${x}px 0`;
       lens.style.scale = scale;
       lens.style.setProperty('--ds-tab-bar-lens-shown', String(shown));
@@ -226,16 +233,24 @@ function TabBarRoot({
       lensContent.style.translate = `${dx}px ${dy}px`;
       lensContent.style.transformOrigin = `${width / 2 - dx}px ${height / 2 - dy}px`;
       lensContent.style.scale = `${zoom / sx} ${zoom / sy}`;
-      // Cut the real items out where the lens is (its bounding box, in the list's coordinates).
-      list.style.setProperty('--ds-tab-bar-hole-x', `${x + width / 2 - (width * sx) / 2 - list.offsetLeft}px`);
-      list.style.setProperty('--ds-tab-bar-hole-y', `${lens.offsetTop + height / 2 - (height * sy) / 2 - list.offsetTop}px`);
-      list.style.setProperty('--ds-tab-bar-hole-width', `${width * sx}px`);
-      list.style.setProperty('--ds-tab-bar-hole-height', `${height * sy}px`);
+      // Cut the real items out where the lens is (its bounding box, in the list's coordinates),
+      // rounded to half a pixel: changing the mask repaints the whole list.
+      const half = (value: number) => Math.round(value * 2) / 2;
+      const holeX = half(x + width / 2 - (width * sx) / 2 - listLeft);
+      const holeY = half(top + height / 2 - (height * sy) / 2 - listTop);
+      const holeWidth = half(width * sx);
+      const holeHeight = half(height * sy);
+      const next = `${holeX} ${holeY} ${holeWidth} ${holeHeight}`;
+      if (next !== hole) {
+        hole = next;
+        list.style.setProperty('--ds-tab-bar-hole-x', `${holeX}px`);
+        list.style.setProperty('--ds-tab-bar-hole-y', `${holeY}px`);
+        list.style.setProperty('--ds-tab-bar-hole-width', `${holeWidth}px`);
+        list.style.setProperty('--ds-tab-bar-hole-height', `${holeHeight}px`);
+      }
       // The flat indicator waits at the new tab; it takes over (and keeps the wobble) as the lens lands.
       indicator.style.opacity = String(1 - shown);
       indicator.style.scale = scale;
-      const bend = clamp(lift, 0, 1);
-      maps.forEach((map, channel) => map.setAttribute('scale', String(bend * (16 + channel * 3))));
     };
 
     const rest = () => {
@@ -290,6 +305,8 @@ function TabBarRoot({
 
       const width = lens.offsetWidth;
       const height = lens.offsetHeight;
+      box = { width, height, top: lens.offsetTop, listLeft: list.offsetLeft, listTop: list.offsetTop };
+      hole = '';
       if (refracts && width > 0 && height > 0 && mapSize !== `${width}x${height}`) {
         const map = lensMap(width, height);
         if (map && mapImage) {
@@ -416,7 +433,9 @@ function TabBarRoot({
         </span>
         {/*
           Bends the rim of the lens. Red, green and blue bend by slightly different amounts, which
-          leaves the thin color fringe real glass has. The map and its size are set once measured.
+          leaves the thin color fringe real glass has. The strengths are fixed: changing them every
+          frame would make the filter re-render even when nothing under the lens moved. The map and its
+          size are set once measured.
         */}
         <svg className="ds-tab-bar__filters" width="0" height="0" aria-hidden="true" focusable="false">
           <filter
@@ -429,11 +448,11 @@ function TabBarRoot({
             colorInterpolationFilters="sRGB"
           >
             <feImage x="0" y="0" preserveAspectRatio="none" result="map" />
-            <feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G" result="r" />
+            <feDisplacementMap in="SourceGraphic" in2="map" scale="16" xChannelSelector="R" yChannelSelector="G" result="r" />
             <feColorMatrix in="r" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red" />
-            <feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G" result="g" />
+            <feDisplacementMap in="SourceGraphic" in2="map" scale="19" xChannelSelector="R" yChannelSelector="G" result="g" />
             <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green" />
-            <feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G" result="b" />
+            <feDisplacementMap in="SourceGraphic" in2="map" scale="22" xChannelSelector="R" yChannelSelector="G" result="b" />
             <feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue" />
             <feComposite in="red" in2="green" operator="arithmetic" k2="1" k3="1" result="rg" />
             <feComposite in="rg" in2="blue" operator="arithmetic" k2="1" k3="1" />
