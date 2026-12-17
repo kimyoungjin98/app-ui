@@ -8,6 +8,7 @@
 @import './components/glass/glass.css';
 @import './components/button/button.css';
 @import './components/toast/toast.css';
+@import './components/dialog/dialog.css';
 @import './components/tab-bar/tab-bar.css';
 @source './';
 
@@ -55,7 +56,7 @@
   --shadow-overlay: var(--ds-shadow-overlay);
   --font-sans: var(--ds-font-family);
 
-  --color-dimmer: #00000073;
+  --color-dimmer: var(--ds-dialog-dimmer);
   --color-toast: #333d4b;
   --color-focus: var(--ds-focus);
   --color-field-text: var(--ds-field-text);
@@ -88,28 +89,24 @@
     max(16px, env(safe-area-inset-bottom)) + var(--ds-bottom-cta-height, 80px)
   );
 
-  --animate-dialog-fade-in: ds-dialog-fade-in var(--ds-duration, 160ms) ease-out;
-  --animate-dialog-fade-out: ds-dialog-fade-out var(--ds-duration, 160ms) ease-in forwards;
+  /* The overlay fades its color, not its opacity: an ancestor with opacity < 1 cuts the glass
+     dialog off from the page behind it while the animation runs. */
+  --animate-dialog-dim-in: ds-dialog-dim-in var(--ds-duration, 160ms) ease-out;
+  --animate-dialog-dim-out: ds-dialog-dim-out var(--ds-duration, 160ms) ease-in forwards;
   --animate-dialog-in: ds-dialog-in var(--ds-duration, 160ms) ease-out;
   --animate-dialog-out: ds-dialog-out var(--ds-duration, 160ms) ease-in forwards;
   --animate-dialog-wiggle: ds-dialog-wiggle var(--ds-duration, 160ms) ease-in-out;
   --animate-toast-in: ds-toast-in var(--ds-duration) var(--ds-ease);
   --animate-toast-out: ds-toast-out var(--ds-duration) var(--ds-ease) forwards;
 
-  @keyframes ds-dialog-fade-in {
+  @keyframes ds-dialog-dim-in {
     from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
+      background-color: transparent;
     }
   }
-  @keyframes ds-dialog-fade-out {
-    from {
-      opacity: 1;
-    }
+  @keyframes ds-dialog-dim-out {
     to {
-      opacity: 0;
+      background-color: transparent;
     }
   }
   @keyframes ds-dialog-in {

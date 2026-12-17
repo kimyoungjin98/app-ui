@@ -4,11 +4,12 @@ const base = {
   overlay: cn(
     'ds-dialog__overlay ds:fixed ds:inset-0 ds:z-dialog ds:flex ds:items-center ds:justify-center',
     'ds:overflow-y-auto ds:px-6 ds:pt-dialog-safe-top ds:pb-dialog-safe-bottom',
-    'ds:bg-dimmer ds:animate-dialog-fade-in ds:closed:animate-dialog-fade-out',
+    'ds:bg-dimmer ds:animate-dialog-dim-in ds:closed:animate-dialog-dim-out',
   ),
   content: cn(
-    'ds-dialog ds:w-full ds:max-h-full ds:min-h-0 ds:rounded-dialog',
-    'ds:bg-surface ds:text-content ds:shadow-dialog',
+    // Liquid glass surface; tint and shadow come from dialog.css, fallbacks from .ds-glass.
+    'ds-dialog ds-glass ds:w-full ds:max-h-full ds:min-h-0 ds:rounded-dialog',
+    'ds:text-content',
     'ds:animate-dialog-in ds:closed:animate-dialog-out ds:data-wiggle:animate-dialog-wiggle',
   ),
 };

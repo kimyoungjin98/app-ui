@@ -81,6 +81,9 @@
   --ds-glass-highlight: inset 0 1px 0 #ffffff99;
   --ds-glass-shadow: 0 8px 32px #00000014;
   /* Lens under the active tab: a step brighter (dark) or deeper (light) than the bar. */
+  /* Near-opaque glass for surfaces that hold forms or long text (custom Dialog). */
+  --ds-glass-tint-strong: color-mix(in srgb, var(--ds-surface) 88%, transparent);
+  --ds-dialog-dimmer: #00000040;
   --ds-glass-indicator: #191f2814;
   --ds-glass-indicator-highlight: inset 0 1px 0 #ffffff80;
   --ds-glass-indicator-fallback: var(--ds-subtle);
@@ -124,6 +127,8 @@
   --ds-glass-border: #ffffff1f;
   --ds-glass-highlight: inset 0 1px 0 #ffffff14;
   --ds-glass-shadow: 0 8px 32px #00000052;
+  --ds-glass-tint-strong: color-mix(in srgb, var(--ds-surface) 90%, transparent);
+  --ds-dialog-dimmer: #00000066;
   --ds-glass-indicator: #ffffff24;
   --ds-glass-indicator-highlight: inset 0 1px 0 #ffffff29;
   color-scheme: dark;

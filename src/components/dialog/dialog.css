@@ -1,0 +1,15 @@
+/*
+ * Dialogs float above a light dimmer on liquid glass. Message dialogs keep a fairly dense tint
+ * so short copy stays readable; custom dialogs (forms, long text) use the near-opaque strong tint.
+ * .ds-glass falls back to --ds-surface without backdrop-filter or with reduced transparency.
+ */
+@layer components {
+  .ds-glass.ds-dialog {
+    --ds-glass-tint: color-mix(in srgb, var(--ds-surface) 80%, transparent);
+    --ds-glass-shadow: 0 12px 40px #0000001f;
+  }
+
+  .ds-glass.ds-dialog--custom {
+    --ds-glass-tint: var(--ds-glass-tint-strong);
+  }
+}
