@@ -72,21 +72,82 @@ export function App() {
 
 ## 리퀴드 글래스
 
-`.ds-glass`는 뒤 콘텐츠를 흐리게 비추는 반투명 표면입니다. **콘텐츠 위에 떠 있는 층(헤더, 탭바, FAB, 토스트)에만 쓰세요.** 카드, 리스트, 입력 필드처럼 콘텐츠 자체를 담는 곳에는 쓰지 않습니다. 겹겹이 쌓이면 글자 대비가 떨어지고, `backdrop-filter`가 많을수록 스크롤 성능도 떨어집니다.
+`.ds-glass`는 뒤 콘텐츠를 흐리게 비추는 반투명 표면입니다. iOS 26 Liquid Glass처럼 **콘텐츠 위에 떠 있는 내비게이션·컨트롤·오버레이 층에만** 씁니다. 콘텐츠 자체(카드, 리스트, 본문, 입력 필드 본체)는 불투명하게 둡니다.
+
+### 디자인 규칙
+
+**층 구분**
+
+- 글래스는 콘텐츠 위에 뜨는 층입니다. 탭바, 상단 바와 떠 있는 버튼, 토스트, 다이얼로그, 떠 있는 검색 필드, FAB에 씁니다.
+- 콘텐츠 층(Card, ListRow, 본문, 입력 필드 본체, 설정 목록)에는 쓰지 않습니다. 글래스가 콘텐츠를 담으면 층의 구분이 사라지고 글자 대비가 떨어집니다.
+- 글래스 위에 글래스를 겹치지 않습니다. 탭바 안의 선택 표시처럼 같은 컴포넌트 안에서 밝기만 다른 렌즈(`--ds-glass-indicator`)는 예외입니다.
+
+**형태**
+
+- 떠 있는 요소는 알약(`rounded-full`)이나 원형으로 만들고 화면 가장자리에서 여백을 둡니다. 탭바는 좌우 16px, 아래 `max(12px, safe-area)`, 상단 바는 좌우 12px, 위 `max(8px, safe-area)`입니다.
+- 아이콘만 있는 떠 있는 버튼은 지름 44px 원형 글래스(`IconButton variant="glass"`)입니다.
+
+**색**
+
+- 글래스 자체에 브랜드 색을 칠하지 않습니다. 선택·강조는 렌즈의 밝기, 글자 굵기, `content`/`muted` 색 차이로 표현합니다.
+- `glass-prominent`(primary 틴트 글래스)는 **화면당 주요 동작 1개**에만 씁니다. 예: 떠 있는 상단 바의 "완료", 시트의 "저장".
+- 화면 아래 고정 CTA처럼 콘텐츠 흐름 안의 주요 버튼은 글래스로 만들지 않고 기존 `fill` 버튼을 씁니다.
+
+**모션**
+
+- 상태가 바뀌면 페이드보다 형태를 옮깁니다. 탭을 바꾸면 선택 렌즈가 미끄러져 이동합니다.
+- 형태 이동에는 `--ds-ease-spring`과 `--ds-duration-slide`를 씁니다. 누르는 동안 글래스 요소는 살짝 커집니다(약 1.06배).
+- `prefers-reduced-motion: reduce`이면 `--ds-duration`과 `--ds-duration-slide`가 0ms가 되어 이동 없이 바로 바뀌고, 누름 확대도 꺼집니다.
+
+**접근성**
+
+- `--ds-glass-tint`는 글자 대비를 위해 55% 아래로 낮추지 마세요. 폼이나 긴 글이 있는 표면은 `--ds-glass-tint-strong`(88~90%)을 씁니다.
+- `backdrop-filter`가 없거나 투명도 줄이기·대비 높이기를 켠 경우 모든 글래스 표면은 불투명 폴백으로 바뀝니다([접근성 폴백](#접근성-폴백)).
+- 떠 있는 컨트롤의 터치 영역은 44px 이상입니다.
+
+**성능**
+
+- 한 화면에 보이는 글래스 요소는 2~3개(예: 상단 바, 탭바, 토스트)로 제한합니다. `backdrop-filter`는 스크롤할 때마다 뒤 영역을 다시 그립니다.
+- 화면 대부분을 덮는 큰 글래스는 만들지 않습니다. 다이얼로그는 예외이고, 그래서 dimmer에는 블러를 넣지 않았습니다.
+
+### 어디에 쓰고 어디에 안 쓰는가
+
+| 컴포넌트 | 글래스 | 기본값 | 비고 |
+|---|---|---|---|
+| `TabBar` | 쓴다 | 항상 | 떠 있는 알약 + 미끄러지는 선택 렌즈 |
+| `NavigationBar` | 쓴다 | 항상 | `bar`: 바 전체가 글래스, `floating`: 바 없이 글래스 버튼만 |
+| `Dialog`, `ConfirmDialog`, `AlertDialog`, `MessageDialog` | 쓴다 | **기본 적용** | 메시지 다이얼로그 tint 80%, custom `Dialog`는 `--ds-glass-tint-strong` |
+| `Toast` | 선택 | 끔 | `glass` 옵션 |
+| `Button`, `IconButton` | 선택 | 끔 | `variant="glass"`, `variant="glass-prominent"` |
+| `SearchField` | 선택 | 끔 | 콘텐츠 위에 떠 있을 때 `glass` |
+| `Switch` | 누르는 동안만 | 항상 | thumb이 커지며 글래스 렌즈가 됨 |
+| 데스크탑 사이드바 | 선택 | | 새 컴포넌트 없이 `<Glass as="aside">`로 만듭니다 |
+| `Card`, `ListRow`, `TextField`, `Checkbox`, `Top`, `Result`, 본문 | 쓰지 않는다 | | 콘텐츠 층 |
 
 ### 토큰
 
 | 토큰 | 라이트 | 다크 | 용도 |
 |---|---|---|---|
 | `--ds-glass-tint` | `--ds-surface` 62% | `--ds-surface` 70% | 반투명 배경 |
+| `--ds-glass-tint-strong` | `--ds-surface` 88% | `--ds-surface` 90% | 폼·긴 글이 있는 글래스(custom `Dialog`) |
 | `--ds-glass-fallback` | `var(--ds-surface)` | `var(--ds-surface)` | 블러를 끌 때 쓰는 불투명 배경 |
 | `--ds-glass-blur` | `20px` | `20px` | 배경 블러 |
 | `--ds-glass-saturate` | `180%` | `150%` | 배경 채도 |
 | `--ds-glass-border` | `#ffffff80` | `#ffffff1f` | 테두리 |
 | `--ds-glass-highlight` | `inset 0 1px 0 #ffffff99` | `inset 0 1px 0 #ffffff14` | 위쪽 반사광 |
 | `--ds-glass-shadow` | `0 8px 32px #00000014` | `0 8px 32px #00000052` | 그림자 |
+| `--ds-glass-indicator` | `#191f2814` | `#ffffff24` | 탭바 선택 렌즈 |
+| `--ds-glass-indicator-highlight` | `inset 0 1px 0 #ffffff80` | `inset 0 1px 0 #ffffff29` | 선택 렌즈 반사광 |
+| `--ds-glass-indicator-fallback` | `var(--ds-subtle)` | `var(--ds-subtle)` | 폴백일 때 선택 렌즈 |
+| `--ds-glass-prominent-tint` | `#1550b8d9` | 같음 | `glass-prominent` 버튼 배경 |
+| `--ds-glass-prominent-fallback` | `#1550b8` | 같음 | `glass-prominent` 폴백 |
+| `--ds-dialog-dimmer` | `#00000040` | `#00000066` | 다이얼로그 뒤 dimmer |
+| `--ds-ease-spring` | `cubic-bezier(0.34, 1.36, 0.64, 1)` | 같음 | 형태 이동 easing |
+| `--ds-duration-slide` | `380ms` | 같음(reduced motion 0ms) | 형태 이동 시간 |
+| `--ds-layer-tab-bar` | `40` | | 탭바 z-index |
+| `--ds-layer-navigation-bar` | `30` | | 상단 바 z-index |
 
-tint는 글자 대비를 위해 55% 아래로 낮추지 마세요. 다른 `--ds-*` 토큰처럼 테마 선택자나 요소에 직접 덮어쓸 수 있습니다.
+`--ds-glass-prominent-tint`는 primary(`#3182f6`)보다 어둡습니다. `#3182f6` 위 흰 글자는 불투명이어도 대비가 3.7:1이라, 흰 배경 위에서도 4.5:1을 넘도록 `#1550b8` 85%를 씁니다. 브랜드 색을 바꾸면 이 토큰도 같은 기준으로 바꾸세요. 다른 `--ds-*` 토큰처럼 테마 선택자나 요소에 직접 덮어쓸 수 있습니다.
 
 ### `.ds-glass` 클래스
 
@@ -96,14 +157,15 @@ tint는 글자 대비를 위해 55% 아래로 낮추지 마세요. 다른 `--ds-
 <header className="ds-glass sticky top-0 rounded-none border-x-0 border-t-0">…</header>
 ```
 
-`.ds-glass`는 `@layer components`에 있어서 앱의 Tailwind 유틸리티(`rounded-*`, `border-0`, `shadow-none` 등)나 레이어 없는 앱 CSS가 `!important` 없이 덮어씁니다. 모서리는 지정하지 않으니 필요하면 앱에서 정하세요.
+`.ds-glass`와 아래 컴포넌트의 `.ds-*` 클래스는 `@layer components`에 있어서 앱의 Tailwind 유틸리티(`rounded-*`, `border-0`, `shadow-none`, `lg:hidden` 등)나 레이어 없는 앱 CSS가 `!important` 없이 덮어씁니다. 모서리는 지정하지 않으니 필요하면 앱에서 정하세요.
 
 ### `Glass` 컴포넌트
 
 ```tsx
 import { Glass } from '@yds/ui';
 
-<Glass as="nav" className="fixed inset-x-4 bottom-4 rounded-full" aria-label="탭">
+// 데스크탑 사이드바: 화면 끝에서 떨어진 글래스 패널
+<Glass as="aside" className="fixed inset-y-3 left-3 hidden w-64 rounded-[28px] p-3 lg:block">
   …
 </Glass>
 ```
@@ -116,6 +178,103 @@ import { Glass } from '@yds/ui';
 
 `refraction`은 마운트 후 브라우저를 확인해 켜므로 서버 렌더링 결과는 항상 일반 글래스입니다. Safari·iOS PWA·Tauri(WKWebView)·Firefox에서는 동작하지 않습니다.
 
+### `TabBar`
+
+화면 아래에 떠 있는 알약형 글래스 탭바입니다. 선택한 탭 아래에 더 밝은 글래스 렌즈가 깔리고, 탭을 바꾸면 렌즈가 스프링으로 미끄러집니다. 라우터에 의존하지 않으므로 활성 탭은 앱이 정해 `active`로 넘깁니다.
+
+```tsx
+'use client';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { TabBar } from '@yds/ui';
+
+export function AppTabBar() {
+  const pathname = usePathname();
+  return (
+    <TabBar aria-label="주요 메뉴" className="lg:hidden">
+      {tabs.map((tab) => (
+        <TabBar.Item
+          key={tab.href}
+          icon={<tab.Icon />}
+          label={tab.label}
+          active={pathname.startsWith(tab.href)}
+          render={<Link href={tab.href} />}
+        />
+      ))}
+    </TabBar>
+  );
+}
+```
+
+| `TabBar` prop | 기본값 | 설명 |
+|---|---|---|
+| `aria-label` | 필수 | 내비게이션 이름. 번역된 문자열을 넘기세요 |
+| `position` | `'fixed'` | `'fixed'`: 화면 아래에 띄웁니다. `'static'`: 배치를 앱이 정합니다 |
+| `maxWidth` | `480` | 알약의 최대 너비(`number`는 px) |
+| `barClassName` | | 글래스 알약(`.ds-tab-bar__bar`)에 붙일 클래스 |
+| `className`, `style`, `ref` 등 | | `<nav>`에 전달합니다 |
+
+| `TabBar.Item` prop | 기본값 | 설명 |
+|---|---|---|
+| `icon` | 필수 | 24px 아이콘. 스크린 리더에서는 숨깁니다 |
+| `label` | 필수 | 아이콘 아래 작은 라벨. 번역된 문자열을 넘기세요 |
+| `active` | `false` | 선택 여부. `aria-current="page"`가 붙습니다(`aria-current`로 값 변경 가능) |
+| `render` | `<a>` | 대신 렌더할 요소. 예: `render={<Link href="/today" />}`, `render={<button type="button" onClick={…} />}` |
+| `href` 등 `<a>` 속성 | | `<a>` 또는 `render` 요소에 전달합니다 |
+
+- `TabBar.Item`은 정적 하위 컴포넌트입니다. 이 패키지는 `'use client'`를 선언하지 않으므로 `TabBar`는 **client component 안에서만** 쓰세요. 서버 컴포넌트에서는 `TabBar.Item` 속성에 접근할 수 없습니다. `TabBarItem`으로도 export합니다.
+- 렌즈 위치는 활성 탭의 크기를 재서 정합니다. 서버 렌더링이나 측정 전에는 활성 탭 자체에 같은 렌즈 배경을 그려 깜빡임이 없고, 처음 위치는 애니메이션 없이 놓습니다.
+- 활성 탭은 `content` 색, 나머지는 `muted` 색입니다. 탭 하나의 높이는 52px입니다.
+- **콘텐츠 하단 여백**: 탭바가 콘텐츠를 가리지 않도록 스크롤 영역 아래에 `padding-bottom: calc(78px + max(12px, env(safe-area-inset-bottom)))`를 주세요. 탭바 높이 62px + 아래 여백 + 16px 숨 쉴 공간입니다.
+
+덮어쓸 수 있는 클래스와 변수:
+
+| 이름 | 대상 |
+|---|---|
+| `.ds-tab-bar` | `<nav>`. `--ds-tab-bar-inset`(좌우 여백 16px), `--ds-tab-bar-bottom`(아래 여백), `--ds-tab-bar-max-width` |
+| `.ds-tab-bar__bar` | 글래스 알약 |
+| `.ds-tab-bar__item` | 탭 링크·버튼 |
+| `.ds-tab-bar__icon`, `.ds-tab-bar__label` | 아이콘·라벨 |
+| `.ds-tab-bar__indicator` | 선택 렌즈 |
+
+### `NavigationBar`
+
+화면 위에 떠 있는 상단 바입니다. 왼쪽에 뒤로 가기·브랜드, 가운데에 제목, 오른쪽에 동작을 둡니다.
+
+```tsx
+<NavigationBar
+  className="lg:hidden"
+  leading={<IconButton aria-label="뒤로" variant="glass" onClick={back}><BackIcon /></IconButton>}
+  title="오늘"
+  trailing={<IconButton aria-label="할 일 추가" variant="glass"><PlusIcon /></IconButton>}
+/>
+
+<NavigationBar variant="floating" title="캘린더" trailing={…} />
+```
+
+| prop | 기본값 | 설명 |
+|---|---|---|
+| `variant` | `'bar'` | `'bar'`: 슬롯 전체를 글래스 알약 하나에 담습니다. `'floating'`: 바 없이 글래스 버튼만 떠 있고, 스크롤하면 위쪽 가장자리가 배경색으로 페이드됩니다 |
+| `position` | `'sticky'` | `'sticky'`, `'fixed'`, `'static'` |
+| `leading`, `title`, `trailing` | | 왼쪽·제목·오른쪽 슬롯. 문자열은 번역된 값을 넘기세요 |
+| `scrolled` | 창 스크롤 | 스크롤 여부. 창이 아닌 요소가 스크롤되면 앱이 넘기세요 |
+
+`bar` 안에는 글래스 버튼을 넣지 말고 `variant="ghost"` 버튼을 쓰세요(글래스 위 글래스 금지). `floating`에서는 버튼마다 `variant="glass"`를 씁니다. 덮어쓸 수 있는 클래스: `.ds-navigation-bar`(`--ds-navigation-bar-inset`, `--ds-navigation-bar-top`, `--ds-navigation-bar-max-width`, `--ds-navigation-bar-fade`), `.ds-navigation-bar__bar`, `__leading`, `__title`, `__trailing`.
+
+### 버튼
+
+```tsx
+<IconButton aria-label="검색" variant="glass"><SearchIcon /></IconButton>  // 44px 원형 글래스
+<Button variant="glass" size="medium">편집</Button>
+<Button variant="glass-prominent" size="medium">완료</Button>             // 화면당 1개
+```
+
+`glass`는 `content` 색 글자, `glass-prominent`는 primary 틴트 위 흰 글자입니다. 두 variant는 `color`를 무시합니다. 누르면 줄어드는 대신 스프링으로 살짝 커집니다. 기존 variant의 기본값과 모양은 그대로입니다.
+
+### 다이얼로그
+
+`Dialog`, `ConfirmDialog`, `AlertDialog`, `MessageDialog`는 **기본으로 글래스**입니다. 메시지 다이얼로그는 `--ds-surface` 80%, 폼이 들어가는 custom `Dialog`는 `--ds-glass-tint-strong`을 씁니다. dimmer는 `--ds-dialog-dimmer`로 옅어졌고, 열고 닫을 때 투명도가 아니라 색을 페이드합니다(조상 요소의 opacity가 1보다 작으면 글래스가 뒤 페이지를 비추지 못합니다). 폴백 조건에서는 예전처럼 `--ds-surface` 단색으로 보입니다.
+
 ### 토스트
 
 ```tsx
@@ -127,9 +286,14 @@ notify('저장하지 못했어요', { glass: false });    // Provider 기본값�
 
 글래스 토스트는 흰 글자 대비를 위해 기존 토스트 색 `#333d4b`를 72% 남긴 어두운 글래스를 씁니다. 지정하지 않으면 기존 단색 토스트 그대로입니다.
 
+### 검색 필드와 스위치
+
+- `<SearchField glass fixed />`: 콘텐츠 위에 떠 있는 글래스 알약 검색 필드입니다. `fixed`와 함께 쓰면 뒤의 흰 띠가 사라집니다.
+- `Switch`: 누르는 동안 thumb이 커지며 투명한 글래스 렌즈가 됩니다. 놓으면 원래 흰 thumb으로 돌아옵니다.
+
 ### 접근성 폴백
 
-다음 경우에는 블러 없이 `--ds-glass-fallback`(기본 `--ds-surface`, 토스트는 `#333d4b`) 불투명 배경으로 바뀝니다.
+다음 경우에는 블러 없이 `--ds-glass-fallback`(기본 `--ds-surface`, 토스트는 `#333d4b`, `glass-prominent`는 `#1550b8`) 불투명 배경으로 바뀝니다. 탭바 선택 렌즈는 `--ds-glass-indicator-fallback`, 스위치 렌즈는 흰색이 됩니다.
 
 - 브라우저가 `backdrop-filter`(`-webkit-` 포함)를 지원하지 않을 때
 - 사용자가 투명도 줄이기(`prefers-reduced-transparency: reduce`)를 켰을 때
