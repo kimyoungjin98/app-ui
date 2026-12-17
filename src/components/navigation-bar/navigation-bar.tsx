@@ -4,8 +4,8 @@ import { cn } from '../../utils/cn';
 export type NavigationBarProps = Omit<ComponentPropsWithRef<'header'>, 'title' | 'children'> & {
   /**
    * `bar`: one floating glass pill holding everything.
-   * `floating`: no bar; pass glass controls (e.g. `IconButton variant="glass"`) and the top edge
-   * fades in behind them once the page scrolls.
+   * `floating`: no bar. The title sits on its own glass card, pass glass controls
+   * (e.g. `IconButton variant="glass"`) and content blurs and fades out behind them once the page scrolls.
    */
   variant?: 'bar' | 'floating';
   /** `sticky` (default) and `fixed` pin to the top; `static` leaves placement to the host. */
@@ -14,6 +14,8 @@ export type NavigationBarProps = Omit<ComponentPropsWithRef<'header'>, 'title' |
   leading?: ReactNode;
   /** Title or brand text. Pass a translated string or your own heading element. */
   title?: ReactNode;
+  /** Second line under the title, in the muted color. Shown by the `floating` title card only. */
+  subtitle?: ReactNode;
   /** Right-side actions. */
   trailing?: ReactNode;
   /** Whether content has scrolled under the bar. Omit to follow window scroll. */
@@ -40,6 +42,7 @@ export function NavigationBar({
   position = 'sticky',
   leading,
   title,
+  subtitle,
   trailing,
   scrolled,
   className,
@@ -58,7 +61,18 @@ export function NavigationBar({
     >
       <div className={cn('ds-navigation-bar__bar', variant === 'bar' && 'ds-glass')}>
         {leading != null && <div className="ds-navigation-bar__leading">{leading}</div>}
-        <div className="ds-navigation-bar__title">{title}</div>
+        {variant === 'floating' ? (
+          <div className="ds-navigation-bar__title">
+            {title != null && (
+              <div className="ds-navigation-bar__title-card ds-glass">
+                <div className="ds-navigation-bar__title-text">{title}</div>
+                {subtitle != null && <div className="ds-navigation-bar__subtitle">{subtitle}</div>}
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="ds-navigation-bar__title">{title}</div>
+        )}
         {trailing != null && <div className="ds-navigation-bar__trailing">{trailing}</div>}
       </div>
     </header>

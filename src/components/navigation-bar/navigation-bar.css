@@ -70,22 +70,76 @@
     white-space: nowrap;
   }
 
+  /*
+   * Floating title: the slot takes the free space, the glass card inside hugs its text and
+   * shrinks with ellipsis. The slot is a size container so the card can step aside entirely
+   * when the trailing buttons leave it too little room (the leading brand mark stays).
+   */
   .ds-navigation-bar[data-variant='floating'] .ds-navigation-bar__title {
-    padding-inline: 4px;
-    font-size: 20px;
-    line-height: 28px;
+    display: flex;
+    padding-inline: 0;
+    overflow: visible;
+    container-type: inline-size;
+    pointer-events: none;
   }
 
-  /* Scroll edge: content fades out under floating controls instead of a hard bar edge. */
+  .ds-navigation-bar__title-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 6px 16px;
+    border-radius: 22px;
+    pointer-events: auto;
+  }
+
+  .ds-navigation-bar__title-text,
+  .ds-navigation-bar__subtitle {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ds-navigation-bar__title-text {
+    color: var(--ds-content);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 22px;
+  }
+
+  .ds-navigation-bar__subtitle {
+    color: var(--ds-muted);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+  }
+
+  @container (max-width: 64px) {
+    .ds-navigation-bar__title-card {
+      display: none;
+    }
+  }
+
+  /*
+   * Scroll edge: content blurs and fades out under the floating controls instead of meeting a
+   * hard bar edge. A pseudo-element beside the bar, not an ancestor of it: a backdrop-filter or
+   * mask on an ancestor would stop the glass card and buttons from seeing the page behind.
+   */
   .ds-navigation-bar[data-variant='floating']::before {
     content: '';
     position: absolute;
-    inset: 0 0 -16px;
+    inset: 0 0 -24px;
     background: linear-gradient(
       to bottom,
-      var(--ds-navigation-bar-fade, var(--ds-canvas)) 40%,
+      color-mix(in srgb, var(--ds-navigation-bar-fade, var(--ds-canvas)) 72%, transparent) 30%,
       transparent
     );
+    -webkit-backdrop-filter: blur(var(--ds-navigation-bar-edge-blur, 12px));
+    backdrop-filter: blur(var(--ds-navigation-bar-edge-blur, 12px));
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent);
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--ds-duration) var(--ds-ease);
@@ -93,5 +147,28 @@
 
   .ds-navigation-bar[data-variant='floating'][data-scrolled]::before {
     opacity: 1;
+  }
+
+  /* No blur available or wanted: the solid fade the edge had before. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .ds-navigation-bar[data-variant='floating']::before {
+      background: linear-gradient(
+        to bottom,
+        var(--ds-navigation-bar-fade, var(--ds-canvas)) 40%,
+        transparent
+      );
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .ds-navigation-bar[data-variant='floating']::before {
+      background: linear-gradient(
+        to bottom,
+        var(--ds-navigation-bar-fade, var(--ds-canvas)) 40%,
+        transparent
+      );
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
 }
