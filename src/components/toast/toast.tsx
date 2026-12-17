@@ -12,6 +12,8 @@ export type ToastProps = {
   button?: ReactNode;
   higherThanCTA?: boolean;
   duration?: number;
+  /** Dark liquid glass surface instead of the solid toast color. */
+  glass?: boolean;
   onClose?: () => void;
   onExited?: () => void;
   'aria-live'?: 'polite' | 'assertive';
@@ -35,6 +37,7 @@ export function Toast({
   button,
   higherThanCTA = false,
   duration,
+  glass = false,
   onClose,
   onExited,
   'aria-live': ariaLive = 'polite',
@@ -76,7 +79,8 @@ export function Toast({
         aria-live={ariaLive}
         data-position={position}
         data-higher-than-cta={position === 'bottom' && higherThanCTA ? '' : undefined}
-        className={toastStyles.content}
+        data-glass={glass ? '' : undefined}
+        className={`${toastStyles.content} ${glass ? toastStyles.surfaces.glass : toastStyles.surfaces.solid}`}
         onOpenChange={(nextOpen) => {
           if (!nextOpen) notifyClose();
         }}

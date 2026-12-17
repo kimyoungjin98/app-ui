@@ -152,3 +152,25 @@ test('closes immediately when the toast is clicked, but not when its button is c
     vi.useRealTimers();
   }
 });
+
+test('uses the solid toast surface by default and the glass surface when glass is set', () => {
+  const { rerender } = render(
+    <ThemeProvider>
+      <Toast open position="bottom" text="알림" />
+    </ThemeProvider>,
+  );
+  const solid = screen.getByText('알림').closest('[data-position="bottom"]');
+  expect(solid).toHaveClass('ds:bg-toast');
+  expect(solid).not.toHaveClass('ds-glass');
+  expect(solid).not.toHaveAttribute('data-glass');
+
+  rerender(
+    <ThemeProvider>
+      <Toast open position="bottom" text="알림" glass />
+    </ThemeProvider>,
+  );
+  const glass = screen.getByText('알림').closest('[data-position="bottom"]');
+  expect(glass).toHaveClass('ds-glass', 'ds-toast--glass');
+  expect(glass).not.toHaveClass('ds:bg-toast');
+  expect(glass).toHaveAttribute('data-glass');
+});

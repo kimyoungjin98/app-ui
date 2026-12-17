@@ -1,0 +1,10 @@
+/* Glass toast keeps the dark toast color so white text stays readable on any backdrop. */
+@layer components {
+  .ds-glass.ds-toast--glass {
+    --ds-glass-tint: color-mix(in srgb, #333d4b 72%, transparent);
+    --ds-glass-fallback: #333d4b;
+    --ds-glass-border: #ffffff1f;
+    --ds-glass-highlight: inset 0 1px 0 #ffffff1f;
+    --ds-glass-shadow: 0 4px 16px #0000001a;
+  }
+}

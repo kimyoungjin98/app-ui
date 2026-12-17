@@ -7,9 +7,15 @@ const base = {
   ),
   content: cn(
     'ds-toast ds:flex ds:items-center ds:gap-2.5 ds:min-h-12 ds:py-3 ds:px-4 ds:cursor-pointer',
-    'ds:rounded-md ds:bg-toast ds:text-white ds:shadow-toast ds:text-sm ds:leading-5',
+    'ds:rounded-md ds:text-white ds:text-sm ds:leading-5',
     'ds:animate-toast-in ds:closed:animate-toast-out',
   ),
+};
+
+// Glass uses the .ds-glass background/shadow, so the solid utilities must not be added with it.
+const surfaces = {
+  solid: 'ds:bg-toast ds:shadow-toast',
+  glass: 'ds-glass ds-toast--glass',
 };
 
 const positions = {
@@ -27,4 +33,4 @@ const parts = {
   ),
 };
 
-export const toastStyles = { ...base, ...positions, ...parts };
+export const toastStyles = { ...base, ...positions, ...parts, surfaces };

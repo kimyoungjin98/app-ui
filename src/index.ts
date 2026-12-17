@@ -45,5 +45,10 @@ export { SearchField, type SearchFieldProps } from './components/search-field/se
 export { Checkbox, type CheckboxProps } from './components/checkbox/checkbox';
 export { Switch, type SwitchProps } from './components/switch/switch';
 export { Dialog, type DialogProps } from './components/dialog/dialog';
-export { ToastProvider, useToast, type ToastOptions } from './components/toast/toast-provider';
+export {
+  ToastProvider,
+  useToast,
+  type ToastOptions,
+  type ToastProviderProps,
+} from './components/toast/toast-provider';
 export { Toast, type ToastProps, type ToastButtonProps } from './components/toast/toast';
