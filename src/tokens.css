@@ -68,6 +68,14 @@
   --ds-field-error: #b42332;
   --ds-field-disabled: #b0b8c1;
   --ds-field-focus: color-mix(in srgb, var(--ds-primary) 5%, var(--ds-field-background));
+  /* Liquid glass: floating layers only (header, tab bar, FAB, toast). See README. */
+  --ds-glass-tint: color-mix(in srgb, var(--ds-surface) 62%, transparent);
+  --ds-glass-fallback: var(--ds-surface);
+  --ds-glass-blur: 20px;
+  --ds-glass-saturate: 180%;
+  --ds-glass-border: #ffffff80;
+  --ds-glass-highlight: inset 0 1px 0 #ffffff99;
+  --ds-glass-shadow: 0 8px 32px #00000014;
   color-scheme: light;
   font-family: var(--ds-font-family);
   color: var(--ds-content);
@@ -100,6 +108,11 @@
   --ds-skeleton-on-white: #252a31;
   --ds-skeleton-muted: #404953;
   --ds-focus: #f2f4f6;
+  --ds-glass-tint: color-mix(in srgb, var(--ds-surface) 70%, transparent);
+  --ds-glass-saturate: 150%;
+  --ds-glass-border: #ffffff1f;
+  --ds-glass-highlight: inset 0 1px 0 #ffffff14;
+  --ds-glass-shadow: 0 8px 32px #00000052;
   color-scheme: dark;
 }
 /* Scoped normalization: importing the library never resets the host page. */

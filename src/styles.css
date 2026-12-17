@@ -5,6 +5,7 @@
 @import './components/skeleton/skeleton.css';
 @import './components/search-field/search-field.css';
 @import './components/text-field/text-field.css';
+@import './components/glass/glass.css';
 @source './';
 
 @theme inline {

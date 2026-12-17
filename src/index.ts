@@ -18,6 +18,7 @@ export { Button, type ButtonProps } from './components/button/button';
 export { IconButton, type IconButtonProps } from './components/button/icon-button';
 export { Badge, type BadgeProps } from './components/badge/badge';
 export { Card, type CardProps } from './components/card/card';
+export { Glass, type GlassProps } from './components/glass/glass';
 export {
   Skeleton,
   type SkeletonProps,

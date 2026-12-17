@@ -1,0 +1,30 @@
+/*
+ * Liquid glass surface. Plain class so host apps can use it without the ds: Tailwind prefix.
+ * Lives in the components layer: host utilities (rounded-*, border-0, shadow-none...) and
+ * unlayered host CSS override it without !important.
+ */
+@layer components {
+  .ds-glass {
+    background: var(--ds-glass-tint);
+    border: 1px solid var(--ds-glass-border);
+    box-shadow: var(--ds-glass-highlight), var(--ds-glass-shadow);
+    -webkit-backdrop-filter: blur(var(--ds-glass-blur)) saturate(var(--ds-glass-saturate));
+    /* --ds-glass-refraction is set by <Glass refraction> on Chromium only. */
+    backdrop-filter: var(--ds-glass-refraction,) blur(var(--ds-glass-blur))
+      saturate(var(--ds-glass-saturate));
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .ds-glass {
+      background: var(--ds-glass-fallback);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .ds-glass {
+      background: var(--ds-glass-fallback);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+}
