@@ -227,6 +227,12 @@ export function AppTabBar() {
 | `href` 등 `<a>` 속성 | | `<a>` 또는 `render` 요소에 전달합니다 |
 
 - `TabBar.Item`은 정적 하위 컴포넌트입니다. 이 패키지는 `'use client'`를 선언하지 않으므로 `TabBar`는 **client component 안에서만** 쓰세요. 서버 컴포넌트에서는 `TabBar.Item` 속성에 접근할 수 없습니다. `TabBarItem`으로도 export합니다.
+- 탭을 바꾸면 iOS 26 탭바처럼 투명한 유리 렌즈(`.ds-tab-bar__lens`)가 탭 위로 떠올라 새 탭으로 이동하고, 도착하면 내려앉아 평평한 선택 렌즈로 돌아갑니다. 위치와 떠오름을 스프링 두 개로 매 프레임 계산하므로, 속도만큼 이동 방향으로 늘어나고 내려앉을 때 살짝 출렁입니다. 확대된 모습은 약 0.35초 보이고, 그동안 `<nav>`에 `data-moving`이 붙습니다. 탭바 전체는 누르고 있는 동안에만(터치·클릭) 1.015배로 살짝 부풉니다.
+- 렌즈는 색을 채우지 않습니다. 렌즈 아래의 실제 탭은 mask로 가리고, 렌즈 안에 탭 목록 사본(`inert`, `aria-hidden`)을 그립니다. 렌즈는 1.24배까지 커지고 안의 아이콘은 1.12배로 보이며, 지나가는 아이콘은 모두 `activeIcon`으로 보입니다. 그래서 `icon`과 `activeIcon`은 항상 둘 다 DOM에 있고 CSS가 하나만 보여 줍니다.
+- Chromium에서는 SVG displacement 필터로 렌즈 가장자리에서 아이콘이 휘고 색수차가 생깁니다. Safari·iOS PWA·Tauri(WKWebView)·Firefox에서는 휘는 효과 없이 확대와 움직임만 보입니다.
+- 렌즈의 테두리·빛·그림자는 `--ds-glass-lens-fill`, `--ds-glass-lens-shadow` 토큰입니다(라이트·다크 값이 다릅니다).
+- 처음 위치를 잡을 때, 크기가 바뀔 때, 동작 줄이기(`prefers-reduced-motion`)에서는 방울이 뜨지 않고 선택 렌즈만 옮겨집니다.
+- 렌즈 이동은 `transform`이 아니라 `translate` 속성으로 합니다. `scale`은 `transform` 뒤에 적용돼 `translateX` 거리까지 키우기 때문입니다.
 - 렌즈 위치는 활성 탭의 크기를 재서 정합니다. 서버 렌더링이나 측정 전에는 활성 탭 자체에 같은 렌즈 배경을 그려 깜빡임이 없고, 처음 위치는 애니메이션 없이 놓습니다.
 - 활성 탭은 `content` 색, 나머지는 `muted` 색입니다(`labelVisibility="hidden"`이면 모두 `content`). 탭 하나의 높이는 52px(라벨을 숨기면 50px)입니다.
 - **콘텐츠 하단 여백**: 탭바가 콘텐츠를 가리지 않도록 스크롤 영역 아래에 `padding-bottom: calc(78px + max(12px, env(safe-area-inset-bottom)))`를 주세요. 탭바 높이 62px + 아래 여백 + 16px 숨 쉴 공간입니다. 라벨을 숨기면 탭바가 60px이라 `76px`입니다.

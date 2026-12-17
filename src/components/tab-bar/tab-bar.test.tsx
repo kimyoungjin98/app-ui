@@ -104,14 +104,64 @@ test('places the indicator without animation first, then slides to the new activ
   expect(nav).toHaveAttribute('data-ready');
   expect(nav).not.toHaveAttribute('data-animate');
   expect(indicator.style.width).toBe('80px');
-  expect(indicator.style.transform).toBe('translateX(4px)');
+  expect(indicator.style.translate).toBe('4px 0');
 
   await act(() => new Promise((resolve) => requestAnimationFrame(resolve)));
   expect(nav).toHaveAttribute('data-animate');
 
   rerender(<Bar active={2} />);
   await act(() => Promise.resolve());
-  expect(indicator.style.transform).toBe('translateX(164px)');
+  expect(indicator.style.translate).toBe('164px 0');
+  restore();
+});
+
+test('switching tabs lifts a lens holding an inert copy of the items, then clears it', async () => {
+  const restore = stubLayout();
+  const { rerender } = render(<Bar active={0} />);
+  const nav = screen.getByRole('navigation');
+  const lens = nav.querySelector<HTMLElement>('.ds-tab-bar__lens')!;
+  const content = lens.querySelector<HTMLElement>('.ds-tab-bar__lens-content')!;
+  const indicator = nav.querySelector<HTMLElement>('.ds-tab-bar__indicator')!;
+  expect(lens).toHaveAttribute('aria-hidden', 'true');
+  expect(content).toHaveAttribute('inert');
+  // First placement never lifts.
+  expect(nav).not.toHaveAttribute('data-moving');
+  expect(content.childElementCount).toBe(0);
+
+  await act(() => new Promise((resolve) => requestAnimationFrame(resolve)));
+  rerender(<Bar active={2} />);
+  await act(() => Promise.resolve());
+  expect(nav).toHaveAttribute('data-moving');
+  expect(content.querySelectorAll('.ds-tab-bar__item')).toHaveLength(3);
+  // The lens starts from the old tab; the copy is shifted the other way so it stays aligned.
+  expect(lens.style.translate).toBe('4px 0');
+  expect(content.style.translate).toBe('-4px 0px');
+  // Links in the copy are hidden from assistive tech, so the real ones stay unique.
+  expect(screen.getAllByRole('link', { name: '설정' })).toHaveLength(1);
+
+  // The springs settle well within two seconds.
+  await act(() => new Promise((resolve) => setTimeout(resolve, 2000)));
+  expect(nav).not.toHaveAttribute('data-moving');
+  expect(content.childElementCount).toBe(0);
+  expect(lens.style.translate).toBe('164px 0');
+  expect(indicator.style.opacity).toBe('');
+  expect(indicator.style.scale).toBe('');
+  restore();
+});
+
+test('reduced motion moves the selection without lifting the lens', async () => {
+  const restore = stubLayout();
+  const matchMedia = vi.fn().mockReturnValue({ matches: true });
+  vi.stubGlobal('matchMedia', matchMedia);
+  const { rerender } = render(<Bar active={0} />);
+  const nav = screen.getByRole('navigation');
+  await act(() => new Promise((resolve) => requestAnimationFrame(resolve)));
+  rerender(<Bar active={2} />);
+  await act(() => Promise.resolve());
+  expect(matchMedia).toHaveBeenCalledWith('(prefers-reduced-motion: reduce)');
+  expect(nav).not.toHaveAttribute('data-moving');
+  expect(nav.querySelector<HTMLElement>('.ds-tab-bar__indicator')!.style.translate).toBe('164px 0');
+  vi.unstubAllGlobals();
   restore();
 });
 
@@ -131,7 +181,7 @@ test('stylesheet keeps motion and transparency fallbacks', () => {
   expect(css).toMatch(/prefers-reduced-motion: reduce/);
   expect(css).toMatch(/prefers-reduced-transparency: reduce\), \(prefers-contrast: more\)/);
   expect(css).toMatch(/--ds-glass-indicator-fallback/);
-  expect(css).toMatch(/transform var\(--ds-duration-slide\) var\(--ds-ease-spring\)/);
+  expect(css).toMatch(/translate var\(--ds-duration-slide\) var\(--ds-ease-spring\)/);
 });
 
 test('labels are visible by default and the bar says so', () => {
@@ -166,7 +216,7 @@ test('hidden labels are visually hidden with larger icons, content-colored items
   expect(css).toMatch(/color: var\(--ds-tab-bar-item-color, var\(--ds-muted\)\)/);
 });
 
-test('activeIcon replaces the icon only while the item is active', () => {
+test('activeIcon is shown instead of the icon only while the item is active', () => {
   const { rerender } = render(
     <TabBar aria-label="주요 메뉴">
       <TabBar.Item
@@ -178,8 +228,10 @@ test('activeIcon replaces the icon only while the item is active', () => {
       />
     </TabBar>,
   );
-  expect(screen.getByTestId('filled')).toBeInTheDocument();
-  expect(screen.queryByTestId('outline')).toBeNull();
+  // Both stay in the DOM (the lens needs the active one); CSS shows the one for the item's state.
+  expect(screen.getByTestId('filled').parentElement).toHaveAttribute('data-icon', 'active');
+  expect(screen.getByTestId('outline').parentElement).toHaveAttribute('data-icon', 'idle');
+  expect(screen.getByRole('link', { name: '오늘' })).toHaveAttribute('data-active');
 
   rerender(
     <TabBar aria-label="주요 메뉴">
@@ -192,6 +244,8 @@ test('activeIcon replaces the icon only while the item is active', () => {
       />
     </TabBar>,
   );
-  expect(screen.getByTestId('outline')).toBeInTheDocument();
-  expect(screen.queryByTestId('filled')).toBeNull();
+  expect(screen.getByRole('link', { name: '오늘' })).not.toHaveAttribute('data-active');
+  expect(css).toMatch(
+    /__item:not\(\[data-active\]\) \.ds-tab-bar__icon\[data-icon='active'\],\s*\.ds-tab-bar__item\[data-active\] \.ds-tab-bar__icon\[data-icon='idle'\] \{\s*display: none;/,
+  );
 });

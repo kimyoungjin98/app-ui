@@ -90,6 +90,11 @@
   --ds-glass-indicator-strong: #191f281a;
   --ds-glass-indicator-highlight: inset 0 1px 0 #ffffff80;
   --ds-glass-indicator-fallback: var(--ds-subtle);
+  /* Clear lens that lifts off the tab bar while tabs switch: rim, light, and the shade it casts. */
+  --ds-glass-lens-fill: linear-gradient(180deg, #ffffff66, #ffffff00 45%, #191f2800 70%, #191f280a);
+  --ds-glass-lens-shadow:
+    inset 0 0 0 1px #ffffffcc, inset 0 1px 1px #ffffff, inset 0 -4px 4px -3px #191f2826,
+    0 0 0 0.5px #191f281f, 0 4px 14px #191f281f;
   /* Prominent glass button. #1550b8 at 85% keeps white text >= 4.5:1 even over white. */
   --ds-glass-prominent-tint: #1550b8d9;
   --ds-glass-prominent-fallback: #1550b8;
@@ -135,6 +140,10 @@
   --ds-glass-indicator: #ffffff24;
   --ds-glass-indicator-strong: #ffffff33;
   --ds-glass-indicator-highlight: inset 0 1px 0 #ffffff29;
+  --ds-glass-lens-fill: linear-gradient(180deg, #ffffff14, #ffffff00 40%, #ffffff00 70%, #ffffff0a);
+  --ds-glass-lens-shadow:
+    inset 0 0 0 1px #ffffff38, inset 0 1px 1px #ffffff59, inset 0 -5px 4px -3px #00000059,
+    inset 0 0 6px #ffffff14, 0 0 0 0.5px #00000014, 0 4px 12px #0000001f;
   color-scheme: dark;
 }
 /* Scoped normalization: importing the library never resets the host page. */
