@@ -8,14 +8,24 @@ export function IconButton({
   className = '',
   variant = 'ghost',
   tone = 'neutral',
+  size,
   ...props
 }: IconButtonProps) {
+  const glass = variant === 'glass' || variant === 'glass-prominent';
   return (
     <Button
       {...props}
       variant={variant}
       tone={tone}
-      className={cn(buttonParts.icon, className, 'ds:aspect-square')}
+      size={size}
+      className={cn(
+        buttonParts.icon,
+        // A floating glass icon button is a 44px circle unless a size is given.
+        glass && 'ds:rounded-full',
+        glass && size == null && 'ds:size-11!',
+        className,
+        'ds:aspect-square',
+      )}
     />
   );
 }

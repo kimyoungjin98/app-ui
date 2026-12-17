@@ -1,0 +1,15 @@
+/* Glass buttons sit on the .ds-glass surface; these only pick the tint and text color. */
+@layer components {
+  .ds-glass.ds-button--glass {
+    color: var(--ds-content);
+  }
+
+  /* Primary-tinted glass for the one main action on a floating layer. */
+  .ds-glass.ds-button--glass-prominent {
+    --ds-glass-tint: var(--ds-glass-prominent-tint);
+    --ds-glass-fallback: var(--ds-glass-prominent-fallback);
+    --ds-glass-border: #ffffff33;
+    --ds-glass-highlight: inset 0 1px 0 #ffffff40;
+    color: var(--ds-on-primary);
+  }
+}

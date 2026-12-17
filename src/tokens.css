@@ -84,6 +84,9 @@
   --ds-glass-indicator: #191f2814;
   --ds-glass-indicator-highlight: inset 0 1px 0 #ffffff80;
   --ds-glass-indicator-fallback: var(--ds-subtle);
+  /* Prominent glass button. #1550b8 at 85% keeps white text >= 4.5:1 even over white. */
+  --ds-glass-prominent-tint: #1550b8d9;
+  --ds-glass-prominent-fallback: #1550b8;
   color-scheme: light;
   font-family: var(--ds-font-family);
   color: var(--ds-content);

@@ -112,3 +112,24 @@ test('renders an anchor with anchor props and blocks activation while disabled',
   expect(screen.getByText('자세히 보기').closest('a')).toHaveAttribute('aria-busy', 'true');
   expect(screen.getByText('자세히 보기').closest('a')).not.toHaveAttribute('href');
 });
+
+test.each([
+  ['glass', 'ds-button--glass'],
+  ['glass-prominent', 'ds-button--glass-prominent'],
+] as const)('%s buttons use the glass surface and swell on press', (variant, modifier) => {
+  render(
+    <Button variant={variant} color="danger">
+      계속
+    </Button>,
+  );
+  const button = screen.getByRole('button', { name: '계속' });
+  expect(button).toHaveClass('ds-glass', modifier, 'ds:active:scale-106');
+  expect(button).not.toHaveClass('ds:active:scale-95', 'ds:border-0', 'ds:bg-danger');
+});
+
+test('existing variants keep the solid press and no glass', () => {
+  render(<Button>계속</Button>);
+  const button = screen.getByRole('button', { name: '계속' });
+  expect(button).toHaveClass('ds:bg-primary', 'ds:active:scale-95', 'ds:border-0');
+  expect(button).not.toHaveClass('ds-glass');
+});

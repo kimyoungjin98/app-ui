@@ -3,7 +3,11 @@ import { buttonParts, buttonStyles } from "./button.styles";
 
 type ButtonOptions = {
   color?: "primary" | "dark" | "danger" | "light";
-  variant?: "fill" | "weak" | "solid" | "soft" | "ghost";
+  /**
+   * `glass` and `glass-prominent` are for floating controls over content (see README Liquid Glass).
+   * Both ignore `color`; `glass-prominent` is tinted with the primary color.
+   */
+  variant?: "fill" | "weak" | "solid" | "soft" | "ghost" | "glass" | "glass-prominent";
   display?: "inline" | "block" | "full";
   size?: "small" | "medium" | "large" | "xlarge";
   loading?: boolean;

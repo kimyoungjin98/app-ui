@@ -7,10 +7,19 @@ type Variant = NonNullable<ButtonProps["variant"]>;
 type Display = NonNullable<ButtonProps["display"]>;
 
 const base = cn(
-  "ds:inline-flex ds:items-center ds:justify-center ds:gap-2 ds:border-0",
+  "ds:inline-flex ds:items-center ds:justify-center ds:gap-2",
   "ds:font-semibold ds:leading-[1.5] ds:transition-all ds:duration-theme",
-  "ds:disabled:opacity-45 ds:disabled:pointer-events-none ds:aria-disabled:opacity-45 ds:aria-disabled:pointer-events-none ds:active:scale-95",
+  "ds:disabled:opacity-45 ds:disabled:pointer-events-none ds:aria-disabled:opacity-45 ds:aria-disabled:pointer-events-none",
 );
+
+// Solid buttons shrink on press; glass buttons swell like a lens and keep the glass border.
+const solidPress = "ds:border-0 ds:active:scale-95";
+const glassPress = "ds:active:scale-106 ds:ease-(--ds-ease-spring)";
+
+const glassVariants = {
+  glass: "ds-glass ds-button--glass",
+  "glass-prominent": "ds-glass ds-button--glass-prominent",
+} satisfies Record<"glass" | "glass-prominent", string>;
 
 const sizes = {
   small: "ds:h-8 ds:rounded-[8px] ds:px-3 ds:text-[13px]",
@@ -54,7 +63,10 @@ const colors = {
     ghost:
       "ds:bg-transparent ds:text-button-light ds:hover:bg-black/8 ds:active:bg-black/16",
   },
-} satisfies Record<Color, Record<Exclude<Variant, "fill" | "weak">, string>>;
+} satisfies Record<
+  Color,
+  Record<Exclude<Variant, "fill" | "weak" | "glass" | "glass-prominent">, string>
+>;
 
 const weakInteraction =
   "ds:hover:bg-[color-mix(in_srgb,color-mix(in_srgb,var(--ds-button-weak-color)_10%,transparent)_90%,black)] ds:active:bg-[color-mix(in_srgb,color-mix(in_srgb,var(--ds-button-weak-color)_10%,transparent)_80%,black)]";
@@ -83,11 +95,29 @@ export function buttonStyles(
   display: Display,
   className?: string,
 ) {
+  if (variant === "glass" || variant === "glass-prominent") {
+    // Glass ignores color: the plain glass reads as content, the prominent one as primary.
+    return cn(
+      base,
+      glassPress,
+      sizes[size],
+      displays[display],
+      glassVariants[variant],
+      className,
+    );
+  }
   const colorStyle =
     variant === "weak"
       ? weakColors[color]
       : colors[color][variant === "fill" ? "solid" : variant];
-  return cn(base, sizes[size], displays[display], colorStyle, className);
+  return cn(
+    base,
+    solidPress,
+    sizes[size],
+    displays[display],
+    colorStyle,
+    className,
+  );
 }
 
 export const buttonParts = {
