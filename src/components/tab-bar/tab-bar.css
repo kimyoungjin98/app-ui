@@ -58,7 +58,7 @@
     border: 0;
     border-radius: 9999px;
     background: transparent;
-    color: var(--ds-muted);
+    color: var(--ds-tab-bar-item-color, var(--ds-muted));
     font: inherit;
     font-size: 11px;
     font-weight: 500;
@@ -71,7 +71,7 @@
   }
 
   .ds-tab-bar__item[data-active] {
-    color: var(--ds-content);
+    color: var(--ds-tab-bar-item-active-color, var(--ds-content));
     font-weight: 600;
   }
 
@@ -102,7 +102,7 @@
     left: 0;
     width: 0;
     border-radius: 9999px;
-    background: var(--ds-glass-indicator);
+    background: var(--ds-tab-bar-indicator, var(--ds-glass-indicator));
     box-shadow: var(--ds-glass-indicator-highlight);
     opacity: 0;
     pointer-events: none;
@@ -125,8 +125,41 @@
 
   /* Server render, before measurement or without JS: the active item carries the lens itself. */
   .ds-tab-bar:not([data-ready]) .ds-tab-bar__item[data-active] {
-    background: var(--ds-glass-indicator);
+    background: var(--ds-tab-bar-indicator, var(--ds-glass-indicator));
     box-shadow: var(--ds-glass-indicator-highlight);
+  }
+
+  /*
+   * Icons only: a 60px bar (50px items + 4px padding + border), 26px icons and a deeper lens.
+   * Without labels, muted icons read as disabled, so inactive icons take the content color too;
+   * the active one stands out by its lens and its activeIcon.
+   */
+  .ds-tab-bar[data-label-visibility='hidden'] {
+    --ds-tab-bar-item-color: var(--ds-content);
+    --ds-tab-bar-indicator: var(--ds-glass-indicator-strong);
+  }
+
+  .ds-tab-bar[data-label-visibility='hidden'] .ds-tab-bar__item {
+    gap: 0;
+    min-height: 50px;
+    padding: 0 4px;
+  }
+
+  .ds-tab-bar[data-label-visibility='hidden'] .ds-tab-bar__icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* Visually hidden, still the link's accessible name. */
+  .ds-tab-bar[data-label-visibility='hidden'] .ds-tab-bar__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -86,6 +86,8 @@
   --ds-glass-tint-strong: color-mix(in srgb, var(--ds-surface) 88%, transparent);
   --ds-dialog-dimmer: #00000040;
   --ds-glass-indicator: #191f2814;
+  /* Deeper lens for the icons-only tab bar, where the lens alone marks the selection. */
+  --ds-glass-indicator-strong: #191f281a;
   --ds-glass-indicator-highlight: inset 0 1px 0 #ffffff80;
   --ds-glass-indicator-fallback: var(--ds-subtle);
   /* Prominent glass button. #1550b8 at 85% keeps white text >= 4.5:1 even over white. */
@@ -131,6 +133,7 @@
   --ds-glass-tint-strong: color-mix(in srgb, var(--ds-surface) 90%, transparent);
   --ds-dialog-dimmer: #00000066;
   --ds-glass-indicator: #ffffff24;
+  --ds-glass-indicator-strong: #ffffff33;
   --ds-glass-indicator-highlight: inset 0 1px 0 #ffffff29;
   color-scheme: dark;
 }

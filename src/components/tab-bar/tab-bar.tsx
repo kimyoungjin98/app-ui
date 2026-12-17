@@ -22,12 +22,20 @@ export type TabBarProps = Omit<ComponentPropsWithRef<'nav'>, 'aria-label'> & {
   maxWidth?: number | string;
   /** Extra classes for the glass pill (the nav itself takes `className`). */
   barClassName?: string;
+  /**
+   * `visible` (default): icon over a small label.
+   * `hidden`: icons only, larger and on a deeper lens. Labels stay as the accessible name
+   * (visually hidden), so use it only when every icon is unmistakable.
+   */
+  labelVisibility?: 'visible' | 'hidden';
   children: ReactNode;
 };
 
 export type TabBarItemProps = Omit<ComponentPropsWithRef<'a'>, 'children'> & {
   icon: ReactNode;
-  /** Visible label. Pass a translated string. */
+  /** Shown instead of `icon` while the item is active, such as a filled version of it. */
+  activeIcon?: ReactNode;
+  /** Label, and the item's accessible name. Pass a translated string. */
   label: ReactNode;
   active?: boolean;
   /**
@@ -42,6 +50,7 @@ const ACTIVE_SELECTOR = '.ds-tab-bar__item[data-active]';
 
 export function TabBarItem({
   icon,
+  activeIcon,
   label,
   active = false,
   render,
@@ -52,7 +61,7 @@ export function TabBarItem({
   const content = (
     <>
       <span className="ds-tab-bar__icon" aria-hidden="true">
-        {icon}
+        {active && activeIcon != null ? activeIcon : icon}
       </span>
       <span className="ds-tab-bar__label">{label}</span>
     </>
@@ -84,6 +93,7 @@ function TabBarRoot({
   position = 'fixed',
   maxWidth,
   barClassName,
+  labelVisibility = 'visible',
   className,
   style,
   children,
@@ -167,6 +177,7 @@ function TabBarRoot({
         }
       }}
       data-position={position}
+      data-label-visibility={labelVisibility}
       className={cn('ds-tab-bar', className)}
       style={{ ...barStyle, ...style }}
     >

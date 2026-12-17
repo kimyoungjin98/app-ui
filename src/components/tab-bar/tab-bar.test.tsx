@@ -118,3 +118,65 @@ test('stylesheet keeps motion and transparency fallbacks', () => {
   expect(css).toMatch(/--ds-glass-indicator-fallback/);
   expect(css).toMatch(/transform var\(--ds-duration-slide\) var\(--ds-ease-spring\)/);
 });
+
+test('labels are visible by default and the bar says so', () => {
+  render(<Bar active={0} />);
+  expect(screen.getByRole('navigation', { name: '주요 메뉴' })).toHaveAttribute(
+    'data-label-visibility',
+    'visible',
+  );
+});
+
+test('labelVisibility="hidden" keeps each label as the accessible name', () => {
+  render(
+    <TabBar aria-label="주요 메뉴" labelVisibility="hidden">
+      <TabBar.Item href="/today" icon={<svg />} label="오늘" active />
+      <TabBar.Item href="/calendar" icon={<svg />} label="캘린더" />
+    </TabBar>,
+  );
+  const nav = screen.getByRole('navigation', { name: '주요 메뉴' });
+  expect(nav).toHaveAttribute('data-label-visibility', 'hidden');
+  expect(screen.getByRole('link', { name: '오늘' })).toHaveAttribute('aria-current', 'page');
+  expect(screen.getByRole('link', { name: '캘린더' })).toBeInTheDocument();
+  // The label stays in the DOM (visually hidden by CSS), not removed.
+  expect(nav.querySelectorAll('.ds-tab-bar__label')).toHaveLength(2);
+});
+
+test('hidden labels are visually hidden with larger icons, content-colored items and a deeper lens', () => {
+  expect(css).toMatch(
+    /\[data-label-visibility='hidden'\] \{\s*--ds-tab-bar-item-color: var\(--ds-content\);\s*--ds-tab-bar-indicator: var\(--ds-glass-indicator-strong\);/,
+  );
+  expect(css).toMatch(/\[data-label-visibility='hidden'\] \.ds-tab-bar__label \{[^}]*clip-path: inset\(50%\)/);
+  expect(css).toMatch(/\[data-label-visibility='hidden'\] \.ds-tab-bar__icon \{\s*width: 26px;\s*height: 26px;/);
+  expect(css).toMatch(/color: var\(--ds-tab-bar-item-color, var\(--ds-muted\)\)/);
+});
+
+test('activeIcon replaces the icon only while the item is active', () => {
+  const { rerender } = render(
+    <TabBar aria-label="주요 메뉴">
+      <TabBar.Item
+        href="/today"
+        icon={<svg data-testid="outline" />}
+        activeIcon={<svg data-testid="filled" />}
+        label="오늘"
+        active
+      />
+    </TabBar>,
+  );
+  expect(screen.getByTestId('filled')).toBeInTheDocument();
+  expect(screen.queryByTestId('outline')).toBeNull();
+
+  rerender(
+    <TabBar aria-label="주요 메뉴">
+      <TabBar.Item
+        href="/today"
+        icon={<svg data-testid="outline" />}
+        activeIcon={<svg data-testid="filled" />}
+        label="오늘"
+        active={false}
+      />
+    </TabBar>,
+  );
+  expect(screen.getByTestId('outline')).toBeInTheDocument();
+  expect(screen.queryByTestId('filled')).toBeNull();
+});
