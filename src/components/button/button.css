@@ -1,5 +1,11 @@
 /* Glass buttons sit on the .ds-glass surface; these only pick the tint and text color. */
 @layer components {
+  /* A badge (unread count) can sit on the edge of a glass button. Host `fixed`/`absolute` still win. */
+  .ds-glass.ds-button--glass,
+  .ds-glass.ds-button--glass-prominent {
+    position: relative;
+  }
+
   .ds-glass.ds-button--glass {
     color: var(--ds-content);
   }
