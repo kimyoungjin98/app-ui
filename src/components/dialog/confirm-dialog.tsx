@@ -1,8 +1,12 @@
-import { Description, Title } from '@radix-ui/react-dialog';
-import { MessageDialog, type ConfirmDialogProps } from './message-dialog';
-import { Button, type NativeButtonProps } from '../button/button';
+import { Description, Title } from "@radix-ui/react-dialog";
+import { MessageDialog, type ConfirmDialogProps } from "./message-dialog";
+import { Button, type NativeButtonProps } from "../button/button";
 
-export function ConfirmDialog({ cancelButton, confirmButton, ...props }: ConfirmDialogProps) {
+export function ConfirmDialog({
+  cancelButton,
+  confirmButton,
+  ...props
+}: ConfirmDialogProps) {
   return (
     <MessageDialog {...props}>
       {cancelButton}

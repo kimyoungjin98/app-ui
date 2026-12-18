@@ -1,0 +1,160 @@
+/*
+ * ActionMenu: a dropdown on wide screens and a bottom action sheet on narrow ones. Both float above
+ * content (dialogs included), so they sit on --ds-layer-menu and use the strong glass tint like custom
+ * dialogs. Plain classes in the components layer, so host utilities win without !important.
+ * Only transform animates on the sheet: an ancestor with opacity < 1 stops glass from showing the page behind.
+ */
+@layer components {
+  .ds-glass.ds-action-menu,
+  .ds-action-sheet .ds-glass {
+    --ds-glass-tint: var(--ds-glass-tint-strong);
+  }
+
+  .ds-action-menu {
+    z-index: var(--ds-layer-menu);
+    display: flex;
+    flex-direction: column;
+    min-width: 168px;
+    padding: 6px;
+    border-radius: 16px;
+    transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+    animation: ds-action-menu-in var(--ds-duration, 160ms) var(--ds-ease);
+  }
+
+  .ds-action-menu[data-state="closed"] {
+    animation: ds-action-menu-out var(--ds-duration, 160ms) ease-in forwards;
+  }
+
+  .ds-action-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ds-content);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .ds-action-menu__item:hover,
+  .ds-action-menu__item[data-highlighted],
+  .ds-action-menu__item:focus-visible {
+    background: var(--ds-subtle);
+  }
+
+  .ds-action-menu__item--danger {
+    color: var(--ds-danger);
+  }
+
+  .ds-action-sheet__overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--ds-layer-menu);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 12px max(12px, env(safe-area-inset-bottom));
+    background: var(--ds-dialog-dimmer);
+    animation: ds-dialog-dim-in var(--ds-duration, 160ms) ease-out;
+  }
+
+  .ds-action-sheet__overlay[data-state="closed"] {
+    animation: ds-dialog-dim-out var(--ds-duration, 160ms) ease-in forwards;
+  }
+
+  .ds-action-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 480px;
+    outline: none;
+    animation: ds-action-sheet-in 240ms var(--ds-ease);
+  }
+
+  .ds-action-sheet[data-state="closed"] {
+    animation: ds-action-sheet-out var(--ds-duration, 160ms) ease-in forwards;
+  }
+
+  /* Accessible name only; the buttons say what they do */
+  .ds-action-sheet__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ds-action-sheet__group {
+    display: flex;
+    flex-direction: column;
+    padding: 6px;
+    border-radius: 20px;
+  }
+
+  .ds-action-sheet .ds-action-menu__item {
+    justify-content: center;
+    min-height: 52px;
+    font-size: 17px;
+  }
+
+  .ds-action-sheet__cancel {
+    min-height: 56px;
+    border-radius: 20px;
+    color: var(--ds-content);
+    font: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .ds-action-sheet__cancel:focus-visible {
+    outline: 2px solid var(--ds-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-action-menu,
+    .ds-action-menu[data-state="closed"],
+    .ds-action-sheet,
+    .ds-action-sheet[data-state="closed"] {
+      animation-duration: 1ms;
+    }
+  }
+}
+
+@keyframes ds-action-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes ds-action-menu-out {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes ds-action-sheet-in {
+  from {
+    transform: translateY(calc(100% + 24px));
+  }
+}
+
+@keyframes ds-action-sheet-out {
+  to {
+    transform: translateY(calc(100% + 24px));
+  }
+}

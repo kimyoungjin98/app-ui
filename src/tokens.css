@@ -63,6 +63,8 @@
   --ds-duration-slide: 380ms;
   --ds-layer-dialog: 50;
   --ds-layer-toast: 60;
+  /* ActionMenu dropdown and action sheet: above dialogs (they open from inside one), below toasts */
+  --ds-layer-menu: 55;
   --ds-layer-tab-bar: 40;
   --ds-layer-navigation-bar: 30;
   --ds-field-text: #333d4b;

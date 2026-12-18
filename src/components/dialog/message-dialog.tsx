@@ -1,5 +1,5 @@
-import { dialogStyles } from './dialog.styles';
-import * as Primitive from '@radix-ui/react-dialog';
+import { dialogStyles } from "./dialog.styles";
+import * as Primitive from "@radix-ui/react-dialog";
 import {
   useEffect,
   useRef,
@@ -7,8 +7,8 @@ import {
   type ComponentPropsWithRef,
   type ElementType,
   type ReactNode,
-} from 'react';
-import { useThemePortal } from '../../theme/theme-context';
+} from "react";
+import { useThemePortal } from "../../theme/theme-context";
 
 export type MessageDialogProps = {
   open?: boolean;
@@ -26,10 +26,10 @@ export type ConfirmDialogProps = MessageDialogProps & {
   cancelButton?: ReactNode;
   confirmButton?: ReactNode;
 };
-export type DialogTextProps = ComponentPropsWithRef<'div'> & {
+export type DialogTextProps = ComponentPropsWithRef<"div"> & {
   as?: ElementType;
   color?: string;
-  fontWeight?: 'regular' | 'medium' | 'semibold' | 'bold';
+  fontWeight?: "regular" | "medium" | "semibold" | "bold";
 };
 
 export function MessageDialog({
@@ -57,13 +57,17 @@ export function MessageDialog({
 
     wasOpen.current = open;
 
-    const raw = getComputedStyle(container.closest('[data-ds-root]') ?? container)
-      .getPropertyValue('--ds-duration')
+    const raw = getComputedStyle(
+      container.closest("[data-ds-root]") ?? container,
+    )
+      .getPropertyValue("--ds-duration")
       .trim();
 
     const match = /^(\d+(?:\.\d+)?)(ms|s)$/.exec(raw);
 
-    const duration = match ? Number(match[1]) * (match[2] === 's' ? 1000 : 1) : 160;
+    const duration = match
+      ? Number(match[1]) * (match[2] === "s" ? 1000 : 1)
+      : 160;
 
     const timer = window.setTimeout(() => {
       if (open) callbacks.current.onEntered?.();
@@ -78,9 +82,9 @@ export function MessageDialog({
 
     const onBack = () => callbacks.current.onClose?.();
 
-    window.addEventListener('popstate', onBack);
+    window.addEventListener("popstate", onBack);
 
-    return () => window.removeEventListener('popstate', onBack);
+    return () => window.removeEventListener("popstate", onBack);
   }, [open, closeOnBackEvent]);
 
   return (
@@ -99,7 +103,9 @@ export function MessageDialog({
               data-wiggle={wiggle || undefined}
               onOpenAutoFocus={() => {
                 opener.current =
-                  document.activeElement instanceof HTMLElement ? document.activeElement : null;
+                  document.activeElement instanceof HTMLElement
+                    ? document.activeElement
+                    : null;
               }}
               onCloseAutoFocus={(event) => {
                 event.preventDefault();
@@ -115,17 +121,22 @@ export function MessageDialog({
                 }
               }}
               onAnimationEnd={(event) => {
-                if (event.animationName === 'ds-dialog-wiggle') setWiggle(false);
+                if (event.animationName === "ds-dialog-wiggle")
+                  setWiggle(false);
               }}
-              {...(description == null ? { 'aria-describedby': undefined } : {})}
+              {...(description == null
+                ? { "aria-describedby": undefined }
+                : {})}
             >
               <div className={dialogStyles.copy}>
                 <Primitive.Title asChild>
-                  <div className={dialogStyles.title}>{title ?? '알림'}</div>
+                  <div className={dialogStyles.title}>{title ?? "알림"}</div>
                 </Primitive.Title>
                 {description != null && (
                   <Primitive.Description asChild>
-                    <div className={dialogStyles.description}>{description}</div>
+                    <div className={dialogStyles.description}>
+                      {description}
+                    </div>
                   </Primitive.Description>
                 )}
               </div>

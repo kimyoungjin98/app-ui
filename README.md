@@ -357,6 +357,24 @@ import { SegmentedControl } from '@yds/ui';
 
 custom `Dialog`는 다이얼로그 전체가 스크롤되고, 제목과 닫기 버튼 줄(`.ds-dialog__header`)은 스크롤 상자 위에 sticky로 붙어 늘 보입니다. 헤더는 불투명 `--ds-surface`라 지나가는 내용이 비치지 않고, 아래 12px은 내용 쪽으로 페이드됩니다. 헤더는 다이얼로그 여백까지 덮도록 음수 margin을 쓰므로, 앱에서 다이얼로그 padding을 바꾸면(예: 모바일 전체 화면, safe area) 같은 값을 `--ds-dialog-pad-top`·`--ds-dialog-pad-x`(기본 24px)로 넘깁니다.
 
+### 다이얼로그 헤더 버튼과 ActionMenu
+
+custom `Dialog` 헤더의 닫기 버튼 왼쪽에 버튼을 넣으려면 다이얼로그 내용 안 어디서든 `DialogActions`로 감쌉니다(포털로 헤더에 그립니다). 헤더의 버튼은 `.ds-dialog__header-actions` 안에 있고, 닫기 버튼은 `.ds-dialog__close`입니다.
+
+`ActionMenu`는 버튼 하나 뒤에 동작 몇 개를 모읍니다. 1024px 이상에서는 버튼 아래 드롭다운, 그보다 좁으면 아래에서 올라오는 액션 시트(취소 버튼 포함)로 보입니다(`mode`로 고정 가능). 둘 다 다이얼로그 위(`--ds-layer-menu`, 55)에 뜨는 글래스입니다. 항목을 고르면 메뉴를 먼저 닫고 `onSelect`를 불러서, 그 안에서 확인 다이얼로그를 열어도 됩니다.
+
+```tsx
+<DialogActions>
+  <ActionMenu
+    trigger={<IconButton aria-label="더보기" size="small"><MoreHorizontal /></IconButton>}
+    items={[
+      { label: '복제하기', onSelect: duplicate },
+      { label: '삭제하기', onSelect: remove, tone: 'danger' },
+    ]}
+  />
+</DialogActions>
+```
+
 ### 토스트
 
 ```tsx

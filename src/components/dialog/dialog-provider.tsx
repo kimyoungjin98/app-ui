@@ -7,18 +7,21 @@ import {
   useRef,
   useState,
   type ReactNode,
-} from 'react';
-import { AlertDialog } from './alert-dialog';
-import { ConfirmDialog } from './confirm-dialog';
-import type { MessageDialogProps } from './message-dialog';
+} from "react";
+import { AlertDialog } from "./alert-dialog";
+import { ConfirmDialog } from "./confirm-dialog";
+import type { MessageDialogProps } from "./message-dialog";
 
 type DialogOptions = Pick<
   MessageDialogProps,
-  'description' | 'closeOnDimmerClick' | 'closeOnBackEvent'
+  "description" | "closeOnDimmerClick" | "closeOnBackEvent"
 > & { title: ReactNode };
 
 export type DialogAlertOptions = DialogOptions & { buttonText?: string };
-export type DialogConfirmOptions = DialogOptions & { confirmText?: string; cancelText?: string };
+export type DialogConfirmOptions = DialogOptions & {
+  confirmText?: string;
+  cancelText?: string;
+};
 export type DialogContextValue = {
   alert: (options: DialogAlertOptions) => Promise<void>;
   confirm: (options: DialogConfirmOptions) => Promise<boolean>;
@@ -27,7 +30,7 @@ export type DialogContextValue = {
 
 type Request = {
   id: number;
-  kind: 'alert' | 'confirm';
+  kind: "alert" | "confirm";
   options: DialogAlertOptions & DialogConfirmOptions;
   resolve: (confirmed: boolean) => void;
   result?: boolean;
@@ -37,7 +40,7 @@ const DialogContext = createContext<DialogContextValue | null>(null);
 
 export function useDialog(): DialogContextValue {
   const context = useContext(DialogContext);
-  if (!context) throw new Error('useDialog requires a DialogProvider.');
+  if (!context) throw new Error("useDialog requires a DialogProvider.");
   return context;
 }
 
@@ -55,14 +58,22 @@ export function DialogProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const enqueue = useCallback((kind: Request['kind'], options: Request['options']) => {
-    if (!mounted.current) return Promise.resolve(false);
-    return new Promise<boolean>((resolve) => {
-      const request: Request = { id: nextId.current++, kind, options, resolve };
-      requests.current.push(request);
-      if (requests.current.length === 1) setActive(request);
-    });
-  }, []);
+  const enqueue = useCallback(
+    (kind: Request["kind"], options: Request["options"]) => {
+      if (!mounted.current) return Promise.resolve(false);
+      return new Promise<boolean>((resolve) => {
+        const request: Request = {
+          id: nextId.current++,
+          kind,
+          options,
+          resolve,
+        };
+        requests.current.push(request);
+        if (requests.current.length === 1) setActive(request);
+      });
+    },
+    [],
+  );
 
   const dismiss = useCallback((id: number, confirmed: boolean) => {
     const current = requests.current[0];
@@ -82,9 +93,9 @@ export function DialogProvider({ children }: { children: ReactNode }) {
   const value = useMemo<DialogContextValue>(
     () => ({
       alert: async (options) => {
-        await enqueue('alert', options);
+        await enqueue("alert", options);
       },
-      confirm: (options) => enqueue('confirm', options),
+      confirm: (options) => enqueue("confirm", options),
       close: () => {
         const current = requests.current[0];
         if (current) dismiss(current.id, false);
@@ -110,13 +121,13 @@ export function DialogProvider({ children }: { children: ReactNode }) {
       {children}
       {active &&
         shared &&
-        (active.kind === 'alert' ? (
+        (active.kind === "alert" ? (
           <AlertDialog
             key={active.id}
             {...shared}
             alertButton={
               <AlertDialog.AlertButton onClick={() => dismiss(active.id, true)}>
-                {active.options.buttonText ?? '확인'}
+                {active.options.buttonText ?? "확인"}
               </AlertDialog.AlertButton>
             }
           />
@@ -125,13 +136,17 @@ export function DialogProvider({ children }: { children: ReactNode }) {
             key={active.id}
             {...shared}
             cancelButton={
-              <ConfirmDialog.CancelButton onClick={() => dismiss(active.id, false)}>
-                {active.options.cancelText ?? '취소'}
+              <ConfirmDialog.CancelButton
+                onClick={() => dismiss(active.id, false)}
+              >
+                {active.options.cancelText ?? "취소"}
               </ConfirmDialog.CancelButton>
             }
             confirmButton={
-              <ConfirmDialog.ConfirmButton onClick={() => dismiss(active.id, true)}>
-                {active.options.confirmText ?? '확인'}
+              <ConfirmDialog.ConfirmButton
+                onClick={() => dismiss(active.id, true)}
+              >
+                {active.options.confirmText ?? "확인"}
               </ConfirmDialog.ConfirmButton>
             }
           />

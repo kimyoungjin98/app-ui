@@ -10,6 +10,7 @@
 @import './components/switch/switch.css';
 @import './components/toast/toast.css';
 @import './components/dialog/dialog.css';
+@import './components/action-menu/action-menu.css';
 @import './components/tab-bar/tab-bar.css';
 @import './components/segmented-control/segmented-control.css';
 @import './components/navigation-bar/navigation-bar.css';

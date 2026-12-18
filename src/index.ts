@@ -1,5 +1,6 @@
 export { ThemeProvider, type ThemeProviderProps, type ThemeStyle } from './theme/theme-provider';
 export * from './components/dialog';
+export * from './components/action-menu';
 export {
   Paragraph,
   type ParagraphProps,
@@ -60,7 +61,7 @@ export {
 export { SearchField, type SearchFieldProps } from './components/search-field/search-field';
 export { Checkbox, type CheckboxProps } from './components/checkbox/checkbox';
 export { Switch, type SwitchProps } from './components/switch/switch';
-export { Dialog, type DialogProps } from './components/dialog/dialog';
+export { Dialog, DialogActions, type DialogProps } from './components/dialog/dialog';
 export {
   ToastProvider,
   useToast,
