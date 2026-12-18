@@ -355,6 +355,8 @@ import { SegmentedControl } from '@yds/ui';
 
 `Dialog`, `ConfirmDialog`, `AlertDialog`, `MessageDialog`는 **기본으로 글래스**입니다. 메시지 다이얼로그는 `--ds-surface` 80%, 폼이 들어가는 custom `Dialog`는 `--ds-glass-tint-strong`을 씁니다. dimmer는 `--ds-dialog-dimmer`로 옅어졌고, 열고 닫을 때 투명도가 아니라 색을 페이드합니다(조상 요소의 opacity가 1보다 작으면 글래스가 뒤 페이지를 비추지 못합니다). 폴백 조건에서는 예전처럼 `--ds-surface` 단색으로 보입니다.
 
+custom `Dialog`는 다이얼로그 전체가 스크롤되고, 제목과 닫기 버튼 줄(`.ds-dialog__header`)은 스크롤 상자 위에 sticky로 붙어 늘 보입니다. 헤더는 불투명 `--ds-surface`라 지나가는 내용이 비치지 않고, 아래 12px은 내용 쪽으로 페이드됩니다. 헤더는 다이얼로그 여백까지 덮도록 음수 margin을 쓰므로, 앱에서 다이얼로그 padding을 바꾸면(예: 모바일 전체 화면, safe area) 같은 값을 `--ds-dialog-pad-top`·`--ds-dialog-pad-x`(기본 24px)로 넘깁니다.
+
 ### 토스트
 
 ```tsx

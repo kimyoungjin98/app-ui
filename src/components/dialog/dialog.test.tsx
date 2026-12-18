@@ -25,3 +25,18 @@ test('message dialogs use the glass surface', () => {
   );
   expect(screen.getByRole('alertdialog')).toHaveClass('ds-dialog', 'ds-glass', 'ds-dialog--message');
 });
+
+test('custom dialogs keep the title row with the close button in a sticky header', () => {
+  render(
+    <ThemeProvider>
+      <Dialog defaultOpen trigger={<button type="button">열기</button>} title="할 일 수정">
+        <input aria-label="제목" />
+      </Dialog>
+    </ThemeProvider>,
+  );
+  const dialog = screen.getByRole('dialog', { name: '할 일 수정' });
+  const header = dialog.firstElementChild;
+  expect(header).toHaveClass('ds-dialog__header');
+  expect(header).toContainElement(screen.getByText('할 일 수정'));
+  expect(header).toContainElement(screen.getByRole('button', { name: '닫기' }));
+});

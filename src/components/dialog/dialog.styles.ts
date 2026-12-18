@@ -20,6 +20,8 @@ const variants = {
 };
 
 const parts = {
+  // Sticky title row of custom dialogs; position and surface come from dialog.css.
+  header: 'ds-dialog__header ds:flex ds:items-start ds:justify-between ds:gap-3',
   copy: 'ds-dialog__copy ds:overflow-y-auto ds:px-6 ds:pt-7 ds:pb-5',
   title: cn(
     'ds-dialog__title ds:m-0 ds:text-xl ds:font-bold ds:leading-normal',

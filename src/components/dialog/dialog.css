@@ -13,3 +13,34 @@
     --ds-glass-tint: var(--ds-glass-tint-strong);
   }
 }
+
+/*
+ * Custom dialogs scroll as a whole, so the title row sticks to the top of the scroll box and stays
+ * visible over long forms. Negative margins stretch it over the dialog padding; the same padding keeps
+ * the title where it was. Sticky offsets are measured from the padding edge, so top moves up by the
+ * same amount. Override --ds-dialog-pad-top / --ds-dialog-pad-x when the dialog padding changes
+ * (for example a full-screen dialog with safe-area insets).
+ * The row is opaque --ds-surface so scrolled content does not ghost through the title, and it
+ * repaints the glass top highlight it covers. A short fade below keeps content from being cut off abruptly.
+ */
+@layer components {
+  .ds-dialog--custom > .ds-dialog__header {
+    position: sticky;
+    top: calc(var(--ds-dialog-pad-top, 24px) * -1);
+    z-index: 1;
+    margin: calc(var(--ds-dialog-pad-top, 24px) * -1) calc(var(--ds-dialog-pad-x, 24px) * -1) 16px;
+    padding: var(--ds-dialog-pad-top, 24px) var(--ds-dialog-pad-x, 24px) 0;
+    background-color: var(--ds-surface);
+    box-shadow: var(--ds-glass-highlight);
+  }
+
+  .ds-dialog--custom > .ds-dialog__header::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: 12px;
+    background: linear-gradient(to bottom, var(--ds-surface), transparent);
+    pointer-events: none;
+  }
+}

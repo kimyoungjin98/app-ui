@@ -30,7 +30,7 @@ export function Dialog({
               className={`${dialogStyles.content} ${dialogStyles.custom}`}
               {...(description ? {} : { "aria-describedby": undefined })}
             >
-              <div className="ds:mb-4 ds:flex ds:items-start ds:justify-between ds:gap-3">
+              <div className={dialogStyles.header}>
                 <div>
                   <Primitive.Title className="ds:m-0 ds:text-xl ds:font-bold ds:leading-8">
                     {title}
