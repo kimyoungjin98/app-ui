@@ -7,6 +7,9 @@
 @layer components {
   .ds-segmented-control {
     position: relative;
+    /* Keep the item / lens z-indexes inside the control so they never rise above host layers
+       such as the sticky Dialog header when the control scrolls under it. */
+    isolation: isolate;
     display: flex;
     width: 100%;
     padding: 3px;
