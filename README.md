@@ -124,6 +124,7 @@ export function App() {
 | `Button`, `IconButton` | 선택 | 끔 | `variant="glass"`, `variant="glass-prominent"` |
 | `SearchField` | 선택 | 끔 | 콘텐츠 위에 떠 있을 때 `glass` |
 | `Switch` | 누르는 동안만 | 항상 | thumb이 커지며 글래스 렌즈가 됨 |
+| `SegmentedControl` | 선택이 바뀌는 동안만 | 항상 | 트랙·thumb은 불투명(다이얼로그 안에서도 글래스를 겹치지 않음), 바뀔 때 `TabBar`와 같은 렌즈가 떠서 이동 |
 | 데스크탑 사이드바 | 선택 | | 새 컴포넌트 없이 `<Glass as="aside">`로 만듭니다 |
 | `Card`, `ListRow`, `TextField`, `Checkbox`, `Top`, `Result`, 본문 | 쓰지 않는다 | | 콘텐츠 층 |
 
@@ -264,6 +265,31 @@ export function AppTabBar() {
 | `.ds-tab-bar__item` | 탭 링크·버튼 |
 | `.ds-tab-bar__icon`, `.ds-tab-bar__label` | 아이콘·라벨 |
 | `.ds-tab-bar__indicator` | 선택 렌즈 |
+
+### `SegmentedControl`
+
+몇 개(2~5개) 중 하나를 그 자리에서 고르는 컨트롤입니다. 보기 전환이나 종류 선택에 씁니다. 트랙과 선택 thumb은 불투명이라 콘텐츠 안이나 글래스 다이얼로그 안에 두어도 글래스가 겹치지 않고, 선택이 바뀌면 `TabBar`와 같은 맑은 글래스 렌즈가 떠서 새 항목으로 옮겨 갑니다(같은 `useGlassLens` 구현).
+
+```tsx
+import { SegmentedControl } from '@yds/ui';
+
+<SegmentedControl aria-label="종류" value={kind} onValueChange={setKind}>
+  <SegmentedControl.Item value="task">할 일</SegmentedControl.Item>
+  <SegmentedControl.Item value="routine">루틴</SegmentedControl.Item>
+  <SegmentedControl.Item value="mindset">다짐</SegmentedControl.Item>
+</SegmentedControl>;
+```
+
+- `radiogroup` + `radio`입니다. Tab은 선택한 항목에만 멈추고, 화살표·Home·End로 옮기면 선택도 함께 바뀝니다(끝에서 처음으로 돌아가고 비활성 항목은 건너뜀).
+- 폭은 부모를 채우고 항목은 같은 너비로 나눕니다. 높이는 44px(항목 38px + 안쪽 여백)입니다.
+- `value`의 타입은 `onValueChange`로 그대로 돌아옵니다(`SegmentedControl<'task' | 'routine'>`).
+- `SegmentedControl.Item`은 정적 하위 컴포넌트라 **client component 안에서만** 쓰세요. `SegmentedControlItem`으로도 export합니다.
+
+| 이름 | 대상 |
+|---|---|
+| `.ds-segmented-control` | 트랙. `--ds-segmented-control-track`, `--ds-segmented-control-thumb`, `--ds-segmented-control-thumb-shadow` |
+| `.ds-segmented-control__item` | 항목 버튼 |
+| `.ds-segmented-control__indicator` | 선택 thumb |
 
 ### `NavigationBar`
 

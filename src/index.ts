@@ -26,6 +26,12 @@ export {
   type TabBarItemProps,
 } from './components/tab-bar/tab-bar';
 export {
+  SegmentedControl,
+  SegmentedControlItem,
+  type SegmentedControlProps,
+  type SegmentedControlItemProps,
+} from './components/segmented-control/segmented-control';
+export {
   NavigationBar,
   type NavigationBarProps,
 } from './components/navigation-bar/navigation-bar';

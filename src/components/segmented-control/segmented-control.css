@@ -1,0 +1,189 @@
+/*
+ * Segmented control. The track is opaque so it can sit in content and inside glass dialogs without
+ * stacking glass on glass; the selection is a solid thumb, and while it moves a clear glass lens
+ * lifts and carries it (the same lens as TabBar, driven by useGlassLens). Plain classes in the
+ * components layer, so host utilities and unlayered host CSS win without !important.
+ */
+@layer components {
+  .ds-segmented-control {
+    position: relative;
+    display: flex;
+    width: 100%;
+    padding: 3px;
+    border-radius: 9999px;
+    background: var(--ds-segmented-control-track);
+  }
+
+  .ds-segmented-control__list {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ds-segmented-control__item {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 38px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--ds-muted);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 20px;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      color var(--ds-duration) var(--ds-ease),
+      scale var(--ds-duration) var(--ds-ease);
+  }
+
+  .ds-segmented-control__item[data-active] {
+    color: var(--ds-content);
+    font-weight: 600;
+  }
+
+  .ds-segmented-control__item:enabled:active {
+    scale: 1.04;
+  }
+
+  .ds-segmented-control__item:disabled {
+    opacity: 0.4;
+  }
+
+  .ds-segmented-control__label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* The thumb under the selected item. Hidden until the lens hook has measured it. */
+  .ds-segmented-control__indicator {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 0;
+    width: 0;
+    border-radius: 9999px;
+    background: var(--ds-segmented-control-thumb);
+    box-shadow: var(--ds-segmented-control-thumb-shadow);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ds-segmented-control[data-ready] .ds-segmented-control__indicator {
+    opacity: 1;
+  }
+
+  .ds-segmented-control[data-animate] .ds-segmented-control__indicator {
+    transition:
+      translate var(--ds-duration-slide) var(--ds-ease-spring),
+      width var(--ds-duration-slide) var(--ds-ease-spring),
+      scale var(--ds-duration) var(--ds-ease);
+  }
+
+  .ds-segmented-control[data-moving] .ds-segmented-control__indicator {
+    transition: none;
+  }
+
+  /* Server render, before measurement or without JS: the selected item carries the thumb itself. */
+  .ds-segmented-control:not([data-ready]) .ds-segmented-control__item[data-active] {
+    background: var(--ds-segmented-control-thumb);
+    box-shadow: var(--ds-segmented-control-thumb-shadow);
+  }
+
+  /* The lifted lens, as in TabBar: clear glass over a magnified copy of the items. */
+  .ds-segmented-control__lens {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 0;
+    z-index: 2;
+    width: 0;
+    border-radius: 9999px;
+    opacity: 0;
+    pointer-events: none;
+    will-change: translate, scale;
+  }
+
+  .ds-segmented-control[data-moving] .ds-segmented-control__lens {
+    opacity: 1;
+  }
+
+  .ds-segmented-control__lens-glass {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+
+  .ds-segmented-control__lens-refract {
+    position: absolute;
+    inset: 0;
+  }
+
+  .ds-segmented-control__lens::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--ds-glass-lens-fill);
+    box-shadow: var(--ds-glass-lens-shadow);
+    opacity: var(--ds-segmented-control-lens-shown, 0);
+    pointer-events: none;
+  }
+
+  .ds-segmented-control__lens-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+  }
+
+  .ds-segmented-control__lens .ds-segmented-control__item {
+    color: var(--ds-content);
+    font-weight: 600;
+  }
+
+  .ds-segmented-control[data-moving] .ds-segmented-control__list {
+    will-change: transform;
+    -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+    mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position:
+      0 0,
+      var(--ds-segmented-control-hole-x, 0) var(--ds-segmented-control-hole-y, 0);
+    mask-position:
+      0 0,
+      var(--ds-segmented-control-hole-x, 0) var(--ds-segmented-control-hole-y, 0);
+    -webkit-mask-size:
+      100% 100%,
+      var(--ds-segmented-control-hole-width, 0) var(--ds-segmented-control-hole-height, 0);
+    mask-size:
+      100% 100%,
+      var(--ds-segmented-control-hole-width, 0) var(--ds-segmented-control-hole-height, 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .ds-segmented-control__filters {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-segmented-control__item:enabled:active {
+      scale: none;
+    }
+  }
+}
